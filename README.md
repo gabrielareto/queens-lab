@@ -1,2 +1,42 @@
-# queens-lab
-Reproducible research on nonattacking queens, maximum coverage, free squares and related OEIS sequences. Proofs, computations and limitations for review.
+# Queens Lab
+
+Reproducible results on ordinary square chessboards. The focus is counting independent queens, maximizing coverage and understanding which further placements are possible.
+
+[Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
+
+**A small check with a surprising outcome.** Six mutually nonattacking queens cover **347 squares** on a 21 × 21 board. The 346-square configurations discussed on [p. 16 of Agrawal et al.](https://arxiv.org/pdf/2508.02545#page=16) therefore miss the maximum on this board. The value 347 is also in [A376732, item 216](https://oeis.org/A376732/b376732.txt). Here is an explicit witness, a test of all 441 squares and a separate argument for optimality.
+
+![Six queens on side 21. Their score increases by 42 on side 23, where a different pattern wins.](results/six-queens/transition.svg)
+
+```sh
+python3 results/six-queens/check_witness.py
+```
+
+## What is established, and how
+
+$Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions.
+
+| Result | Main finding | Evidence and limits |
+|---|---|---|
+| [Placement counts](results/placements/README.md) | One complete extra row for A348129 passes a second comparison. | Audit of archived results. Eighteen entries on later sides lack a separate cell-level check. |
+| [Four and five queens](results/coverage/README.md) | $M_4=16n-72$ from 11, $M_5=20n-108+(n\bmod 2)$ from 13. | Frame induction and 18 finite bounds checked in Python and C++. |
+| [General frame bound](results/frames/README.md) | Each deficit from 0 to t has a stable family within each parity for $n\ge33(k-1)+7+3t$, $k\ge2$. | Analytic proof. Sufficient threshold, no enumeration of the families. |
+| [Six queens](results/six-queens/README.md) | $M_6(21)=347$. From 22, $M_6=24n-158$ with 32 optimizers at each size. | Computer-assisted proof, including unrestricted coverage from 21. |
+| [Vacancy distribution](results/vacancies/README.md) | From side 24, six queens can leave the minimum number of free squares or two more, never exactly one more. | Exact first three frequencies. A two-insertion identity explains where geometry enters the counting problem. |
+
+The mathematics and programs were developed with substantial AI assistance. Independent human review is outstanding. The fixed-queen calculations do not give a scalable exact count for $k=n$. No OEIS submission is implied by these files.
+
+## Reproduce
+
+Run these commands from the repository root with Python 3.10 or later. No third-party Python packages are needed.
+
+```sh
+python3 tools/check.py
+python3 tools/check.py --full
+```
+
+The first command verifies the saved outputs, witnesses and consistency checks. The second also builds the C++17 programs using GCC or Clang, replays the finite searches and cross-checks the 21-board without symmetry reduction. Use `CXX=clang++` to select Clang. Tested on Linux with Python 3.12 and GCC 14. Checks run offline in temporary build directories. Neither command reruns the historical exponential placement count.
+
+## Related projects
+
+[Counting nonattacking queens with trees and cycles](https://github.com/gabrielareto/q-queens-c9) maintains the connected coefficients and the original placement records. [Green 97](https://github.com/gabrielareto/green97) maintains the separate asymptotic argument and its review status. Reuse an existing proof by linking to a specific revision. Keep a single source for each result.

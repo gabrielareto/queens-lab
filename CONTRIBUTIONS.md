@@ -1,0 +1,18 @@
+# Contributions, scope of review and reuse
+
+## Project and research decisions
+
+Gabriel Arellano initiated and directed this project on counting nonattacking queens. His starting ideas included drawing cells with replacement, treating coincidences as conflicts, using concentric frames and tracking how attack regions overlap. He asked for intermediate results that could be evaluated independently, explicit tests for hidden exponential work, comparisons against existing results and a public repository organized across related sequences. He approved the progression from auditing counts to coverage, general frames and the distribution of available squares. The sampling idea motivates the larger project. It is not a premise of the proofs about maximum coverage.
+
+## Technical development
+
+OpenAI's ChatGPT developed substantial mathematical and computational content in this repository. Across the earlier work and this review it formulated the specific bounds and identities, adapted the perimeter argument to central replacements, worked out the interior three-crossing bound, generated the search programs, tests and figures, compared the numerical records and drafted the exposition. The AI-assisted work included locating the six-queen discrepancy, extracting a concrete placement, checking the optimizer families, calculating the first three vacancy frequencies and testing the insufficiency of a single vacancy count for two insertions. The archived triangle and its second traversal also arose in the earlier AI-assisted project. This account does not assign individual authorship for every line or establish that a result is new.
+
+Gabriel authorized publication for scrutiny. A commit made under his account does not imply personal verification of every proof or program. Agreement of two implementations generated in this project provides useful checks but shares a common source of possible mistakes. No independent human review, complete formal certification or publication agreement is asserted. The status of each result appears in its own note.
+
+## Prior and external work
+
+- [Agrawal, Jahagirdar, Kant and Larsson](https://arxiv.org/abs/2508.02545v2) provide the threshold questions, coordinate convention and earlier results. The [six-queen note](results/six-queens/README.md) identifies precisely which numerical conclusion the example affects. The [frame note](results/frames/README.md) credits the perimeter method to prior work on domination.
+- Bill Parker's [coefficient data](https://github.com/Mind37/q-queens-coefficients/tree/7c585e29687776c4cd91ab73c224f81be3308dd4/data/queens) supply generating functions for checks. [The placement note](results/placements/README.md) and [vacancy note](results/vacancies/README.md) detail these inputs and the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms.
+- The [OEIS Foundation](https://oeis.org/), its contributors, including John King for the three coverage entries, and Mia Muessig for the joint table provide prior values and context. [Selected comparison data](results/placements/checks/oeis.json) are reformatted from the [specified revision](https://github.com/oeis/oeisdata/tree/539e9c691cf8155b3c1aee211f57bd15f6acab75) and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [index](SEQUENCES.md) identifies the individual entries.
+- Consulted sources do not imply endorsement. For original project material no repository-wide license has been selected. When discussing a result, link to its exact revision, retain the evidence limitations and credit the original data sources.

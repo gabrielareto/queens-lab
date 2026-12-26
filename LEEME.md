@@ -1,0 +1,20 @@
+# Queens Lab · Guía de trabajo
+
+El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
+
+## Qué merece una primera lectura
+
+1. **[La excepción de lado 21](results/six-queens/README.md).** Basta comprobar 441 casillas para ver que seis reinas cubren 347. Contar todas las configuraciones óptimas exige una prueba adicional.
+2. **[Los marcos](results/frames/README.md).** Orientar el tablero hacia el borde más lejano extiende el argumento de [cuatro y cinco reinas](results/coverage/README.md) al interior. Permite acotar a qué distancia del centro puede estar una reina casi óptima.
+3. **[Casillas disponibles](results/vacancies/README.md).** Desde el lado 24, el mínimo para seis reinas se alcanza 32 veces. Una casilla más es imposible. Con dos más hay 84 colocaciones en lado par y 80 en lado impar. Estas frecuencias cubren una parte diminuta de la distribución.
+4. **[La auditoría de A348129](results/placements/README.md).** La fila de lado 11 tiene un segundo contraste completo. El archivo candidato termina ahí. En las cuatro filas siguientes quedan 18 valores pendientes de otra comprobación individual.
+
+## Qué queda abierto
+
+Para calcular $Q(k+1,n)$ a partir de $Q(k,n)$ basta saber la media de casillas libres en una colocación uniforme. Para añadir dos reinas de una vez hay que descontar los pares de casillas libres que se atacan. Dos ejemplos de lado 4 muestran por qué conservar solo el número de casillas libres de cada colocación pierde información. Sigue abierta la posibilidad de calcular la corrección agregada sin recorrer las colocaciones.
+
+## Cómo continuar
+
+Al retomar una línea, indicar el repositorio, la carpeta del resultado, la revisión de Git y el primer punto sin validar. Si una prueba afecta a varias secuencias, actualizar un solo documento y enlazarlo desde el índice. Las [reglas de trabajo](docs/workflow.md) incluyen una plantilla breve.
+
+Se pueden repetir las comprobaciones con `python3 tools/check.py`. La opción `--full` repite las búsquedas de profundidad fija y requiere un compilador C++17. Las verificaciones no equivalen a revisión humana. Véase [el registro de contribuciones](CONTRIBUTIONS.md).
