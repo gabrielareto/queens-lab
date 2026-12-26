@@ -34,8 +34,9 @@ check('diagonal/axis','h u v','(and (>= h 0) (<= (abs u) h) (<= (abs v) (* 2 h))
  '(and (<= (abs (+ u v)) (* 3 h)) (<= (abs (- u v)) (* 3 h)))')
 check('diagonal/diagonal','h u v','(and (>= h 0) (<= (abs u) (* 2 h)) (<= (abs v) (* 2 h)))',
  '(and (<= (abs (+ u v)) (* 4 h)) (<= (abs (- u v)) (* 4 h)))')
-check('uniform lower bound','q t a','(and (>= q 2) (>= t 0) (>= a q) (or (< t (* 4 q)) (> a (div t 4))))',
- '(and (> a (div t 4)) (>= (* 5 a) (+ q t)))')
+check('move to an occupied row','q t n r loss',
+ '(and (>= q 2) (>= t 0) (>= r (- q 1)) (> loss t) (<= loss (- (* 4 n) 3 r n (* 2 (- q 1)))))',
+ '(>= n (+ q (div t 3) 1))')
 check('isolation capacity','n q','(and (>= q 2) (>= n 2))',
  '(= (<= q (+ 1 (* (- n 1) (- n 2)))) (>= (* (- (* 2 n) 3) (- (* 2 n) 3)) (- (* 4 q) 3)))')
 check('q feasible','q','(>= q 3)','(>= (+ 1 (* (- q 1) (- q 2))) q)')

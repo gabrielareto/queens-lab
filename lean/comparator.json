@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Targets",
+  "theorem_names": ["Verified.bounds", "Verified.deficits", "Verified.columns"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -24,6 +24,9 @@ run('placements')
 run('coverage',extended=True)
 run('frames')
 run('thresholds',extended=True)
+run('thresholds','check_transitions.py')
+if args.full:
+    run('thresholds','check_four_queens.py')
 run('six-queens','check_witness.py')
 run('six-queens',extended=True)
 if args.full:

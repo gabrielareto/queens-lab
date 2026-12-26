@@ -1,0 +1,19 @@
+name = "queenslab"
+version = "0.1.0"
+defaultTargets = ["Queens", "Targets"]
+
+[[lean_lib]]
+name = "Queens"
+globs = ["Queens.+"]
+
+[[lean_lib]]
+name = "Targets"
+
+[[lean_lib]]
+name = "Specification"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Axioms"

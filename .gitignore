@@ -5,3 +5,8 @@ __pycache__/
 *.aux
 *.out
 *.log
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir

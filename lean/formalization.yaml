@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Linear thresholds for maximum queen coverage"
+  authors: ["OpenAI ChatGPT (Lean formalization)"]
+  license: "NOASSERTION"
+  description: "Least cutoffs, exact deficits and an independent coverage corollary on ordinary square boards."
+sources:
+  - title: "Linear thresholds for maximum queen coverage"
+    type: "original-proof"
+    location: "../results/thresholds/thresholds.tex, Theorem 1 and the independent maximum corollary"
+    relationship: "formalizes"
+    contributors:
+      - name: Gabriel Arellano
+        role: "Project direction, early frame model and research questions"
+      - name: OpenAI ChatGPT
+        role: "Development of mathematical argument, text, programs and Lean proofs"
+  - title: "Thresholds of Queen covers"
+    id: "https://arxiv.org/abs/2508.02545v2"
+    location: "Section 8, p. 21"
+    relationship: "background"
+    note: "The growth questions at deficit zero motivated this development."
+classification:
+  arxiv: ["math.CO"]
+status:
+  scope: "Theorem 1, all integer q >= 2 and t >= 0. No claim for Theorems 4 or 7, Proposition 5, Lemma 6, or finite tables."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Verified.bounds
+      file: Targets.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Verified.deficits
+      file: Targets.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Verified.columns
+      file: Targets.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT (GPT-6)"]
+      framework: "Codex"
+      tool_setup: "Lean 4.37.1, Std only. Parallel development of local replacement, frame geometry and the transfer step. Integrated proofs of the lower bound and exported targets."
+      prompting_notes: "Prioritize the general theorem and check whether full verification is feasible."
+  notes: "Human-directed investigation. All Lean code was produced by AI. Separate historic compute and spend figures unavailable."
+fidelity:
+  divergences: "The public specification uses injective Fin q labellings, without counting label permutations. The score is specified as cardinality of an extensional union. Positivity and feasibility replace a square root expression. Doubled coordinates avoid real arithmetic."
+review:
+  status: "self-assessed"
+  notes: "Same-project AI checks. Human verification of correspondence with the paper remains open. Three deliberate comparison stubs in Challenge.lean are excluded from proof counts."
