@@ -2,10 +2,16 @@
 
 El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
 
+## Resultado principal
+
+[Umbrales lineales para la cobertura máxima](results/thresholds/thresholds.pdf) · [Demostración en Lean](lean/README.md) · [Archivos y comprobaciones](docs/hexagon.md)
+
+El teorema 1 determina el orden de crecimiento de ambos umbrales incluso si se tolera un déficit entero de $t$ casillas. La cota inferior mejora al mover una reina a una fila ocupada, conservando su columna. La prueba en Lean incluye el crecimiento de cada columna fija de A376732. El criterio entre paridades, la primera reina aislada y los valores concretos de los umbrales se justifican por separado, fuera de Lean. La comprobación humana de la correspondencia entre enunciados sigue pendiente.
+
 ## Qué merece una primera lectura
 
 1. **[La excepción de lado 21](results/six-queens/README.md).** Basta comprobar 441 casillas para ver que seis reinas cubren 347. Contar todas las configuraciones óptimas exige una prueba adicional.
-2. **[Los marcos](results/frames/README.md).** Orientar el tablero hacia el borde más lejano extiende el argumento de [cuatro y cinco reinas](results/coverage/README.md) al interior. La prueba propuesta implica que los dos umbrales mínimos crecen linealmente con k. A partir del primero toda colocación de máxima cobertura es independiente. A partir del segundo el conjunto de óptimos permanece idéntico al añadir una corona de casillas, pasando de lado n a lado n+2.
+2. **[Los marcos](results/frames/README.md).** Orientar el tablero hacia el borde más lejano extiende el argumento de [cuatro y cinco reinas](results/coverage/README.md) al interior. La demostración establece que los dos umbrales mínimos crecen linealmente con k. A partir del primero toda colocación de máxima cobertura es independiente. A partir del segundo el conjunto de óptimos permanece idéntico al añadir una corona de casillas, pasando de lado n a lado n+2.
 3. **[Los cuatro umbrales](results/thresholds/README.md) y [la demostración completa](results/thresholds/thresholds.pdf).** Con cuatro reinas, una misma colocación gana en todos los tableros de lado 11 en adelante. El conjunto de ganadoras se estabiliza por paridad desde el 15. La nota incluye la primera aparición de una reina aislada, el criterio para conservar las mismas coordenadas y los certificados de dos a cuatro reinas.
 4. **[Casillas disponibles](results/vacancies/README.md).** Desde el lado 24, el mínimo para seis reinas se alcanza 32 veces. Una casilla más es imposible. Con dos más hay 84 colocaciones en lado par y 80 en lado impar. Estas frecuencias cubren una parte diminuta de la distribución.
 5. **[La auditoría de A348129](results/placements/README.md).** La fila de lado 11 tiene un segundo contraste completo. El archivo candidato termina ahí. En las cuatro filas siguientes quedan 18 valores pendientes de otra comprobación individual.

@@ -13,6 +13,16 @@ Snapshot checked on 26 December 2026. A file named like a b-file here is a local
 
 The individual coverage entries consulted ended at 18. Against the **joint** table, the additional range here begins at 23. The formulas also give every later side. The three columns share a common argument.
 
+## Evidence for future coverage updates
+
+| Target | Existing information and additional evidence | Limit |
+|---|---|---|
+| [A376732](https://oeis.org/A376732) | $T(n,q)=M_q(n)$ for feasible independent placements. For $q\ge2$ and $n\ge33q-26$, $T(n+2,q)=T(n,q)+8q$. [Theorem 1 and corollary, p. 2](results/thresholds/thresholds.pdf) · [Verified.columns](lean/Targets.lean). | Establishes an eventual recurrence. Initial values for both parities are still required. The index of $(n,q)$ is $n(n-1)/2+q$ with one-based columns. Never append partial rows to the triangle. |
+| [A374934](https://oeis.org/A374934) | John King's [examples](https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A374/A374934.seq) describe the knight pattern. The separate [four-queen check](results/thresholds/check_four_queens.py) and p. 8 prove $U_4(n)=M_4(n)=16n-72$ for every $n\ge11$. | The sharp side 11 uses finite checks. The Lean tail alone gives a sufficient side of 106 for the two-step recurrence. |
+| [A000194](https://oeis.org/A000194) | $N_3(q)-1$ is the nearest integer to $\sqrt{q-1}$ for $q\ge2$. [Proposition 5 and proof, pp. 5–6](results/thresholds/thresholds.pdf). | Interpretation with a shifted index, no additional sequence terms. No eventual monotonicity of isolation is assumed. |
+
+These are research cross-references. Recheck the live records, indexing and current [AI policy](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) before any submission. Understanding, personal verification and editorial wording remain with the human contributor. The relevant [technical record](CONTRIBUTIONS.md#coverage-thresholds) describes exactly what was AI-generated. No submission is recorded here.
+
 ## Related results with different indexing
 
 The [four thresholds](results/thresholds/README.md) are functions of the **number of queens**. The [small table](results/thresholds/thresholds.csv) has one row per queen count. The [board records](results/thresholds/boards.csv) allow attacks, whereas the three OEIS columns above require independence. In particular A374934 concerns the optimal score. The coincidence of its linear formula's starting side with the persistence threshold 11 requires separate proofs. Neither table is presented as an OEIS extension here.

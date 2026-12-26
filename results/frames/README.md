@@ -2,7 +2,7 @@
 
 [Full note, Theorem 1 and equation (3)](../thresholds/thresholds.pdf) · [All four cutoffs and finite certificates](../thresholds/README.md)
 
-**Analytic result for review.** On each fixed parity of the side, the *entire families* with the first few coverage deficits eventually stabilize. A bound on the sufficient side is linear in both the number of queens and the deficit. The proof uses a local replacement and requires no search over placements.
+**Theorem 1.** [Formal targets and scope in Lean 4](../../lean/README.md). On each fixed parity of the side, the *entire families* with the first few coverage deficits eventually stabilize. A bound on the sufficient side is linear in both the number of queens and the deficit. The proof uses a local replacement and requires no search over placements.
 
 Use the centred integer board from $-\lfloor(n-1)/2\rfloor$ to $\lfloor n/2\rfloor$ on each axis. This convention is shared with the [six-queen note](../six-queens/README.md). Let $k\ge2$, $m=k-1$, and $t\ge0$ be integral. Write $M_k(n)$ for the maximum coverage by mutually nonattacking queens, counting occupied cells, and $U_k(n)$ for the unrestricted maximum over k distinct occupied cells. Write $\rho(x)$ for the largest absolute coordinate relative to the geometric centre (a half-integer centre is allowed).
 
@@ -44,10 +44,10 @@ $$
 
 ## The least thresholds have linear order
 
-[Section 8 of Agrawal et al.](https://arxiv.org/pdf/2508.02545#page=21) asks for growth rates of the nonattack and stabilization thresholds. For precision, define $N_1(k,t)$ and $N_2(k,t)$ as the **least** cutoffs, starting at sides that admit k distinct cells. Consider the full family of placements with coverage at least $U_k(n)-t$, allowing attacks. From the first cutoff onward every member is nonattacking. From the second onward the family at n equals the family at n+2 for every n. Setting $t=0$ gives the exact-optimum questions.
+[Section 8 of Agrawal et al.](https://arxiv.org/pdf/2508.02545v2#page=21) asks for growth rates of the nonattack and stabilization thresholds. For precision, define $N_1(k,t)$ and $N_2(k,t)$ as the **least** cutoffs, starting at sides that admit k distinct cells. Consider the full family of placements with coverage at least $U_k(n)-t$, allowing attacks. From the first cutoff onward every member is nonattacking. From the second onward the family at n equals the family at n+2 for every n. Setting $t=0$ gives the exact-optimum questions.
 
 $$
-\max\{k,\lfloor t/4\rfloor+1\}\le N_1(k,t)\le14(k-1)+3+t,
+k+\lfloor t/3\rfloor+1\le N_1(k,t)\le14(k-1)+3+t,
 $$
 
 $$
@@ -56,20 +56,26 @@ $$
 
 The upper bounds are the two claims above. Stabilization from any side forces nonattack there and at all later sides. Otherwise the same attacking set would persist under repeated enlargement by two, contradicting claim 1.
 
-For $k\ge3$, the board of side $k-1$ admits k distinct cells and forces two queens into the same row. This gives $N_1\ge k$. For $k=2$ the smallest admissible side is already two. When $t<4k$, this suffices for the stated lower bound. Otherwise take $n=\lfloor t/4\rfloor\ge k$. Deleting a queen from a maximizing k-set shows $U_k(n)-U_{k-1}(n)\le4n-3$. Start with an optimal $(k-1)$-set and add a queen in a row already occupied. This is possible since $k-1<n$. Coverage cannot decrease, so the resulting attacking placement is within $4n-3\le t$ of the optimum. Therefore $N_1>n$.
+**Necessary size by forcing one attack.** On side $b=N_1(k,t)$ take a maximizing set. Its distinct columns span at least $k-1$, so some queen x has $2\rho(x)\ge k-1$. Move x along its column to another queen's row. The placement is still a k-set. Since it attacks, its score must decrease by more than t. The full column of b cells survives and the others keep covering the $k-1$ crossings on the old row and $k-1$ off both axes. Rotation can swap the axes and preserves these counts. Only the old shadow can lose cells, giving
 
-In particular both least thresholds are $\Theta(k+t)$, with absolute constants. At $t=0$ this gives $k\le N_1(k,0)\le14k-11$ and $N_1(k,0)\le N_2(k,0)\le33k-26$. This conclusion concerns the size at which optimization stabilizes. It does not bound the cost of counting the optimizers.
+$$
+t<4b-3-(k-1)-b-2(k-1)=3(b-k).
+$$
+
+Rounding gives the stated lower bound. It improves the earlier argument by deletion. See [the verified inequality](../../lean/Queens/Lower.lean).
+
+In particular both least thresholds are $\Theta(k+t)$, with absolute constants. At $t=0$ this gives $k+1\le N_1(k,0)\le14k-11$ and $N_1(k,0)\le N_2(k,0)\le33k-26$. This conclusion concerns the size at which optimization stabilizes. It does not bound the cost of counting the optimizers.
 
 ## Contributions, AI use and verification
 
 Gabriel Arellano’s earlier R calculations grouped squares into frames and computed the covered area at each depth. That calculation underlies the equivalent formula above. He asked for a treatment of overlaps and for explicit limits on any search as the number of queens grows. ChatGPT applied the perimeter argument of the cited domination literature to a central subboard. In the 21 December 2026 working version it used single-queen replacement to obtain the original radius and the two linear bounds. In the 26 December version it used the three guaranteed overlaps after nonattack had been proved. That order is necessary, since distinct projections of the other queens need independence.
 
-ChatGPT generated the proof, code and finite checks in this record. The test verifies a geometric construction for individual pairs. The argument for disjointness across different queens uses the distinct rows and columns in the proof. Neither this test nor the optional algebra checks in the [full note](../thresholds/README.md) verify the universal implication from a radius bound to stabilization. The role of the finite central region is to compare maximizers on the two boards, without enumerating all subsets. The original drawing model with replacement is separate from this argument. The [contribution record](../../CONTRIBUTIONS.md#coverage-thresholds) documents the revision and its evidence. Independent human review, formal verification and priority remain open.
+ChatGPT produced the mathematical arguments, code and finite checks in this record. In the formalization it also derived the lower bound by retaining a column and the two other crossing families. The [Lean development](../../lean/README.md) proves the three exported targets for arbitrary k and t. It applies the radius bound to the larger board too, excluding new winners missed by a forward comparison. The auxiliary tests on pairs check geometric constructions. They would be insufficient to establish the family comparison alone. The original drawing model with replacement is separate from this argument. The [contribution record](../../CONTRIBUTIONS.md#coverage-thresholds) documents provenance and limits of verification. Human review of the statement and proof remains open.
 
 ## Scope, checks and sources
 
 `python3 verify.py` checks the single-queen formula, the positions of the three crossings and distinctness by row and column labels for all ordered independent pairs on sides 1 to 16. The proof for arbitrary k is analytic. It uses a finite set for comparison without iterating through it. Listing all configurations in this region could still cost exponentially much in k. The bound gives no formula for their number and never reaches $k=n$.
 
-- H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson, [*Thresholds of Queen covers*](https://arxiv.org/pdf/2508.02545#page=8), arXiv:2508.02545v2 (2026), Theorems 12 and 13 and Section 8. Background on eventual nonattack and parity stabilization of exact optima.
+- H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson, [*Thresholds of Queen covers*](https://arxiv.org/pdf/2508.02545v2#page=8), arXiv:2508.02545v2 (2026), Theorems 12 and 13 and Section 8. Background on eventual nonattack and parity stabilization of exact optima.
 - J. Davies, [*Dominating n × n chessboards with n/2 queens*](https://hexagonmath.org/pdf/2612.00256v2#page=10), Hexagon 2612.00256v2 (2026), Section 4, p. 10. Empty rows, columns and the perimeter count.
-- A. Karandikar and A. Dutta, [*Improved lower bounds for Queen's Domination via an exactly-solvable relaxation*](https://doi.org/10.37236/12003), *Electronic Journal of Combinatorics* 31(4), P4.38 (2024). The perimeter argument is also in the [2023 manuscript, proof of Theorem 4.1](https://www.researchgate.net/publication/370000959_Improved_lower_bounds_for_Queen%27s_Domination_via_an_exactly-solvable_relaxation). Here the chosen grid lies in a central subboard.
+- A. Karandikar and A. Dutta, [*Improved lower bounds for Queen's Domination via an exactly-solvable relaxation*](https://doi.org/10.37236/12003), *Electronic Journal of Combinatorics* 31(4), P4.38 (2024). The perimeter argument is also in the [2023 manuscript, proof of Theorem 4.1](https://arxiv.org/pdf/2304.06620#page=9). Here the chosen grid lies in a central subboard.

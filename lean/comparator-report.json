@@ -1,0 +1,57 @@
+{"version": "0.1.0",
+ "sandboxed": false,
+ "report":
+ {"resolve_dependencies":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "kernel_reports":
+  {"nanoda":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "lean4lean":
+   {"output": {"proc": {"stdout": "checked 2930 declarations\n", "stderr": ""}},
+    "judgement": "success"},
+   "con-ron":
+   {"output":
+    {"proc":
+     {"stdout": "con-ron: accepted 2933 declarations (--verified)\n",
+      "stderr": ""}},
+    "judgement": "success"},
+   "con-leche":
+   {"output":
+    {"proc":
+     {"stdout": "con-leche: accepted 2933 declarations (--verified)\n",
+      "stderr":
+      "con-leche: stats: phases: parse 0.3s (index 0.0s), check 1.4s\ncon-leche: stats: check pool: 1.420s wall, 9 workers, 2934 records, busy 11.709s (91.5%); tail 0.154s after the last start, 9 busy then, 0.338s worker-time in it (24.3%)\ncon-leche: stats: peak RSS 0.13 GiB\n"}},
+    "judgement": "success"},
+   "Lean paranoid":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+   "Lean default":
+   {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"}},
+  "export_solution":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "export_challenge":
+  {"output": {"proc": {"stdout": "", "stderr": ""}}, "judgement": "success"},
+  "config":
+  {"theorem_names":
+   ["Verified.bounds", "Verified.deficits", "Verified.columns"],
+   "solution_module": "Targets",
+   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+   "definition_names": null,
+   "challenge_module": "Challenge"},
+  "compare_statements":
+  {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "check_axioms": {"output": {"str": {"string": ""}}, "judgement": "success"},
+  "build_solution":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [7/29] Built Queens.Perimeter (2.4s)\n✔ [9/29] Built Queens.Frame (3.4s)\n✔ [11/29] Built Queens.Score (1.2s)\n✔ [13/29] Built Queens.Cross (904ms)\n✔ [15/29] Built Queens.Shadow (2.5s)\n✔ [17/29] Built Queens.Overlap (2.8s)\n✔ [19/29] Built Queens.Local (1.8s)\n✔ [21/29] Built Queens.Transfer (1.2s)\n✔ [23/29] Built Queens.Lower (1.2s)\n✔ [25/29] Built Queens.Thresholds (782ms)\n✔ [27/29] Built Targets (732ms)\nBuild completed successfully (29 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"},
+  "build_challenge":
+  {"output":
+   {"proc":
+    {"stdout":
+     "✔ [4/8] Built Specification (695ms)\n⚠ [6/8] Built Challenge (495ms)\nwarning: Challenge.lean:5:8: declaration uses `sorry`\nwarning: Challenge.lean:6:8: declaration uses `sorry`\nwarning: Challenge.lean:7:8: declaration uses `sorry`\nBuild completed successfully (8 jobs).\n",
+     "stderr": ""}},
+   "judgement": "success"}},
+ "judgement": "accepted"}

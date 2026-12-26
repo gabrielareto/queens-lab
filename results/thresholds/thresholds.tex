@@ -6,8 +6,8 @@
 \definecolor{gray}{HTML}{4A6170}
 \definecolor{pale}{HTML}{E8F4F2}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
-\hypersetup{pdftitle={Four thresholds for maximum queen coverage},
-pdfauthor={},pdfsubject={Queens Lab. AI-generated mathematical arguments for review.},
+\hypersetup{pdftitle={Linear thresholds for maximum queen coverage},
+pdfauthor={Gabriel Arellano (project contributor)},pdfsubject={Queen covers. AI-generated proofs. Formalization of the general theorem in Lean 4.},
 pdfkeywords={queen graph, maximum coverage, stabilization, parity}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal} QUEENS LAB \enspace / \enspace MAXIMUM COVERAGE}
@@ -31,20 +31,35 @@ pdfkeywords={queen graph, maximum coverage, stabilization, parity}}
 \newcommand{\pos}[1]{(#1)_{+}}
 \newcommand{\Irr}{\mathcal I}
 
+\newcommand{\repo}{https://github.com/gabrielareto/queens-lab}
+\newcommand{\rev}{2078a106500d9fb7b86c787f9bf7c21c63016a33}
+\newcommand{\file}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\code}[2]{\href{\repo/tree/\rev/#1}{#2}}
 \begin{document}
 \color{navy}
-{\noindent\sffamily\bfseries\fontsize{24.88}{28}\selectfont Four thresholds for\\maximum queen coverage\par}
+{\noindent\sffamily\bfseries\fontsize{24.88}{28}\selectfont Linear thresholds for\\maximum queen coverage\par}
 \medskip
-\noindent{\sffamily\color{teal}Research note for review \enspace / \enspace Revised 26 December 2026}
-\focus{On a board of side 10, four optimal placements of four queens each cover 92 squares.
-All four are still optimal at side 11. None stays optimal forever. Six other
-placements first become permanently optimal at 11. The whole family only
-stabilizes by parity from side 15.}
+\noindent{\sffamily\large Gabriel Arellano}\quad{\small\sffamily Project contributor\enspace$\cdot$\enspace
+\href{https://orcid.org/0000-0003-3990-5344}{ORCID 0000-0003-3990-5344}\enspace$\cdot$\enspace
+\href{https://scholar.google.es/citations?user=aUp3K7wAAAAJ&hl=es}{Google Scholar}}
+\par\noindent{\small\sffamily AI-generated arguments, code and text. See \hyperref[credits]{contributions and verification}.}
+\medskip
 
-\noindent This example separates two questions in \cite[Section 8]{AJKL}. When can the
-same arrangement be kept on every larger board? When does the \emph{entire} set
-of optimizers stop changing as the board grows by two? We compare placements
-in fixed integer coordinates. All optima count, including ties.
+\noindent\textbf{Abstract.}
+How large must a square board be before every maximum cover by $q$ queens is
+nonattacking? When does the entire family of maximizers stabilize under
+enlargement by two? We answer the growth questions of Agrawal, Jahagirdar,
+Kant and Larsson \cite[Section 8]{AJKL}. Both least cutoffs have order
+$q+t$ even for all placements within $t$ squares of maximum coverage.
+A local replacement confines every such queen to a central region. The
+resulting bound preserves each exact deficit and gives an eventual gain
+of $8q$ cells. A separate median argument gives a criterion for a single
+placement to win on consecutive boards. We determine the first appearance
+of an isolated queen and give finite certificates for two to four queens.
+
+\focus{Four queens illustrate the distinction. All four winners at side 10 still
+win at 11. All four lose at 12. Six different placements start winning
+permanently at 11. The whole family stabilizes by parity only from 15.}
 
 \parttitle{Four different events}
 \noindent Fix $q\ge2$ distinct squares on an ordinary $n\times n$ board.
@@ -61,34 +76,22 @@ queen that attacks no other queen.
 \item[$N_4^{\con}$] First side from which one fixed placement remains optimal
 at every larger integer side. This threshold may be infinite by definition.
 \end{description}
-\parttitle{Results and evidence}
-\noindent The first two thresholds have linear order in $q$, even allowing a
-fixed deficit from optimality (Theorem~\ref{main}). Theorem~\ref{parity}
-gives a criterion for the fourth and establishes its finiteness for every
-even $q$. Proposition~\ref{isolated} gives the third exactly. These arguments
-are analytic. Only Theorem~\ref{finite} uses the finite searches.
+\parttitle{Scope of the evidence}
+\noindent Theorem~\ref{main} gives the general bounds, proved also in Lean~4.
+Theorem~\ref{parity} guarantees a permanent winner for every even $q$.
+Proposition~\ref{isolated} gives $N_3$ exactly. Theorem~\ref{finite} uses finite
+searches to resolve the small cases, including the conjecture
+$N_4^{\con}(4)=11$ with fixed coordinates and ties allowed. The general
+bounds require no search. They do not count nonattacking placements.
 \medskip
 
-\noindent An example of a placement that works at every side $n\ge11$ is
-\[
-  \{(-2,0),\,(-1,2),\,(0,-1),\,(1,1)\}.
-\]
-It covers $16n-72$ cells there. On side 10 it covers just 88.
-The certificate on pages 6--7 checks all surviving placements, so it
-also rules out an earlier starting side.
-\medskip
-
-\noindent\small\href{https://github.com/gabrielareto/queens-lab/tree/main/results/thresholds}
-{Proof source, code and exact tables}\enspace$\cdot$\enspace
-\hyperref[credits]{Contributions and limits}\enspace$\cdot$\enspace
-\href{https://arxiv.org/pdf/2508.02545v2\#page=21}{Original questions}
-\normalsize
+\noindent\small\code{lean}{Lean proofs}\enspace$\cdot$\enspace
+\file{results/thresholds/verify.py}{Finite checks}\enspace$\cdot$\enspace
+\href{https://arxiv.org/pdf/2508.02545v2\#page=21}{Original questions}\enspace$\cdot$\enspace
+\hyperref[credits]{Contributions}\normalsize
 \newpage
 \section{Boards and thresholds}
-Here $q$ denotes the number of queens ($k$ in the repository).
-Write $U_q(n)$ for unrestricted maximum coverage. The independent
-maximum is a separate quantity until nonattack is established.
-Following \cite[p.~3]{AJKL}, for $n\ge1$ put
+For $n\ge1$ use the coordinates of \cite[p.~3]{AJKL},
 \[
  B_n=\{-\lfloor(n-1)/2\rfloor,\ldots,\lfloor n/2\rfloor\}^2,\qquad
  \ep_n=\begin{cases}0&\text{if $n$ is odd},\\1&\text{if $n$ is even}.\end{cases}
@@ -119,9 +122,9 @@ At $t=0$ write $N_1(q)$ and $N_2(q)$. The use of a minimum matters
 when comparing sufficient thresholds with exact values.
 
 \begin{theorem}\label{main}
-Let $q\ge2$, $t\ge0$, $H=14(q-1)+2+t$ and $h=11(q-1)+2+t$. Then
+For integers $q\ge2$, $t\ge0$ put $H=14(q-1)+2+t$ and $h=11(q-1)+2+t$. Then
 \[
- \max\{q,\lfloor t/4\rfloor+1\}\le N_1(q,t)\le H+1,\qquad
+ q+\lfloor t/3\rfloor+1\le N_1(q,t)\le H+1,\qquad
  N_1(q,t)\le N_2(q,t)\le 3h+1.
 \]
 In particular, $N_1(q,t)$ and $N_2(q,t)$ are both $\Theta(q+t)$, with
@@ -130,11 +133,13 @@ $U_q(n+2)=U_q(n)+8q$. For each $0\le j\le t$ the configurations with
 coverage exactly $U_q(n)-j$ are unchanged when $n$ increases by two.
 \end{theorem}
 
-At $t=0$ the two upper bounds are $14q-11$ and $33q-26$.
-The earlier replacement argument alone gave $42q-35$ for the second
-bound. Three guaranteed overlaps per other queen lower it to $33q-26$. Section~\ref{cross} compares the two limiting families across parities. Section~\ref{small}
-gives a finite test for stabilization and determines the least thresholds
-for $2\le q\le4$.
+At $t=0$ the upper bounds are $14q-11$ and $33q-26$. If $M_q(n)$ is the
+maximum restricted to nonattacking sets, then $M_q(n)=U_q(n)$ for
+$n\ge14q-11$. In particular each fixed column of \cite{Triangle} satisfies
+\[
+  M_q(n+2)=M_q(n)+8q\qquad (q\ge2,\ n\ge33q-26).
+\]
+This sufficient bound leaves the starting values on both parities undetermined.
 
 \subsection*{A local bound on coverage}\label{local}
 For $x-c_n=(a,b)$ the diagonal lengths are $n-|a-b|$ and $n-|a+b|$.
@@ -242,14 +247,21 @@ upper bounds and the assertion about exact deficits.
 
 A configuration remaining within $t$ of optimality on all larger sides of its parity must
 be nonattacking by the bound just proved. Thus $N_2(q,t)\ge N_1(q,t)$.
-For $q\ge3$ the feasible board $B_{q-1}$ forces two queens into one row.
-For $q=2$ every pair on $B_2$ attacks. Hence $N_1(q,t)\ge q$.
-If $t\ge4q$, set $n=\lfloor t/4\rfloor$ and take an optimal $(q-1)$-set
-on $B_n$. Add a queen in an occupied row, which is possible since $q-1<n$.
-Deleting a queen from an optimal $q$-set shows that
-$U_q(n)-U_{q-1}(n)\le4n-3\le t$. The enlarged set belongs to
-$\Opt_q(n,t)$ and contains an attacking pair. This proves the remaining
-lower bound. For $t<4q$ it follows already from $N_1(q,t)\ge q$.
+
+\smallskip\noindent\textit{Forcing an attack.}
+Take $b=N_1(q,t)$ and an optimum on $B_b$. Its $q$ distinct first
+coordinates span at least $q-1$, so some queen $x$ has
+$2\rho_b(x)\ge q-1$. Keep its column and move it to the row of another
+queen. This gives a distinct, attacking $q$-set. It must lose more than
+$t$ cells. Yet the entire old column remains covered, as do the $m$
+crossings on the old row and the $m$ off both axes from the argument
+above. Rotating back may exchange the two axes but leaves $m$ crossings
+on each. These $b+2m$ cells are distinct. Only the old shadow can lose
+cells, so
+\[
+ t < \text{loss of coverage}\le 4b-3-m-(b+2m)=3(b-q).
+\]
+Integrality yields $b\ge q+\lfloor t/3\rfloor+1$.
 \end{proof}
 
 \section{Optimal configurations across the two parities}\label{cross}
@@ -362,11 +374,14 @@ that neighborhood. The inequality defining $n_0$ guarantees enough
 space. Every row is occupied, so this configuration is optimal and the
 corner queen is isolated. For $q=2$ use $(-1,-1)$ and $(0,1)$ on $B_3$. They do not attack one another and cover all nine cells.
 \end{proof}
-In particular, $N_3(50)=8$.
+For $r=N_3(q)$ we have $(r-1)(r-2)<q-1\le r(r-1)$.
+Equivalently, $r-1$ is the nearest integer to $\sqrt{q-1}$, by squaring
+the half-integer endpoints and using integrality. Thus
+$N_3(q)=1+\mathrm{A000194}(q-1)$ \cite{Round}. In particular $N_3(50)=8$.
 
 \section{Certifying the small cases}\label{small}
 For each feasible $n$ let $\ell_q(n)=q(4n-3)-U_q(n)$ and put
-$\ell_0(n)=0$. The next lemma and the computation also include $q=1$. For fixed $C\subseteq B_n$,
+$\ell_0(n)=0$. Include $q=1$. For fixed $C\subseteq B_n$,
 \begin{equation}\label{mono}
  D_{n+2}(C)\ge D_n(C).
 \end{equation}
@@ -475,7 +490,7 @@ $\mathcal F_0\cap\mathcal F_1$ all score 88 at 10. Thus agreement on
 two consecutive boards does not certify persistence.
 
 \smallskip\noindent\textbf{Reproducibility.}
-The ancillary files include the enumeration program, the certified
+The \file{results/thresholds/covers.py}{public repository} includes the enumeration program, the certified
 families and the tables. A separate C++ program checks every subset
 without pruning for $2\le q\le4$ and $2\le n\le16$. The complete
 families agree in all 45 comparisons. Only Theorem~\ref{finite} uses
@@ -487,60 +502,177 @@ of the implementations. It does not establish independent human
 verification of the proof.
 
 \newpage
+\section{A second certificate for the four-queen question}
+John King described the knight pattern beyond side 10 in the examples
+of \cite{King}. That sequence concerns \emph{independent} queens. Here
+attacking sets compete as well. This second check of $N_4^{\con}(4)=11$
+does not read the optimal families used for Table~\ref{tab}. Put
+\[
+ W=\{(-2,0),\,(-1,2),\,(0,-1),\,(1,1)\}.
+\]
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+Side & Score of each side-10 winner & Score of $W$\\
+\midrule
+10&92&88\\11&104&104\\12&116&120\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Earliest start.} Direct inspection of all $\binom{100}{4}=3{,}921{,}225$
+sets on $B_{10}$ finds just four scoring at least 92. The table excludes
+every start at or before 10. For $W$, axis offsets have modulus at most
+two and diagonal offsets at most three in the fixed coordinates. No
+lines coincide and all lattice intersections fit in $[-5,5]^2$.
+Thus the scores at 11 and 12 imply $\cov_n(W)=16n-72$ for all $n\ge11$.
+
+\textbf{Independent competitors.} Write $e=n\bmod 2$ and let
+\[
+ (P_1,P_2,P_3,P_4)=(4n-3,\ 8n-20,\ 12n-43-e,\ 16n-72).
+\]
+The check bounds $U_2,U_3$ by $P_2,P_3$ at sides 15 and 16 and $U_4$ by
+$P_4$ at every side 11 through 16. For $n\ge17$, propagate the bounds
+$M_j(n)\le P_j(n)$ in increasing order $j=2,3,4$ via
+\[
+ M_j(n)\le\max\{M_j(n-2)+8j,\ M_{j-1}(n)+3n-3j+1\}.
+\]
+With an empty outer frame use \eqref{mono}. Otherwise delete an edge
+queen. Its $3n-2$ cells include at least $3(j-1)$ shared cells by the
+three crossings on page~4, choosing the positive first direction
+perpendicular to the edge, inwards. The first branch preserves $P_j$.
+The margins over the second are $n-12,n-15-e,n-18+e$, all nonnegative.
+
+\textbf{Attacking competitors.} For sides 17 through 24 test only sets
+containing an attacking pair. For $n\ge25$ delete one of any attacking
+pair and apply the shared-line estimate in the proof of Theorem~\ref{main}.
+Then $U_j(n)\le\max\{M_j(n),U_{j-1}(n)+3(n-1)\}$. The three margins over
+the second bound are $n-14,n-20-e,n-26+e$, again nonnegative. Starting
+with $U_1\le P_1$ proves $U_4(n)=M_4(n)=16n-72$ for $n\ge11$.
+
+\textbf{Finite checks.} The \file{results/thresholds/check_four_queens.py}{second checker}
+starts with every allowed pair. It discards a candidate third square only
+if its gain plus the largest single gain cannot exceed the remaining target.
+Every surviving pair of additional squares is tested by its actual union.
+Every attacking placement has an attacking starting pair. Lowering the
+test bounds to 75 at side 9 (attacks required) and 103 at side 11
+(unrestricted) must produce counterexamples. Both controls did.
+
+\newpage
+\section{Verification and scope}
+\noindent\textbf{The general theorem.} The \file{lean/Specification.lean}{formal specification}
+uses an injection from the labels $0,\ldots,q-1$ into $B_n$. Every
+$q$-set admits such a labelling. Relabelling preserves the predicates
+and the covered cells. A score of $v$ means that a list without repetition
+of length $v$ contains exactly the on-board cells aligned with at least
+one queen, including occupied cells. The cutoffs require feasibility and
+compare all placements in the same integer coordinates.
+
+In the proof, twice the radius is integral. A direct count of eight fresh
+cells per queen replaces the loss comparison in Lemma~\ref{geometry}.
+Both boards are constrained by the replacement argument. A new
+near-optimum on the larger board therefore fits the smaller one. This
+reverse inclusion is essential to equality of the families.
+
+\begin{center}
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\toprule
+\textsf{Lean declaration} & \textsf{Statement checked}\\
+\midrule
+\texttt{Verified.bounds} & Existence, leastness and all inequalities of Theorem~\ref{main}.\\
+\texttt{Verified.deficits} & Existence and increment of both unrestricted maxima and equality at every exact deficit through $t$.\\
+\texttt{Verified.columns} & Existence and increment of the independent maxima from $33q-26$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reproduction.} In \href{\repo/tree/\rev/lean}{Queens Lab \texttt{2078a106500d}, directory \texttt{lean/}},
+use Lean 4.37.1 and its standard library. Run the following commands
+on a host supporting the comparator.
+\begin{quote}\ttfamily\small
+lake build\\
+lake env lean Axioms.lean\\
+lake env leanchecker -{}-verbose Targets\\
+lake comparator -{}-paranoid
+\end{quote}
+The proofs use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The three deliberate proof holes in the challenge specify the questions for
+the comparator. None enters the solution. Kernel replay and all six comparator
+checks passed locally. Lake's additional sandbox could not start here,
+so comparison used a clean local copy without that layer. Statement
+design and solution share AI provenance. The other results and the
+computer searches have no Lean certification.
+
+In \file{results/thresholds/verify.py}{\texttt{results/thresholds/}}, use Python 3.10 or later
+with assertions enabled and a C++17 compiler. Run \texttt{python3 verify.py -{}-full},
+\texttt{python3 check\_four\_queens.py} and \texttt{python3 check\_transitions.py}.
+The searches have fixed depth at most four and side at most 26.
+The candidate count $\binom{n^2}{q}$ gives no uniform efficient algorithm
+as $q$ grows. The optional arithmetic script \texttt{check\_core.py}
+uses \texttt{libz3.so.4}.
+
+\textbf{Boundary checks.} For two queens, 8 of 28 winners on $B_3$ have an
+isolated queen, versus 0 of 12 on $B_4$. First appearance need not persist.
+For six queens the examples in \cite[p.~16]{AJKL} score 346 at side 21.
+The independent set
+$\{(-10,10),(-1,0),(0,-2),(1,1),(2,-1),(3,2)\}$ covers 347
+(\file{results/six-queens/check_witness.py}{direct check}).
+This score already appears in \cite[item 216]{Triangle}. The witness
+excludes optimality of the 346 examples there. We do not classify all
+stable sets for five through nine queens here.
+
+\newpage
 \phantomsection\label{credits}
-\parttitle{Contributions, AI use and verification}
-\noindent Gabriel Arellano initiated the counting problem. His earlier R work
-grouped cells into concentric frames, evaluated the number of cells covered
-from each frame and compared the union of several queens' attack regions.
-That frame count is equivalent to equation~\eqref{single}. His sampling
-experiment with replacement motivated the larger project. It is not a
-hypothesis in the coverage proofs. He asked for explicit limits on
-computation, comparison with previous work and consolidation of the earlier
-threshold arguments with the later improvements.
+\parttitle{Contributions, AI use and limits of verification}
+\noindent\textbf{Gabriel Arellano.} Arellano initiated and directed a project on
+counting nonattacking queens. In his earlier R work he indexed the board by
+concentric frames, calculated the shadow of a queen on frame $j$ as
+$3n-2+2(j-1)$ and studied unions of several such shadows. This is the
+frame form of \eqref{single}, also implicit in the geometry
+of \cite{AJKL}. His experiment with sampling cells with replacement
+motivated the broader investigation. It supplies no assumption in these
+proofs. He required explicit treatment of search costs, asked that the
+earlier threshold arguments be recovered and reconciled with subsequent
+work, and chose the general theorem for formal verification.
 
-OpenAI's ChatGPT identified the connection with the questions of Agrawal and
-coauthors, developed the proposed mathematics and wrote the exposition
-and programs. The 21 December 2026 version included the central replacement
-bound~\eqref{marginal}, the median argument for both parities, the isolation
-construction and the finite certificate. An earlier project version already
-contained the small cases. On 26 December the interior three-crossing
-argument sharpened the radius after independence was established. This
-revision uses the sharper bound and retains the original convention for
-comparing fixed coordinates.
+\textbf{AI development.} OpenAI's ChatGPT connected the project to the
+questions in \cite{AJKL}, developed the proof arguments, generated the
+programs and wrote the text. The 21 December 2026 project draft contained
+the central replacement estimate, the diagonal median argument, the
+isolation construction and the finite certificate. On 26 December, applying
+three guaranteed crossings to an interior queen reduced the sufficient
+stabilization bound from $42q-35$ to $33q-26$ at $t=0$. Formalization
+also led to the forced-attack argument, improving the earlier lower
+bound $\max\{q,\lfloor t/4\rfloor+1\}$ to $q+\lfloor t/3\rfloor+1$.
 
-ChatGPT ran the Python enumeration, regenerated the tables and compared
-complete families with a separate unpruned C++ implementation on 45 small
-instances. The implementations share the same AI-assisted project.
-Additional checks cover translation costs for 2,598 placements on a
-$6\times 6$ board and selected implications with an SMT solver. These tests do
-not formally verify the proofs. No independent human verification of the
-arguments is documented. Arellano is the project contact. Publication for
-scrutiny implies no personal guarantee of correctness, determination of
-authorship or claim of priority. The complete historical model versions,
-compute use and costs are unavailable.
-
-\parttitle{How to reproduce the finite results}
-\noindent In the \href{https://github.com/gabrielareto/queens-lab/tree/main/results/thresholds}
-{thresholds directory}, run \texttt{python3 verify.py --full} with Python
-3.10 or later and a C++17 compiler. The check compares all three tables,
-including every eventual configuration. For the optional algebra checks,
-run \texttt{python3 check\_core.py} with \texttt{libz3.so.4} installed.
-The search depth in the certificate is at most four. The number of candidate
-placements at a fixed side is at most $\binom{n^2}{q}$, polynomial in the
-side here. This does not yield an efficient count for growing $q$.
+\textbf{Checks and attribution.} ChatGPT agents produced the Lean statements
+and proofs, reran the searches, compared all maximizing sets on 45 small
+instances, checked translation costs on 2,598 placements and tested the
+separate four-queen certificate. These checks share project provenance.
+The perimeter method appears in earlier work \cite{KD,Davies}. King
+recorded the four-queen pattern \cite{King}. We make no claim of historical priority. No independent human verification of the proofs or
+human assessment of the complete formal specification is documented.
+Arellano is the project contact. Historical model versions, compute use
+and cost are incompletely recorded.
 
 \small
-\begin{thebibliography}{3}
+\begin{thebibliography}{6}
 \setlength{\itemsep}{1pt}
 \bibitem{AJKL} H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson.
 \emph{Thresholds of Queen covers}. \href{https://arxiv.org/abs/2508.02545v2}{arXiv:2508.02545v2}
-(6 August 2026), pp.~3--8 and 21.
+(6 August 2026), pp.~3--8, 14--16 and 21.
 \bibitem{Davies} J. Davies. \emph{Dominating $n\times n$ chessboards with $n/2$ queens}.
 \href{https://hexagonmath.org/pdf/2612.00256v2\#page=10}{Hexagon 2612.00256v2}
 (2026), Section 4, p.~10.
 \bibitem{KD} A. Karandikar and A. Dutta.
-\href{https://www.researchgate.net/publication/370000959_Improved_lower_bounds_for_Queen\%27s_Domination_via_an_exactly-solvable_relaxation}{Improved lower bounds for Queen's domination via an exactly-solvable relaxation}.
-Manuscript (2023), proof of Theorem 4.1. Published in \emph{Electron. J. Combin.}
+\href{https://arxiv.org/pdf/2304.06620\#page=9}{Improved lower bounds for Queen's domination via an exactly-solvable relaxation}.
+Proof of Theorem 4.1, p.~9 of the preprint. \emph{Electron. J. Combin.}
 \textbf{31} (2024), \href{https://doi.org/10.37236/12003}{P4.38}.
+\bibitem{King} J. King. \href{https://oeis.org/A374934}{OEIS A374934},
+maximum coverage by four independent queens, examples following side 10 (8 August 2024).
+\bibitem{Triangle} J. King, with initial terms by J. King and M. M\"u{\ss}ig.
+\href{https://oeis.org/A376732}{OEIS A376732}, independent coverage triangle
+(October 2024), \href{https://oeis.org/A376732/b376732.txt}{data file}.
+\bibitem{Round} OEIS Foundation Inc. \href{https://oeis.org/A000194}{A000194},
+nearest integer to $\sqrt n$. OEIS records consulted 26 December 2026.
 \end{thebibliography}
 \end{document}
