@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18374A}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{gray}{HTML}{4A6170}
+\definecolor{pale}{HTML}{E8F4F2}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Four thresholds for maximum queen coverage},
+pdfauthor={},pdfsubject={Queens Lab. AI-generated mathematical arguments for review.},
+pdfkeywords={queen graph, maximum coverage, stabilization, parity}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} QUEENS LAB \enspace / \enspace MAXIMUM COVERAGE}
+\fancyhead[R]{\small\sffamily\color{gray}26 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{gray}AI-generated proofs \enspace / \enspace Independent human review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\focus}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}\sffamily #1}}\endgroup\par\medskip}
+\newcommand{\parttitle}[1]{\par\bigskip\noindent{\color{navy}\sffamily\Large\bfseries #1}\par\medskip}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\con}{\mathrm{con}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\Irr}{\mathcal I}
+
+\begin{document}
+\color{navy}
+{\noindent\sffamily\bfseries\fontsize{24.88}{28}\selectfont Four thresholds for\\maximum queen coverage\par}
+\medskip
+\noindent{\sffamily\color{teal}Research note for review \enspace / \enspace Revised 26 December 2026}
+\focus{On a board of side 10, four optimal placements of four queens each cover 92 squares.
+All four are still optimal at side 11. None stays optimal forever. Six other
+placements first become permanently optimal at 11. The whole family only
+stabilizes by parity from side 15.}
+
+\noindent This example separates two questions in \cite[Section 8]{AJKL}. When can the
+same arrangement be kept on every larger board? When does the \emph{entire} set
+of optimizers stop changing as the board grows by two? We compare placements
+in fixed integer coordinates. All optima count, including ties.
+
+\parttitle{Four different events}
+\noindent Fix $q\ge2$ distinct squares on an ordinary $n\times n$ board.
+The queens may attack one another. Each covers its own cell, its row, column
+and both diagonals. The score counts each covered cell once. An optimum
+maximizes this score among all $q$-sets. The four thresholds are defined using
+feasible sides $n\ge\lceil\sqrt q\rceil$.
+\begin{description}
+\item[$N_1$] First side from which every optimum is nonattacking.
+\item[$N_2$] First side from which the entire optimal family at $n$ always
+equals the one at $n+2$.
+\item[$N_3$] Last side in the initial interval before an optimum contains a
+queen that attacks no other queen.
+\item[$N_4^{\con}$] First side from which one fixed placement remains optimal
+at every larger integer side. This threshold may be infinite by definition.
+\end{description}
+\parttitle{Results and evidence}
+\noindent The first two thresholds have linear order in $q$, even allowing a
+fixed deficit from optimality (Theorem~\ref{main}). Theorem~\ref{parity}
+gives a criterion for the fourth and establishes its finiteness for every
+even $q$. Proposition~\ref{isolated} gives the third exactly. These arguments
+are analytic. Only Theorem~\ref{finite} uses the finite searches.
+\medskip
+
+\noindent An example of a placement that works at every side $n\ge11$ is
+\[
+  \{(-2,0),\,(-1,2),\,(0,-1),\,(1,1)\}.
+\]
+It covers $16n-72$ cells there. On side 10 it covers just 88.
+The certificate on pages 6--7 checks all surviving placements, so it
+also rules out an earlier starting side.
+\medskip
+
+\noindent\small\href{https://github.com/gabrielareto/queens-lab/tree/main/results/thresholds}
+{Proof source, code and exact tables}\enspace$\cdot$\enspace
+\hyperref[credits]{Contributions and limits}\enspace$\cdot$\enspace
+\href{https://arxiv.org/pdf/2508.02545v2\#page=21}{Original questions}
+\normalsize
+\newpage
+\section{Boards and thresholds}
+Here $q$ denotes the number of queens ($k$ in the repository).
+Write $U_q(n)$ for unrestricted maximum coverage. The independent
+maximum is a separate quantity until nonattack is established.
+Following \cite[p.~3]{AJKL}, for $n\ge1$ put
+\[
+ B_n=\{-\lfloor(n-1)/2\rfloor,\ldots,\lfloor n/2\rfloor\}^2,\qquad
+ \ep_n=\begin{cases}0&\text{if $n$ is odd},\\1&\text{if $n$ is even}.\end{cases}
+\]
+Set $B_0=\varnothing$. The center of $B_n$ for $n\ge1$ is $c_n=(\ep_n/2,\ep_n/2)$. In particular $B_n\subset B_{n+1}$,
+and $B_n$ and $B_{n+2}$ are concentric. Write
+$\rho_n(x)=\|x-c_n\|_\infty$ and let $S_n(x)$ be the set of cells covered by $x$. For a configuration $C\subseteq B_n$ of $q$ distinct
+queens define
+\[
+ \cov_n(C)=\left|\bigcup_{x\in C}S_n(x)\right|,\qquad
+ U_q(n)=\max_{C\subseteq B_n,\ |C|=q}\cov_n(C).
+\]
+Throughout, $q\ge2$ and $n\ge n_q:=\lceil\sqrt q\rceil$ unless otherwise
+specified. For an integer $t\ge0$, let
+\[
+ \Opt_q(n,t)=\{C\subseteq B_n: |C|=q,\ U_q(n)-\cov_n(C)\le t\}.
+\]
+Write $\Opt_q(n)=\Opt_q(n,0)$. Configurations are compared as subsets of
+$\Z^2$, without identifying translations, rotations or reflections.
+
+Define $N_1(q,t)$ and $N_2(q,t)$ to be the least integers $s\ge n_q$
+such that, for every $n\ge s$, the following respective properties hold.
+\begin{enumerate}
+\item Every member of $\Opt_q(n,t)$ is nonattacking.
+\item $\Opt_q(n,t)=\Opt_q(n+2,t)$.
+\end{enumerate}
+At $t=0$ write $N_1(q)$ and $N_2(q)$. The use of a minimum matters
+when comparing sufficient thresholds with exact values.
+
+\begin{theorem}\label{main}
+Let $q\ge2$, $t\ge0$, $H=14(q-1)+2+t$ and $h=11(q-1)+2+t$. Then
+\[
+ \max\{q,\lfloor t/4\rfloor+1\}\le N_1(q,t)\le H+1,\qquad
+ N_1(q,t)\le N_2(q,t)\le 3h+1.
+\]
+In particular, $N_1(q,t)$ and $N_2(q,t)$ are both $\Theta(q+t)$, with
+absolute implied constants. For $n\ge3h+1$ the maximum satisfies
+$U_q(n+2)=U_q(n)+8q$. For each $0\le j\le t$ the configurations with
+coverage exactly $U_q(n)-j$ are unchanged when $n$ increases by two.
+\end{theorem}
+
+At $t=0$ the two upper bounds are $14q-11$ and $33q-26$.
+The earlier replacement argument alone gave $42q-35$ for the second
+bound. Three guaranteed overlaps per other queen lower it to $33q-26$. Section~\ref{cross} compares the two limiting families across parities. Section~\ref{small}
+gives a finite test for stabilization and determines the least thresholds
+for $2\le q\le4$.
+
+\subsection*{A local bound on coverage}\label{local}
+For $x-c_n=(a,b)$ the diagonal lengths are $n-|a-b|$ and $n-|a+b|$.
+Since $|a-b|+|a+b|=2\max\{|a|,|b|\}$, the single-queen formula
+of \cite[Lemma 6]{AJKL} takes the form
+\begin{equation}\label{single}
+ |S_n(x)|=4n-3-2\rho_n(x).
+\end{equation}
+The project originally indexed a cell by its frame number $j$, counted
+inward from $1$. As $2\rho_n(x)=n+1-2j$, the identical formula in that notation
+is $3n-2+2(j-1)$.
+
+\newpage
+\section{Replacing one queen}
+The following perimeter count works for arbitrarily spaced rows and columns
+\cite[proof of Theorem 4.1]{KD}, \cite[Section 4]{Davies}. It applies in a central
+subboard, allowing the queens to lie anywhere on the full board.
+
+\begin{lemma}\label{replace}
+If $m$ queens are placed on $B_n$ and $n\ge2m+3$, at least four
+uncovered squares $y$ satisfy $2\rho_n(y)\le2m+2$.
+\end{lemma}
+\begin{proof}
+Take the concentric subboard of side $2m+2$ or $2m+3$ according to the
+parity of $n$. At least $u=m+2$ of its rows and $u$ of its columns
+contain no queen anywhere on their extensions across $B_n$. Choose $u$
+of each. The boundary of the rectangle spanned by the resulting grid
+contains $4u-4$ grid points. Each of the at most $2m$ occupied diagonals
+meets that boundary in at most two points. At least $4u-4-4m=4$
+points remain uncovered.
+\end{proof}
+
+Define the loss of a $q$-set $C$ by
+$D_n(C)=q(4n-3)-\cov_n(C)$. If $m_C(z)$ counts the closed neighborhoods
+containing $z$, double counting gives
+\begin{equation}\label{loss}
+ D_n(C)=\sum_{x\in C}2\rho_n(x)+
+ \sum_{z\in B_n}\pos{m_C(z)-1}, \qquad r_+=\max\{r,0\}.
+\end{equation}
+The distinction between attacks and coverage matters when queens attack
+one another. In the notation of \cite[Definitions 1, 2 and 7]{AJKL},
+$m_C(z)=a_C(z)+\mathbf 1_C(z)$. Thus $D_n(C)$ equals the loss defined
+there plus $|C\cap A(C)|$, the number of queens attacked by another
+queen. The two losses agree for nonattacking configurations. For example,
+two adjacent queens on $B_2$ cover all four squares, so $D_2=2\cdot5-4=6$.
+Their centralized loss is $2$ and their internal loss as defined in
+\cite[Definition 2]{AJKL} is $2$. The remaining $2$ comes from the
+occupied squares. Equation~\eqref{loss} will be used throughout.
+
+\begin{lemma}\label{geometry}
+Suppose $C$ is nonattacking and $\rho_n(x)\le R$ for every $x\in C$.
+If $n\ge6R+1$, then $D_{n+2j}(C)=D_n(C)$ for every integer $j\ge0$.
+\end{lemma}
+\begin{proof}
+As in \cite[Lemma 3 and Theorem 13]{AJKL}, it suffices to locate the
+intersections of lines belonging to different queens. In centered
+coordinates the horizontal and vertical offsets have modulus at most $R$,
+and the two diagonal offsets have modulus at most $2R$. An axis-parallel
+line and a diagonal therefore meet within radius $3R$. Two nonparallel
+diagonals meet within radius $2R$. No lines of different queens coincide.
+Consequently every intersection that belongs to the board lattice already
+lies in $B_n$. Neither sum in \eqref{loss} changes on enlargement by two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $m=q-1$, $n>H$ and $C\in\Opt_q(n,t)$. Fix $x\in C$ and write $P=C\setminus
+\{x\}$. For $z\in B_n\setminus P$ let
+$\Delta(z)=\cov_n(P\cup\{z\})-\cov_n(P)$.
+By Lemma~\ref{replace} there is a square $y$ uncovered by $P$ with
+$2\rho_n(y)\le2m+2$. For each $w\in P$ the sets $S_n(y)$ and $S_n(w)$
+have at most twelve points in common. There are four lines through each
+queen, no coincident lines, and only twelve nonparallel pairs.
+Hence $\Delta(y)\ge 4n-3-(2m+2)-12m$.
+
+Since $\cov_n(C)\ge U_q(n)-t$, replacing $x$ by $y$ can improve the
+coverage by at most $t$. Thus
+\begin{equation}\label{marginal}
+ 4n-3-H \le \Delta(y)-t\le\Delta(x)\le4n-3-2\rho_n(x).
+\end{equation}
+If $x$ attacks a queen of $P$, an entire line through $x$ is already
+covered. Each of the other three lines can add at most $n-1$ squares.
+This would imply $\Delta(x)\le3(n-1)$, contradicting $n>H$. Moreover
+\eqref{marginal} gives $2\rho_n(x)\le H$ for \emph{every} queen.
+
+\newpage
+\noindent\textit{Improving the radius.} Now all queens are nonattacking. Place the
+origin at $x$ and rotate axes so the longest of the four distances along a
+row or column to the boundary points in the positive first direction.
+For each other queen $(a,b)$, both shadows contain
+\[
+ (a,0),\qquad (0,b),\qquad (|b|,b).
+\]
+The third lies on the board by the choice of direction. Since $a,b\ne0$
+the three types are disjoint. The first is indexed by distinct $a$ values
+and each other type by distinct $b$ values. Thus
+$\Delta(x)\le4n-3-2\rho_n(x)-3m$. Combining this with \eqref{marginal}
+gives $2\rho_n(x)\le H-3m=h$.
+
+Fix the parity of $n$. For $n\ge3h+1>H$, all nonattacking $q$-sets within
+radius $h/2$ fit on the board. They form a fixed finite list that contains
+$\Opt_q(n,t)$, and each has constant loss by Lemma~\ref{geometry}.
+Thus the minimum loss and the sets at each excess loss $j=0,\ldots,t$
+are independent of $n$ within that parity. This proves the
+upper bounds and the assertion about exact deficits.
+
+A configuration remaining within $t$ of optimality on all larger sides of its parity must
+be nonattacking by the bound just proved. Thus $N_2(q,t)\ge N_1(q,t)$.
+For $q\ge3$ the feasible board $B_{q-1}$ forces two queens into one row.
+For $q=2$ every pair on $B_2$ attacks. Hence $N_1(q,t)\ge q$.
+If $t\ge4q$, set $n=\lfloor t/4\rfloor$ and take an optimal $(q-1)$-set
+on $B_n$. Add a queen in an occupied row, which is possible since $q-1<n$.
+Deleting a queen from an optimal $q$-set shows that
+$U_q(n)-U_{q-1}(n)\le4n-3\le t$. The enlarged set belongs to
+$\Opt_q(n,t)$ and contains an attacking pair. This proves the remaining
+lower bound. For $t<4q$ it follows already from $N_1(q,t)\ge q$.
+\end{proof}
+
+\section{Optimal configurations across the two parities}\label{cross}
+Let $\mathcal F_\ep$ and $L_\ep$ denote the eventual family of optimal
+configurations and the eventual minimum loss when $\ep_n=\ep$.
+Thus $\ep=0$ corresponds to odd boards. Following the question in
+\cite[Section 8]{AJKL}, define
+\[
+ N_4^{\con}(q)=\min\left\{s\ge n_q:
+       \bigcap_{n\ge s}\Opt_q(n)\ne\varnothing\right\},
+ \qquad \min\varnothing=+\infty .
+\]
+Fixing coordinates is essential here. Stabilization on even and odd boards
+separately allows two different witnesses. The definition above requires
+a single set of integer coordinates to remain optimal on
+\emph{consecutive} boards. It is finite exactly when
+$\mathcal F_0\cap\mathcal F_1\ne\varnothing$, in which case
+$N_4^{\con}(q)\le N_2(q)$.
+
+\begin{theorem}\label{parity}
+If $q$ is even, then $L_0=L_1$ and every translation class represented in
+$\mathcal F_0\cup\mathcal F_1$ has a representative in
+$\mathcal F_0\cap\mathcal F_1$. In particular $N_4^{\con}(q)$ is finite.
+
+If $q$ is odd, then $|L_0-L_1|\le1$. The two families are disjoint if
+$L_0=L_1$. Otherwise the family with smaller loss is contained in the
+other family. Thus $N_4^{\con}(q)$ is finite exactly when $|L_0-L_1|=1$.
+\end{theorem}
+
+For example, the eventual minimum losses for three queens are $35$ on
+odd boards and $34$ on even boards (Section~\ref{small}). It follows
+that each of the eight eventual optima on even boards is also optimal
+on all sufficiently large odd boards.
+
+\newpage
+\begin{proof}
+Fix a nonattacking set $C=\{(x_i,y_i):1\le i\le q\}$ in $\Z^2$.
+The $d_i=x_i-y_i$ are pairwise distinct, as are the $s_i=x_i+y_i$.
+The eventual overlap sum in \eqref{loss} is a finite integer $\Irr(C)$
+unchanged by any integer translation. Indeed, all lattice intersections
+are eventually present and are translated together. Put
+\[
+ f(a)=\sum_i|d_i-a|,\qquad g(b)=\sum_i|s_i-b|.
+\]
+For the translate $C-(u,v)$, set $a=u-v$ and $b=u+v$.
+The possible pairs are precisely the integers $a,b$ of the same parity.
+By \eqref{single} and \eqref{loss}, the eventual loss on boards of type
+$\ep$ is
+\begin{equation}\label{med}
+ \Irr(C)+f(a)+g(b+\ep),\qquad a\equiv b\pmod 2.
+\end{equation}
+This separates the two diagonal directions, leaving only a parity
+constraint on their offsets. Every fixed translate fits on all sufficiently
+large boards. Thus, for
+each type, minimizing \eqref{med} over translation classes and their
+representatives gives exactly $L_\ep$. Attainment follows from
+Theorem~\ref{main}.
+
+If $q$ is even, each of $f,g$ is minimized on the interval between its
+two middle observations. Both intervals contain two consecutive integers.
+Choose $b,b+1$ in the minimizing interval of $g$ and choose a minimizing
+$a$ of the same parity as $b$. This translation attains the unrestricted
+minimum for both types. The class minima therefore agree, and every
+class attaining the global minimum contains a common optimum.
+
+If $q$ is odd, let $d,s$ be the unique medians. Exactly one type $\ep$
+allows $a=d$ and $b=s-\ep$ with the required parity. For the other type
+the minimum is exactly one greater. It must increase by at least one by
+integrality and uniqueness, and moving the argument of $g$ by one in
+either direction raises $g$ by exactly one, since the $s_i$ are distinct.
+In particular, the same translate realizes both class minima. Taking
+minima over classes yields $|L_0-L_1|\le1$.
+
+For a fixed translate, the difference between the two eventual losses is
+$g(b+1)-g(b)$, a sum of $q$ terms equal to $1$ or $-1$. It cannot vanish
+when $q$ is odd. If $L_0=L_1$, there is therefore no common optimum.
+Otherwise any optimum of the cheaper type must attain the unrestricted
+class minimum, since the alternative would give a still smaller loss for
+the other type. Its median translation costs exactly one more for the
+other type and hence attains that type's optimum as well.
+\end{proof}
+
+\subsection{The first optimum with an isolated queen}
+Call a queen isolated if it attacks no other queen of the configuration.
+Write $N_3(q)$ for the last side length in the initial interval of feasible
+boards on which no optimum has an isolated queen. Equivalently, $N_3(q)+1$
+is the first side length admitting such an optimum. This interpretation
+of \cite[Section 8]{AJKL} makes no assumption about later monotonicity.
+
+\begin{proposition}\label{isolated}
+For $q\ge2$,
+\[
+ N_3(q)=\left\lceil\frac{3+\sqrt{4q-3}}{2}\right\rceil-1 .
+\]
+\end{proposition}
+
+\newpage
+\begin{proof}
+The following construction extends the example suggested for $q=50$ in
+\cite[p.~21]{AJKL}. The smallest closed neighborhood has $3n-2$
+squares, by \eqref{single}. An isolated queen requires
+$q\le1+(n-1)(n-2)$. The least feasible $n$ satisfying this inequality is
+$n_0=\lceil(3+\sqrt{4q-3})/2\rceil$.
+
+For $q\ge3$ the bounds are $3\le n_0\le q$, as is seen by testing $n=q$.
+Place a queen in a corner. In each remaining row place a queen on one of
+the $n_0-2$ squares outside the corner queen's closed neighborhood.
+Place the remaining $q-n_0$ queens on distinct unused squares outside
+that neighborhood. The inequality defining $n_0$ guarantees enough
+space. Every row is occupied, so this configuration is optimal and the
+corner queen is isolated. For $q=2$ use $(-1,-1)$ and $(0,1)$ on $B_3$. They do not attack one another and cover all nine cells.
+\end{proof}
+In particular, $N_3(50)=8$.
+
+\section{Certifying the small cases}\label{small}
+For each feasible $n$ let $\ell_q(n)=q(4n-3)-U_q(n)$ and put
+$\ell_0(n)=0$. The next lemma and the computation also include $q=1$. For fixed $C\subseteq B_n$,
+\begin{equation}\label{mono}
+ D_{n+2}(C)\ge D_n(C).
+\end{equation}
+Indeed, by \eqref{single} each closed neighborhood gains eight squares,
+so their union gains at most $8q$. For $n\ge2$, if $C$ meets the
+outermost frame $B_n\setminus B_{n-2}$, deleting a queen on that frame and applying
+\eqref{single} yields
+\begin{equation}\label{edge}
+ D_n(C)\ge n-1+\ell_{q-1}(n).
+\end{equation}
+
+\begin{lemma}\label{cert}
+Let $b\ge\lceil\sqrt q\rceil$ and suppose $\ell_{q-1}(n)$ is constant
+for $n=b,b+2,\ldots$. Suppose also that
+\[
+ b+1+\ell_{q-1}(b)>\ell_q(b),
+\]
+and every $C\in\Opt_q(b)$ is nonattacking and satisfies
+$D_{3b-2}(C)=D_b(C)$. Then $\ell_q(n)$ and $\Opt_q(n)$ are constant
+for $n=b,b+2,\ldots$.
+\end{lemma}
+\begin{proof}
+All queens on $B_b$ have radius at most $(b-1)/2$. Lemma~\ref{geometry}
+therefore applies at $3b-2$, which has the same parity as $b$.
+By \eqref{mono}, equality of the two losses guarantees that each old
+optimum retains its loss forever. An old nonoptimum cannot improve its
+loss. Every new configuration on $B_{b+2}$ touches the outermost frame,
+so \eqref{edge} and the strict inequality rule out a tie or improvement.
+The same reasoning applies inductively at every subsequent step.
+\end{proof}
+
+\begin{theorem}\label{finite}
+The least thresholds for $2\le q\le4$ are given in Table~\ref{tab}.
+In particular, $N_4^{\con}(4)=11$.
+\end{theorem}
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+$q$ & $N_1$ & $N_2$ & $N_3$ & $N_4^{\con}$ & $|\mathcal F_0|$ &
+$|\mathcal F_1|$ & $\left|\bigcap_{n\ge N_4^{\con}}\Opt_q(n)\right|$\\
+\midrule
+2 & 9 & 10 & 2 & 8 &16&16&10\\
+3 & 8 & 12 & 2 & 10 &32&8&8\\
+4 & 10 & 15 & 3 & 11 &8&10&6\\
+\bottomrule
+\end{tabular}
+\caption{Thresholds and family sizes. The subscripts $0,1$ correspond to
+odd and even board sizes, respectively.}\label{tab}
+\end{table}
+
+\newpage
+\begin{proof}[Computer-assisted proof]
+For each $q=1,\ldots,4$, enumerate all optimal configurations on
+successive feasible boards until Lemma~\ref{cert} applies for both
+parities. The first certified bases and their minimum losses are
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{odd side}}&
+ \multicolumn{2}{c}{\text{even side}}\\
+ q& b & \ell_q(b) & b & \ell_q(b)\\ \hline
+ 1& 1&0& 2&1\\
+ 2&15&14&14&14\\
+ 3&21&35&20&34\\
+ 4&25&60&26&60
+\end{array}
+\]
+Here is the enumeration rule. For a partial placement $P$ of loss $L$,
+order the remaining candidate squares by increasing incremental loss
+\[
+ d_P(x)=4n-3-\left|S_n(x)\setminus\bigcup_{z\in P}S_n(z)\right|,
+\]
+breaking ties lexicographically. If $r$ queens remain, branch on the
+first square $x$ of the completion in this order, retaining only later
+candidates in that branch. Recompute the order at each node. Each
+completion has a unique first square. Since incremental losses can
+only increase as $P$ grows, the sum of the $r$ least incremental losses
+in the suffix starting at $x$ is a lower bound for the additional loss.
+If a later candidate $y$ is also used, $(r-1)d_P(x)+d_P(y)$ is another
+lower bound. Discard a branch or candidate only if $L$ plus the relevant
+bound strictly exceeds the best loss so far, or too few candidates remain.
+
+For $q=2,3,4$ the last boards with an attacking optimum have sides
+$8,7,9$, with $4,20,8$ attacking optima, respectively.
+The last $n$ for which $\Opt_q(n)\ne\Opt_q(n+2)$ are $9,11,14$.
+Starting with the intersection of the two certified families, intersect
+successively with the optimal families in descending order of side length.
+The last column of Table~\ref{tab} gives the sizes just before these
+intersections become empty. Proposition~\ref{isolated} supplies $N_3$.
+\end{proof}
+
+The $N_2$ values and limiting family sizes agree with the computations
+in \cite[pp.~8, 14--15]{AJKL}. The first two least $N_1$ values are one
+below the respective sufficient thresholds $10$ and $9$ reported there.
+For $q=2$, $N_4^{\con}<N_1$ because a persistent optimum can tie an
+attacking optimum. On side 8 the attacking pair $(0,0),(0,1)$ and the
+persistent pair $(-1,-1),(0,1)$ both score 44.
+For $q=4$, one witness to the conjecture in
+\cite[Section 8]{AJKL} is $\{(-2,0),(-1,2),(0,-1),(1,1)\}$. It covers
+$16n-72$ squares for every $n\ge11$. On $B_{10}$ it covers $88$ of the
+$92$ squares attainable at the optimum.
+
+\smallskip\noindent\textbf{Why the starting side matters.}
+All four optimizers at 10 remain optimal at 11, yet the six members of
+$\mathcal F_0\cap\mathcal F_1$ all score 88 at 10. Thus agreement on
+two consecutive boards does not certify persistence.
+
+\smallskip\noindent\textbf{Reproducibility.}
+The ancillary files include the enumeration program, the certified
+families and the tables. A separate C++ program checks every subset
+without pruning for $2\le q\le4$ and $2\le n\le16$. The complete
+families agree in all 45 comparisons. Only Theorem~\ref{finite} uses
+computer enumeration.
+
+The two programs use different enumeration strategies, but both were
+generated in the same AI-assisted project. Agreement checks the outputs
+of the implementations. It does not establish independent human
+verification of the proof.
+
+\newpage
+\phantomsection\label{credits}
+\parttitle{Contributions, AI use and verification}
+\noindent Gabriel Arellano initiated the counting problem. His earlier R work
+grouped cells into concentric frames, evaluated the number of cells covered
+from each frame and compared the union of several queens' attack regions.
+That frame count is equivalent to equation~\eqref{single}. His sampling
+experiment with replacement motivated the larger project. It is not a
+hypothesis in the coverage proofs. He asked for explicit limits on
+computation, comparison with previous work and consolidation of the earlier
+threshold arguments with the later improvements.
+
+OpenAI's ChatGPT identified the connection with the questions of Agrawal and
+coauthors, developed the proposed mathematics and wrote the exposition
+and programs. The 21 December 2026 version included the central replacement
+bound~\eqref{marginal}, the median argument for both parities, the isolation
+construction and the finite certificate. An earlier project version already
+contained the small cases. On 26 December the interior three-crossing
+argument sharpened the radius after independence was established. This
+revision uses the sharper bound and retains the original convention for
+comparing fixed coordinates.
+
+ChatGPT ran the Python enumeration, regenerated the tables and compared
+complete families with a separate unpruned C++ implementation on 45 small
+instances. The implementations share the same AI-assisted project.
+Additional checks cover translation costs for 2,598 placements on a
+$6\times 6$ board and selected implications with an SMT solver. These tests do
+not formally verify the proofs. No independent human verification of the
+arguments is documented. Arellano is the project contact. Publication for
+scrutiny implies no personal guarantee of correctness, determination of
+authorship or claim of priority. The complete historical model versions,
+compute use and costs are unavailable.
+
+\parttitle{How to reproduce the finite results}
+\noindent In the \href{https://github.com/gabrielareto/queens-lab/tree/main/results/thresholds}
+{thresholds directory}, run \texttt{python3 verify.py --full} with Python
+3.10 or later and a C++17 compiler. The check compares all three tables,
+including every eventual configuration. For the optional algebra checks,
+run \texttt{python3 check\_core.py} with \texttt{libz3.so.4} installed.
+The search depth in the certificate is at most four. The number of candidate
+placements at a fixed side is at most $\binom{n^2}{q}$, polynomial in the
+side here. This does not yield an efficient count for growing $q$.
+
+\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{AJKL} H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson.
+\emph{Thresholds of Queen covers}. \href{https://arxiv.org/abs/2508.02545v2}{arXiv:2508.02545v2}
+(6 August 2026), pp.~3--8 and 21.
+\bibitem{Davies} J. Davies. \emph{Dominating $n\times n$ chessboards with $n/2$ queens}.
+\href{https://hexagonmath.org/pdf/2612.00256v2\#page=10}{Hexagon 2612.00256v2}
+(2026), Section 4, p.~10.
+\bibitem{KD} A. Karandikar and A. Dutta.
+\href{https://www.researchgate.net/publication/370000959_Improved_lower_bounds_for_Queen\%27s_Domination_via_an_exactly-solvable_relaxation}{Improved lower bounds for Queen's domination via an exactly-solvable relaxation}.
+Manuscript (2023), proof of Theorem 4.1. Published in \emph{Electron. J. Combin.}
+\textbf{31} (2024), \href{https://doi.org/10.37236/12003}{P4.38}.
+\end{thebibliography}
+\end{document}

@@ -23,6 +23,7 @@ def run(result,script='verify.py',extended=False):
 run('placements')
 run('coverage',extended=True)
 run('frames')
+run('thresholds',extended=True)
 run('six-queens','check_witness.py')
 run('six-queens',extended=True)
 if args.full:

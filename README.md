@@ -12,7 +12,11 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 python3 results/six-queens/check_witness.py
 ```
 
-## A general question about thresholds
+## Four thresholds for maximum coverage
+
+[Read the paper](results/thresholds/thresholds.pdf) · [Proofs, code and exact small cases](results/thresholds/README.md)
+
+Four queens illustrate the distinction. One fixed pattern can win at every size from **11**. The entire family only stabilizes by parity from **15**. The [finite test](results/thresholds/README.md#a-finite-test-for-an-infinite-tail) explains how a calculation on finitely many boards can settle an infinite tail.
 
 How large must the board be for all optimal k-queen covers to be nonattacking, and for the family of optimizers to stop changing when a frame is added? For the **least** such cutoffs we obtain
 
@@ -22,19 +26,22 @@ $$
 
 Both grow linearly in k. The [analytic argument](results/frames/README.md) addresses the order-of-growth question in [Agrawal et al., Section 8](https://arxiv.org/pdf/2508.02545#page=21) and covers any fixed shortfall from the maximum. These bounds are sufficient, often loose, and open for review.
 
+A separate [parity argument](results/thresholds/README.md#persistence-across-odd-and-even-boards) guarantees a permanent winner for every even number of queens. The [first appearance of an isolated queen](results/thresholds/README.md#first-isolated-queen) has an explicit formula.
+
 ## What is established, and how
 
-$Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions.
+$Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions. In the threshold results $U_k(n)$ allows attacking queens. Always distinguish these two domains when comparing small boards.
 
 | Result | Main finding | Evidence and limits |
 |---|---|---|
 | [Placement counts](results/placements/README.md) | One complete extra row for A348129 passes a second comparison. | Audit of archived results. Eighteen entries on later sides lack a separate cell-level check. |
 | [Four and five queens](results/coverage/README.md) | $M_4=16n-72$ from 11, $M_5=20n-108+(n\bmod 2)$ from 13. | Frame induction and 18 finite bounds checked in Python and C++. |
 | [General frame bound](results/frames/README.md) | Each deficit from 0 to t has a stable family within each parity for $n\ge33(k-1)+7+3t$, $k\ge2$. | Analytic proof. Sufficient threshold, no enumeration of the families. |
+| [Isolation and persistence](results/thresholds/README.md) | An exact formula for $N_3$, an odd/even criterion for a permanent optimum and all four least cutoffs for 2–4 queens. | Analytic proofs plus 61 board records. Two programs agree on 45 complete families. |
 | [Six queens](results/six-queens/README.md) | $M_6(21)=347$. From 22, $M_6=24n-158$ with 32 optimizers at each size. | Computer-assisted proof, including unrestricted coverage from 21. |
 | [Vacancy distribution](results/vacancies/README.md) | From side 24, six queens can leave the minimum number of free squares or two more, never exactly one more. | Exact first three frequencies. A two-insertion identity explains where geometry enters the counting problem. |
 
-The mathematics and programs were developed with substantial AI assistance. Independent human review is outstanding. The fixed-queen calculations do not give a scalable exact count for $k=n$. No OEIS submission is implied by these files.
+Gabriel Arellano's earlier frame and shadow calculations motivated the coverage work. ChatGPT developed the proofs, code and verification runs. See the [technical record](CONTRIBUTIONS.md#coverage-thresholds) for sources, scope and dates. Independent human review is outstanding. The fixed-queen calculations do not give a scalable exact count for $k=n$. No OEIS submission is implied by these files.
 
 ## Reproduce
 

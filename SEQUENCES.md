@@ -13,6 +13,10 @@ Snapshot checked on 26 December 2026. A file named like a b-file here is a local
 
 The individual coverage entries consulted ended at 18. Against the **joint** table, the additional range here begins at 23. The formulas also give every later side. The three columns share a common argument.
 
+## Related results with different indexing
+
+The [four thresholds](results/thresholds/README.md) are functions of the **number of queens**. The [small table](results/thresholds/thresholds.csv) has one row per queen count. The [board records](results/thresholds/boards.csv) allow attacks, whereas the three OEIS columns above require independence. In particular A374934 concerns the optimal score. The coincidence of its linear formula's starting side with the persistence threshold 11 requires separate proofs. Neither table is presented as an OEIS extension here.
+
 [First three vacancy frequencies for six queens](results/vacancies/frequencies.csv) are indexed by board side. They have no A-number assigned here. Their normalization uses an external rational series. Please see each result's source notes before reuse.
 
 For cross-checks only, the placement audit also uses [A287227](https://oeis.org/A287227), [A348130](https://oeis.org/A348130), [A178721](https://oeis.org/A178721) and [A252593](https://oeis.org/A252593). Their inclusion does not claim an extension.

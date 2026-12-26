@@ -40,7 +40,7 @@ All optimizers are independent for n ≥ 21. There are 16 distinct optimizers at
 (−2,2)   (−1,0)   (0,−2)   (1,1)   (2,−1)   (4,3)
 ```
 
-Thus **22 is the least common cutoff for parity stabilization** and **22 is the first side admitting a configuration optimal at every later side**. These are the least N₂(6) and N₄(6) under Theorem 13 and the [consecutive-board question on p. 21](https://arxiv.org/pdf/2508.02545#page=21). The 21 and 23 families are disjoint, excluding every earlier cutoff for either statement.
+Thus **22 is the least common cutoff for parity stabilization** and **22 is the first side admitting a configuration optimal at every later side**. These are the least $N_2(6)$ and $N_4^{\mathrm{con}}(6)$ in the [four-threshold convention](../thresholds/README.md), interpreting Theorem 13 and the [consecutive-board question on p. 21](https://arxiv.org/pdf/2508.02545#page=21). The 21 and 23 families are disjoint, excluding every earlier cutoff for either statement.
 
 [Independent column A374936, sides 6 through 100](b374936.txt). John King's [individual entry](https://oeis.org/A374936) ends at 18 in the snapshot checked. The joint table continues to side 22. For example sides 23, 24 and 25 give 394, 418 and 442.
 

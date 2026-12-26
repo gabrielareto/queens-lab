@@ -41,6 +41,10 @@ Subtract floor(n/2) from both zero-based coordinates, using the same convention 
 
 Their gains on growing the board by two are exactly 8j. All occupied axes have absolute coordinate at most 2 and the diagonal labels have absolute value at most 3. Every intersection is within [−5,5]². All lines therefore gain two cells with no new overlaps. Direct evaluation at the first side of each parity proves sharpness throughout the indicated ranges. At side 10 four queens cover up to 92, exceeding 88. At side 12 five cover up to 134, exceeding 132.
 
+### Score versus persistence
+
+These patterns establish scores. In the [fixed coordinates used to compare consecutive boards](../thresholds/README.md#exact-small-cases), add one to both coordinates of the displayed patterns on **even** sides. Keeping the four-queen pattern above literally unchanged in that other coordinate system scores only 118 on side 12. The different set $(-2,0),(-1,2),(0,-1),(1,1)$ scores 120 there and remains optimal with fixed coordinates on every side from 11. The [threshold proof](../thresholds/thresholds.pdf) also handles unrestricted optima and proves that no set can start earlier.
+
 ## What was checked
 
 Run `python3 verify.py --full` here with Python 3.10+ and a C++17 compiler (GCC or Clang). The default command without the flag only checks the stored records and witnesses. The optional `--export` rebuilds the column files. No third-party Python packages are used.
@@ -53,4 +57,4 @@ Run `python3 verify.py --full` here with Python 3.10+ and a C++17 compiler (GCC 
 
 John King, [A374934](https://oeis.org/A374934) and [A374935](https://oeis.org/A374935) (2024). The individual entries consulted stop at side 18. Mia Muessig's [joint table for A376732](https://oeis.org/A376732/b376732.txt), indices 175–176, 194–195, 214–215 and 235–236, also covers sides 19–22 for these columns. The files here are generated from computations and the induction, with OEIS used for comparison. The auxiliary bounds agree with [A374933](https://oeis.org/A374933) and [A375116](https://oeis.org/A375116).
 
-H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson, [Thresholds of Queen covers](https://arxiv.org/pdf/2508.02545#page=14), arXiv:2508.02545v2 (2026), pp. 14–16, discuss optimal families for the broader problem allowing attacks. The project draft *Linear thresholds for maximum coverage by queens* (21 December 2026, p. 7) already contained the value 16n−72. Here the three intersections use independence from the start. We claim no classification of all optimizers or priority for the formulas.
+H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson, [Thresholds of Queen covers](https://arxiv.org/pdf/2508.02545#page=14), arXiv:2508.02545v2 (2026), pp. 14–16, discuss optimal families for the broader problem allowing attacks. The 21 December 2026 project draft already contained the value 16n−72. The [revised note](../thresholds/thresholds.pdf) identifies all eventual four-queen optimizers. The independent-score proof here uses the three intersections from the start. No priority claim is made.
