@@ -38,6 +38,24 @@ $$
 
 **Adding a frame.** For $n\ge3h+1$ claim 1 applies and all the relevant independent placements lie within radius $h/2$. For one parity this is a fixed finite set of possible locations. Every intersection of nonparallel queen lines from these locations lies within radius $3h/2$. Indeed an axis offset is at most $h/2$, a diagonal offset at most h, and intersecting two diagonals gives coordinates of magnitude at most h. Intersections that miss the lattice remain off it for this parity. No two queens share a line. Each of the 4k lines gains exactly two cells on adding a frame, with all new cells distinct. Therefore **every** independent placement in this central region gains exactly 8k. All competitors within t on either board belong to this region. Comparing their scores proves claim 2.
 
+## The least thresholds have linear order
+
+[Section 8 of Agrawal et al.](https://arxiv.org/pdf/2508.02545#page=21) asks for growth rates of the nonattack and stabilization thresholds. For precision, define $N_1(k,t)$ and $N_2(k,t)$ as the **least** cutoffs, starting at sides that admit k distinct cells. Consider the full family of placements with coverage at least $U_k(n)-t$, allowing attacks. From the first cutoff onward every member is nonattacking. From the second onward the family at n equals the family at n+2 for every n. Setting $t=0$ gives the exact-optimum questions.
+
+$$
+\max\{k,\lfloor t/4\rfloor+1\}\le N_1(k,t)\le14(k-1)+3+t,
+$$
+
+$$
+N_1(k,t)\le N_2(k,t)\le33(k-1)+7+3t.
+$$
+
+The upper bounds are the two claims above. Stabilization from any side forces nonattack there and at all later sides. Otherwise the same attacking set would persist under repeated enlargement by two, contradicting claim 1.
+
+For $k\ge3$, the board of side $k-1$ admits k distinct cells and forces two queens into the same row. This gives $N_1\ge k$. For $k=2$ the smallest admissible side is already two. When $t<4k$, this suffices for the stated lower bound. Otherwise take $n=\lfloor t/4\rfloor\ge k$. Deleting a queen from a maximizing k-set shows $U_k(n)-U_{k-1}(n)\le4n-3$. Start with an optimal $(k-1)$-set and add a queen in a row already occupied. This is possible since $k-1<n$. Coverage cannot decrease, so the resulting attacking placement is within $4n-3\le t$ of the optimum. Therefore $N_1>n$.
+
+In particular both least thresholds are $\Theta(k+t)$, with absolute constants. At $t=0$ this gives $k\le N_1(k,0)\le14k-11$ and $N_1(k,0)\le N_2(k,0)\le33k-26$. This conclusion concerns the size at which optimization stabilizes. It does not bound the cost of counting the optimizers.
+
 ## Scope, checks and sources
 
 `python3 verify.py` checks the single-queen formula, the positions of the three crossings and distinctness by row and column labels for all ordered independent pairs on sides 1 to 16. The proof for arbitrary k is analytic. It uses a finite set for comparison without iterating through it. Listing all configurations in this region could still cost exponentially much in k. The bound gives no formula for their number and never reaches $k=n$.

@@ -12,6 +12,16 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 python3 results/six-queens/check_witness.py
 ```
 
+## A general question about thresholds
+
+How large must the board be for all optimal k-queen covers to be nonattacking, and for the family of optimizers to stop changing when a frame is added? For the **least** such cutoffs we obtain
+
+$$
+k\le N_1(k)\le14k-11,\qquad N_1(k)\le N_2(k)\le33k-26\quad(k\ge2).
+$$
+
+Both grow linearly in k. The [analytic argument](results/frames/README.md) addresses the order-of-growth question in [Agrawal et al., Section 8](https://arxiv.org/pdf/2508.02545#page=21) and covers any fixed shortfall from the maximum. These bounds are sufficient, often loose, and open for review.
+
 ## What is established, and how
 
 $Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions.

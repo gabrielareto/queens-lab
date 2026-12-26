@@ -5,7 +5,7 @@ El repositorio agrupa resultados que se pueden comprobar por separado. [El índi
 ## Qué merece una primera lectura
 
 1. **[La excepción de lado 21](results/six-queens/README.md).** Basta comprobar 441 casillas para ver que seis reinas cubren 347. Contar todas las configuraciones óptimas exige una prueba adicional.
-2. **[Los marcos](results/frames/README.md).** Orientar el tablero hacia el borde más lejano extiende el argumento de [cuatro y cinco reinas](results/coverage/README.md) al interior. Permite acotar a qué distancia del centro puede estar una reina casi óptima.
+2. **[Los marcos](results/frames/README.md).** Orientar el tablero hacia el borde más lejano extiende el argumento de [cuatro y cinco reinas](results/coverage/README.md) al interior. La prueba propuesta implica que los dos umbrales mínimos crecen linealmente con k. A partir del primero toda colocación de máxima cobertura es independiente. A partir del segundo el conjunto de óptimos permanece idéntico al añadir una corona de casillas, pasando de lado n a lado n+2.
 3. **[Casillas disponibles](results/vacancies/README.md).** Desde el lado 24, el mínimo para seis reinas se alcanza 32 veces. Una casilla más es imposible. Con dos más hay 84 colocaciones en lado par y 80 en lado impar. Estas frecuencias cubren una parte diminuta de la distribución.
 4. **[La auditoría de A348129](results/placements/README.md).** La fila de lado 11 tiene un segundo contraste completo. El archivo candidato termina ahí. En las cuatro filas siguientes quedan 18 valores pendientes de otra comprobación individual.
 
