@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Linear thresholds for maximum queen coverage"
+  name: "Queens Lab"
   authors: ["OpenAI ChatGPT (Lean formalization)"]
   license: "NOASSERTION"
-  description: "Least cutoffs, exact deficits and an independent coverage corollary on ordinary square boards."
+  description: "Coverage thresholds, a conditional finite-to-infinite transfer and finite probability inequalities."
 sources:
   - title: "Linear thresholds for maximum queen coverage"
     type: "original-proof"
@@ -20,10 +20,20 @@ sources:
     location: "Section 8, p. 21"
     relationship: "background"
     note: "The growth questions at deficit zero motivated this development."
+  - title: "Optimal and near-optimal covers by five and six queens"
+    type: "original-proof"
+    location: "Section 5, transfer from finite data"
+    relationship: "formalizes"
+    note: "Conditional on the six independent upper bounds and four unrestricted anchors."
+  - title: "Row and column information in random queen placements"
+    type: "original-proof"
+    location: "Finite probability implications of the list theorem in Section 2"
+    relationship: "formalizes"
+    note: "Rational finite list inequalities only. No concentration theorem."
 classification:
   arxiv: ["math.CO"]
 status:
-  scope: "Theorem 1, all integer q >= 2 and t >= 0. No claim for Theorems 4 or 7, Proposition 5, Lemma 6, or finite tables."
+  scope: "Transfer for five and six queens given ten finite hypotheses. Finite rational list bounds. In Linear thresholds, Theorem 1, all integer q >= 2 and t >= 0. No claim for Theorems 4 or 7, Proposition 5, Lemma 6, or finite tables."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -46,6 +56,24 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
       literature_dependencies: []
+    - declaration: Queens.SixBands.sharp_tail
+      file: SixBands.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-pair.json
+      literature_dependencies: []
+    - declaration: Queens.MaskLists.list_bound
+      file: MaskLists.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-pair.json
+      literature_dependencies: []
+    - declaration: Queens.MaskLists.short_list
+      file: MaskLists.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-pair.json
+      literature_dependencies: []
 automation:
   methods:
     - method: agent
@@ -53,9 +81,9 @@ automation:
       framework: "Codex"
       tool_setup: "Lean 4.37.1, Std only. Parallel development of local replacement, frame geometry and the transfer step. Integrated proofs of the lower bound and exported targets."
       prompting_notes: "Prioritize the general theorem and check whether full verification is feasible."
-  notes: "Human-directed investigation. All Lean code was produced by AI. Separate historic compute and spend figures unavailable."
+  notes: "Human-directed investigation. All Lean code was produced by AI. See pair-review.md for the two newer papers, the separate proof replay and the additional sandbox limitation. Separate historic compute and spend figures unavailable."
 fidelity:
   divergences: "The public specification uses injective Fin q labellings, without counting label permutations. The score is specified as cardinality of an extensional union. Positivity and feasibility replace a square root expression. Doubled coordinates avoid real arithmetic."
 review:
   status: "self-assessed"
-  notes: "Same-project AI checks. Human verification of correspondence with the paper remains open. Three deliberate comparison stubs in Challenge.lean are excluded from proof counts."
+  notes: "Same-project AI checks. Human verification of correspondence with the paper remains open. Six deliberate comparison stubs across Challenge.lean and BandsListChallenge.lean are excluded from proof counts."

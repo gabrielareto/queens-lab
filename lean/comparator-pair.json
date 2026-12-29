@@ -1,0 +1,10 @@
+{
+  "challenge_module": "BandsListChallenge",
+  "solution_module": "BandsListSolution",
+  "theorem_names": [
+    "Queens.SixBands.sharp_tail",
+    "Queens.MaskLists.list_bound",
+    "Queens.MaskLists.short_list"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

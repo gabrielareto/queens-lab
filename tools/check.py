@@ -32,6 +32,8 @@ run('six-queens',extended=True)
 if args.full:
     run('six-queens','audit21.py')
 run('vacancies',extended=True)
+run('bands',extended=True)
+run('signals')
 for path in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^ )]+)\)',path.read_text()):
         if link.startswith(('https://','http://','#')):

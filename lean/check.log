@@ -1,0 +1,8 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+403dd78473b5f28d7a9a86f7498fd04504751a3c
+2c8abf2cc99c6ac14ba986f9af8e3c709fcc12f7
+'Queens.SixBands.sharp_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queens.MaskLists.list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Queens.MaskLists.short_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SixBands
+replaying MaskLists
