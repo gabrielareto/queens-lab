@@ -30,3 +30,9 @@ The [four thresholds](results/thresholds/README.md) are functions of the **numbe
 [First three vacancy frequencies for six queens](results/vacancies/frequencies.csv) are indexed by board side. They have no A-number assigned here. Their normalization uses an external rational series. Please see each result's source notes before reuse.
 
 For cross-checks only, the placement audit also uses [A287227](https://oeis.org/A287227), [A348130](https://oeis.org/A348130), [A178721](https://oeis.org/A178721) and [A252593](https://oeis.org/A252593). Their inclusion does not claim an extension.
+
+## Coverage levels and information
+
+**29 December 2026.** The [new coverage table](results/bands/second_check.csv) contains all sets by score through deficit two in aggregate. For each queen count k and board side n the unrestricted maximum is also attained independently throughout the recorded range. For [A374935](https://oeis.org/A374935) and [A374936](https://oeis.org/A374936) use the maximum column and the independent formulas above. For [A376732](https://oeis.org/A376732) cross-check the triangle offset first. In particular 20 at (5,17) counts optimizers, while 233 is the maximum. Similarly 16 at (6,21) counts optimizers and 347 is the maximum.
+
+Independent frequencies at deficit j are countj minus attacksj. Each such placement allows n squared minus maximum plus j insertions. The [data dictionary](results/bands/check-note.md), [least cutoffs](results/bands/verify.py) and [two-search comparison](results/bands/compare_checks.py) support these separate claims. The [information result](results/signals/README.md) describes an asymptotic rate. It contributes no exact terms to A348129 or A000170. No sequences were submitted in this round.

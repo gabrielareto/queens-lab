@@ -4,9 +4,16 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 
 [Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
 
+## Two follow-up papers
+
+[Manuscripts, single-source uploads and audit](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)
+
+* **[Optimal and near-optimal covers by five and six queens](results/bands/bands.pdf)**. Five queens on side 17 have 20 optimal placements. Six queens on side 21 attain 347 in 16 ways. The [evidence](results/bands/README.md) covers the top three score levels, exact transitions and parity tails.
+* **[Row and column information in random queen placements](results/signals/signals.pdf)**. How many pairs of row and column reports capture a fixed fraction of legal placements? The [argument](results/signals/README.md) includes biased labels, a counterexample to simple balance and applications to other matching problems. It constrains explicit lists. The concentration proof is not formalized.
+
 ## Linear thresholds for maximum queen coverage
 
-[Manuscript](results/thresholds/thresholds.pdf) · [Lean 4 proofs](lean/README.md) · [Evidence and source package](docs/hexagon.md) · [Small cases](results/thresholds/README.md)
+[Hexagon 2612.08609v1](https://hexagonmath.org/2612.08609v1) · [Manuscript](results/thresholds/thresholds.pdf) · [Lean 4 proofs](lean/README.md) · [Evidence and source package](docs/hexagon.md) · [Small cases](results/thresholds/README.md)
 
 Four queens illustrate the distinction. One fixed pattern can win at every size from **11**. The entire family only stabilizes by parity from **15**. The [finite test](results/thresholds/README.md#a-finite-test-for-an-infinite-tail) explains how a calculation on finitely many boards can settle an infinite tail.
 

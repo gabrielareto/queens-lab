@@ -2,7 +2,7 @@
 
 [Read the paper](../results/thresholds/thresholds.pdf) · [Single source](../results/thresholds/thresholds.tex) · [Formal specification](../lean/Specification.lean) · [Contributions](../CONTRIBUTIONS.md#coverage-thresholds) · [OEIS evidence](../SEQUENCES.md#evidence-for-future-coverage-updates)
 
-**26 December 2026. Public research copy prepared for deposit.** This record does not indicate submission, moderation, independent human review or a claim of priority. The manuscript's proof and computation links point to [code revision 2078a106500d](https://github.com/gabrielareto/queens-lab/tree/2078a106500d9fb7b86c787f9bf7c21c63016a33/lean). That revision freezes the source of the checks, including the Lean solution. Use the manuscript linked above for the revised lower bound.
+**[Hexagon 2612.08609v1](https://hexagonmath.org/2612.08609v1).** The public record implies no independent human review or priority. See also the [two follow-up manuscripts](papers.md). The manuscript's proof and computation links point to [code revision 2078a106500d](https://github.com/gabrielareto/queens-lab/tree/2078a106500d9fb7b86c787f9bf7c21c63016a33/lean). That revision freezes the source of the checks, including the Lean solution. Use the manuscript linked above for the revised lower bound.
 
 ## What the result adds
 

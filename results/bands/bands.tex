@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18374A}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{gray}{HTML}{4A6170}
+\definecolor{pale}{HTML}{E8F4F2}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal and near-optimal covers by five and six queens},pdfauthor={Gabriel Arellano (project contributor)}}
+\usepackage{mathtools}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\logp}{\operatorname{log}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newtheorem{corollary}{Corollary}
+\emergencystretch=1.5em
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} QUEENS LAB \enspace / \enspace NEAR-MAXIMUM COVERAGE}
+\fancyhead[R]{\small\sffamily\color{gray}29 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{gray}AI-generated proofs \enspace / \enspace Independent human review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\focus}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}\sffamily #1}}\endgroup\par\medskip}
+\newcommand{\parttitle}[1]{\par\bigskip\noindent{\color{navy}\sffamily\Large\bfseries #1}\par\medskip}
+\setlength{\parskip}{2.6pt}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\Opt}{\mathcal O}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\con}{\mathrm{con}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\Irr}{\mathcal I}
+
+\newcommand{\repo}{https://github.com/gabrielareto/queens-lab}
+\newcommand{\rev}{db22a53360a2f74380dd8644102a1102e18f3d2c}
+\newcommand{\file}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\code}[2]{\href{\repo/tree/\rev/#1}{#2}}
+\begin{document}
+\color{navy}
+{\noindent\sffamily\bfseries\fontsize{24.88}{28}\selectfont Optimal and near-optimal covers\\by five and six queens\par}
+\medskip
+\noindent{\sffamily\large Gabriel Arellano}\quad{\small\sffamily Project contributor\enspace$\cdot$\enspace
+\href{https://orcid.org/0000-0003-3990-5344}{ORCID 0000-0003-3990-5344}\enspace$\cdot$\enspace
+\href{https://scholar.google.es/citations?user=aUp3K7wAAAAJ&hl=es}{Google Scholar}}
+\par\noindent{\small\sffamily AI-generated arguments, code and text. See \hyperref[credits]{contributions and verification}.}
+\medskip
+
+\noindent\textbf{Abstract.}
+Place five or six queens on distinct squares, allowing attacks, and count the
+union of their closed neighbourhoods. We determine all placements at each of
+the top three possible integer scores from side 9 for five queens and side 13
+for six. The score one below the maximum disappears permanently at sides
+15 and 24, respectively. We compute the least sides for nonattack, stabilization
+within each parity and persistence of a single optimum. On side 17 a dilation
+doubles the number of five-queen optimizers from ten to twenty. On side 21 a
+six-queen corner pattern beats the eventual family by one. Two finite searches
+and a geometric induction give a computer-assisted proof. The passage from
+specified finite inputs to all sides from 48 is formalized in Lean.
+
+\parttitle{1\quad Three different transitions}
+On the board of side 12 a set of five queens already maximizes coverage
+on every subsequent board when kept in place. The eventual formula for
+the score starts at 13. The full set of winners continues changing until
+18. This difference matters when a table of optimal examples is used
+to predict behaviour on larger boards.
+
+Use the centred board $B_n=I_n^2$ of \cite{AJKL}, with
+$I_n=\{-\lfloor(n-1)/2\rfloor,\ldots,\lfloor n/2\rfloor\}$.
+For a set $P$ of $q$ cells let $c_n(P)$ count cells sharing a row, column,
+sum or difference with a cell of $P$. This includes the queens themselves.
+Taking whole lines gives the same union as ordinary ray attacks with occupied
+squares included. A blocked ray meets a queen covering the continuation.
+Count distinct sets separately, even if related by a symmetry.
+
+Let $U_q(n)$ be the maximum over all sets and $M_q(n)$ the maximum over
+independent sets, whose queens are pairwise nonattacking. Write
+\[
+ \calF_j(q,n)=\{P\subset B_n:|P|=q,\ c_n(P)=U_q(n)-j\}.
+\]
+An empty family is meaningful. We study exact integer deficits $j=0,1,2$.
+
+\focus{At side 23 six queens can leave 135, 136 or 137 squares free.
+At side 24 they can leave 158 or 160, but never 159. This gap of one
+missing value persists at every larger size.}
+
+The general bounds in \cite{Prev} imply eventual stabilization. Here we
+locate the last exceptions and count the placements, including near-optima.
+The finite data and proofs below suffice without assuming the general theorem.
+\newpage
+\parttitle{2\quad Exact results}
+Let $e=n\bmod2$. In each range below $U_q=M_q$. None of these equalities
+alone rules out attacking ties.
+\begin{theorem}\label{main}
+The common maximum is given by the following table, with entries in order
+of increasing side when a list is given.
+\[
+\begin{array}{cll}
+\toprule
+q& n & U_q(n)=M_q(n)\\ \midrule
+5 & 9,\ldots,11 & n^2\\
+  &12&134\\
+  &n\ge13&20n-108+e\\[2pt]
+6 &13,\ldots,21&165,186,209,231,255,277,301,323,347\\
+  &n\ge22&24n-158\\
+\bottomrule
+\end{array}
+\]
+The three exact families are constant within each parity from the sides
+shown below. All their placements are independent there. The table gives
+their sizes, with every image counted once.
+\[
+\begin{array}{ccrrr}
+\toprule
+q&\text{side}&|\calF_0|&|\calF_1|&|\calF_2|\\\midrule
+5&\text{even},\ n\ge18&40&0&16\\
+5&\text{odd},\ n\ge19&10&0&48\\
+6&\text{even},\ n\ge24&32&0&84\\
+6&\text{odd},\ n\ge25&32&0&80\\\bottomrule
+\end{array}
+\]
+For five queens $\calF_1$ is empty and $\calF_2$ nonempty on every side
+from 15. For six this holds from 24. Both starting sides are least possible.
+\end{theorem}
+
+For $t=0,1,2$, let $N_1(q,t)$ be the least side from which all placements
+in the first $t+1$ families are independent. Let $N_2(q,t)$ be the least
+side from which $\calF_j(q,n)=\calF_j(q,n+2)$ for every $j\le t$ at
+every subsequent $n$, including the starting side. Use $N_4^{\rm con}$
+for the least side from which one fixed placement wins on every consecutive
+side. In \cite{Prev} stabilization concerns the union of the levels
+through $t$. Here we ask for equality level by level. Both conventions
+give the same cutoffs below.
+\begin{theorem}\label{cuts}
+The least cutoffs are as follows. Triples list $t=0,1,2$ in order.
+\[
+\begin{array}{ccccc}
+\toprule
+ q&N_1&N_2&N_4^{\rm con}&\text{permanent winners from }N_4^{\rm con}\\
+ \midrule
+ 5&(10,10,13)&(18,18,18)&12&2\\
+ 6&(14,14,15)&(22,24,24)&22&16\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+The full lists of coordinates are specified constructively by the
+finite enumeration in Section 4, using only two final sides to represent
+the infinite remainder. A compact \file{results/bands/second_check.csv}{table}
+records all intervening counts, attacks, equality tests and intersections.
+\newpage
+\parttitle{3\quad Two exceptional odd boards}
+The discussion of cover-fundamental solutions in \cite[pp.~15--17]{AJKL}
+gives ten five-queen optimizers for odd sides from 17, and four
+eight-member six-queen classes covering 346 on side 21. The two boundary
+cases behave differently. The first has an extra tie. The second has a
+better score. These observations concern the examples and starting sides,
+leaving the general existence results intact.
+
+\textbf{Five queens.}
+Consider the two sets
+\[
+ \begin{split}
+ P&=\{(-2,-2),(-1,0),(0,2),(1,-1),(2,1)\},\\
+ Q&=\{(-2,-1),(-1,2),(0,0),(1,-2),(2,1)\}.
+ \end{split}
+\]
+The orbits of $P,Q,3P,3Q$ under the eight symmetries of the odd board
+are disjoint and have sizes $8,2,8,2$. Indeed $P$ has trivial stabilizer,
+$Q$ has the four rotations, and radius and presence of the centre
+distinguish the four orbits. Both patterns and their dilates are independent.
+
+Here is a hand count at side 17. The rows and columns contribute
+$5\cdot17+5\cdot12=145$ in each case. For $P,Q$ the remaining indices
+on both axes are $\pm3,\ldots,\pm8$. Each sum or difference label $d$
+has $2(6-|d|)$ residual hits, since opposite or equal signs, respectively,
+are required. The two families of hits are disjoint.
+For $3P,3Q$, the occupied indices are precisely the multiples of three.
+The remaining indices form two residue classes, each of size six.
+An equal-residue pair can give only a difference hit and opposite residues
+only a sum hit. Each label $3d$ again has $2(6-|d|)$ hits, by pairing
+the two identical or reflected arithmetic progressions. The sums of
+absolute values over the two label families are $10+6$ for $P$ and
+$8+8$ for $Q$. Thus all twenty score
+\[
+ 145+2(60-16)=233 .
+\]
+At side 19 the dilates have 165 axis hits, the same 88 residual hits and
+four new corner hits, giving 257 against 273 for the undilated sets.
+No cell with just one index divisible by three can add a diagonal hit.
+
+\textbf{Six queens.}
+The set $\{(-10,-10),(-2,3),(-1,0),(0,2),(1,-1),(2,1)\}$ scores 347
+on side 21, but only 389 on side 23 against 394. Its eight images are disjoint from the eight images
+of the example in \cite{Prev}. Together they give all sixteen optima. The number 347 already appears in
+\cite[item 216]{Triangle}. Section 4 proves optimality and completeness.
+A short \file{results/bands/check_dilates.py}{direct check} tests these scores
+without using the optimizing searches.
+\newpage
+\parttitle{4\quad Finite computation}
+For each row of Theorem~\ref{main} through side 49, use its predicted
+maximum $B$ as a falsifiable target. Enumerate \emph{all} sets of $q$
+distinct cells covering at least $B-2$, allowing attacks. Reject the
+prediction if any hit beats $B$ or if no independent hit reaches $B$.
+For a partial placement write $D$ for the remaining shortfall from $B-2$,
+$r$ for the number of missing queens, and $g_i$ for the number of
+currently uncovered cells in the shadow of a remaining square $i$.
+The sum of these gains over any completion bounds its true gain from above.
+
+\textbf{Fixed order, without symmetry.}
+In \file{results/bands/second_check.cpp}{the first search} each square
+has a bit mask built by eight rays. At each node branch on every square $i$
+with $rg_i\ge D$. Remove $i$ and any earlier square that also passed
+this test. Retain earlier squares of lower gain. If $r\ge2$ remove
+any other $j$ for which
+\[
+ g_i+g_j+(r-2)\max_s g_s<D .
+\]
+All gains in this inequality refer to the parent. Every successful
+completion has a first member satisfying the average test, and all
+its other members pass the second inequality in the retaining direction.
+It survives in precisely this branch. Iterate with the covered union
+updated. For $r=1$ emit every successful last choice. These rules remain
+valid when $D\le0$.
+
+\textbf{Ranked order and symmetry.}
+The \file{results/bands/symmetric_check.cpp}{other implementation}
+constructs coverage by coordinate tests. A member of largest initial
+score $g$ can be sent by symmetry into $0\le x\le y\le(n-1)/2$ in
+zero-based array coordinates. The other members have initial score
+$h\le g$ with $(q-1)g+h\ge B-2$.
+Thereafter rank by decreasing current gain, breaking ties by index.
+If $i$ is the first member of a successful completion, the top $r$ gains
+in the suffix starting there sum to at least $D$. Any further member
+$j$ satisfies $(r-1)g_i+g_j\ge D$. Both bounds decrease along the
+corresponding loops. Keep that suffix after $i$, apply the pair bound,
+and rerank on descent. Expand hits under all eight symmetries, removing
+duplicates. In centred coordinates reflection is $x\mapsto1-e-x$.
+
+\textbf{Comparison.}
+The \file{results/bands/compare_checks.py}{comparator} requires equality
+of the two sets of sets on each board. It recounts scores by testing cells
+outside the occupied axes against the diagonal labels and checks all
+four projections for attacks. The $41+37=78$ cases yielded $14{,}762$
+placements in the three levels combined. No hit exceeded $B$ and each
+maximum had an independent witness. Hence the finite assertions on
+scores follow. Both searches have fixed depth at most six, with at most
+$O(n^{12})$ ordered choices before pruning and polynomial work per node.
+\newpage
+\parttitle{5\quad Passage to every larger side}
+Write $B_1=4n-3$, $B_2=8n-20$, $B_3=12n-43-e$, $B_4=16n-72$ and
+use the linear formulas of Theorem~\ref{main} as $B_5,B_6$. The
+following argument also specifies the finite inputs for the Lean proof.
+
+\textbf{Auxiliary upper bounds.}
+An interior set of $q$ queens loses at most $8q$ cells on deleting the
+frame, since each of its $4q$ lines loses two. For independent queens
+with a queen on the edge, take it as origin on the top edge, with positive
+first coordinate pointing inward. Each other queen $(x,v)$ shares with
+it at least the three cells
+\[
+ (x,0),\quad (0,v),\quad (|v|,v).
+\]
+They lie on the board and are distinct across the other queens by
+independence. Thus removing this edge queen loses at most
+$3n-2-3(q-1)=3n-3q+1$ cells. For $q=2,3,4$ the independent upper
+bounds $B_q$ hold on sides 15 and 16 by
+\file{results/coverage/pair_check.csv}{finite checks}. Starting at 17,
+induct on $q$ and then by parity on $n$. The edge bounds are respectively
+$7n-8$, $11n-28$ and $15n-54-e$, each at most $B_q$.
+The interior bound follows from $B_q(n)-B_q(n-2)=8q$.
+Here $B_1$ follows by summing the four line lengths and removing the
+three repeated copies of the queen.
+
+\textbf{Excluding attacks and edges.}
+If two queens attack, removing one leaves their common line covered and
+loses at most $3(n-1)$ cells. Thus for $n\ge50$ the bounds through
+$q=4$ hold unrestrictedly by induction, since
+$B_{q-1}+3(n-1)<B_q$ for $2\le q\le4$.
+Now treat five queens and then six. At the same side, the gaps below $B_q$
+from the two removal bounds are
+\[
+\begin{array}{ccc}
+\toprule
+q&B_q-B_{q-1}-3(n-1)&B_q-B_{q-1}-(3n-3q+1)\\ \midrule
+5&n-33+e&n-22+e\\
+6&n-47-e&n-33-e\\\bottomrule
+\end{array}
+\]
+Both gaps are at least three. Every set scoring at least $B_q-2$
+is therefore independent and interior. Removing the frame retains
+a score of at least $B_q(n-2)-2$.
+
+\textbf{Exact reverse passage.}
+At sides 48 and 49 all sets in these levels are independent with all
+coordinates of magnitude at most five. Their diagonal offsets are at
+most ten in magnitude, so all crossings of nonparallel lines lie in
+$[-15,15]^2$. Each new frame adds exactly $8q$ distinct hits.
+Thus every smaller candidate persists and every larger candidate arises
+this way, with unchanged deficit. Induction preserves the box, the
+maximum and every level in both directions.
+\newpage
+
+\parttitle{6\quad Locating the least sides}
+The induction in Section 5 reduces all later comparisons to the finite
+record. The following boundary data give both the transition and the
+failure immediately before it. Column $a_j$ counts sets at deficit $j$
+containing at least one attacking pair. The last column counts sets
+winning on every side starting with the indicated one.
+\[
+\begin{array}{ccrrrrrrrr}
+\toprule
+q& n& U_q & |\calF_0| &|\calF_1|&|\calF_2|&a_0&a_1&a_2&\text{common}\\
+\midrule
+5&9&81&114&560&7012&22&344&4776&0\\
+&10&100&8&0&88&0&0&0&0\\
+&11&121&2&0&0&0&0&0&0\\
+&12&134&56&48&200&0&0&8&2\\
+&13&153&66&32&72&0&0&0&10\\
+&14&172&112&16&24&0&0&0&10\\
+&15&193&20&0&136&0&0&0&10\\
+&16&212&80&0&32&0&0&0&10\\
+&17&233&20&0&48&0&0&0&10\\
+\midrule
+6&13&165&72&0&32&8&0&32&0\\
+&14&186&64&32&144&0&0&32&0\\
+&15&209&80&0&128&0&0&0&0\\
+&16&231&48&64&32&0&0&0&0\\
+&17&255&16&0&16&0&0&0&0\\
+&18&277&32&16&16&0&0&0&0\\
+&19&301&16&0&0&0&0&0&0\\
+&20&323&32&48&0&0&0&0&0\\
+&21&347&16&32&0&0&0&0&0\\
+&22&370&32&32&100&0&0&0&16\\
+&23&394&32&16&80&0&0&0&16\\
+\bottomrule
+\end{array}
+\]
+
+For each $t$ the last positive sum of $a_0,\ldots,a_t$ gives the side
+immediately before $N_1$. For five queens there are twenty optimizers
+at 17 against ten at 19. For six there are sixteen at 21 against
+thirty-two at 23. The six-queen optima agree at 22 and 24, and at
+every pair two apart thereafter. But at 23 the three counts are
+$(32,16,80)$ against $(32,0,80)$ at 25. These comparisons prove minimality
+also for the cumulative version of $N_2$ in \cite{Prev}.
+
+For persistence, intersect the optimizing sets from side 49 backwards.
+For starts at or below 48 both stable parities occur, so this is the
+infinite intersection. The set $P$ of Section 3 works from 12, and
+$P\cup\{(4,-3)\}$ works for six from 22. The preceding intersections
+are empty. Finally, at sides 14 and 23 respectively there are placements
+of deficit one. The tables and the exact transfer prove all assertions
+of Theorems~\ref{main} and \ref{cuts}. \hfill$\square$
+\newpage
+\parttitle{7\quad Reproduction and limits}
+The \code{results/bands}{evidence directory} at the linked revision contains
+the programs, the table and a description of its fields. Use Python 3.10+
+and a C++17 compiler. From the repository root run
+\begin{verbatim}
+python3 results/bands/check_dilates.py
+python3 results/coverage/verify.py --full
+python3 results/bands/compare_checks.py
+\end{verbatim}
+The first command verifies the exceptional witnesses only. The second
+includes the auxiliary independent bounds via two methods. One ranks
+current gains. The other, \file{results/coverage/pair_check.cpp}{a ray search},
+places a queen nearest any edge in a canonical sector. Other queens lie
+within the same margin, on strictly later rows by independence. Their
+last two individual gains bound their joint gain. The third command
+performs both unrestricted searches and compares exact families.
+The input predictions are convenient cutoffs. The assertions require
+both attainment and exclusion above the cutoff.
+
+\textbf{Formal scope.}
+The Lean 4 theorem \file{lean/SixBands.lean}{\texttt{Queens.SixBands.sharp\_tail}}
+takes six auxiliary upper bounds and four finite cases at sides 48 and 49.
+For each of those four cases the premise requires the unrestricted
+maximum and independence and confinement to $[-5,5]^2$ for the top three
+levels. It proves these properties at every side from 48 and pointwise
+equivalence of the level predicates under a two-step enlargement.
+An injective labelling of a set suffices since the predicates ignore
+order. The ten finite inputs, program correctness, counts and least
+cutoffs are outside this formalization.
+The \file{lean/pair-review.md}{check record} describes kernel replay,
+comparison of the statements and limitations.
+
+\textbf{Relation to earlier work.}
+Agrawal et al.\ \cite{AJKL} introduce the unrestricted problem and
+display the eventual configurations. The equal eventual counts here
+are consistent with their examples beyond the exceptions in Section 3.
+King \cite{King} already described the central five-queen pattern. The
+individual coverage sequences and the joint table \cite{Triangle}
+contain many of the numerical values. Our predecessor \cite{Prev}
+gives the order of growth of the thresholds, the four-queen formula
+and a six-queen witness at 21. The emphasis here is on exhaustive
+families, exact cutoffs and the gap below the optimum.
+
+For an independent placement the number of legal insertions is
+$n^2-c_n(P)$. Wherever all three families are independent, their counts
+therefore describe the first three integer levels of the distribution
+of that number. Elsewhere subtract $a_j$ from each family size since
+$U_q=M_q$ on the tested ranges. No total count of placements or
+normalizing probability is needed.
+\newpage
+\phantomsection\label{credits}
+\parttitle{Contributions, AI use and verification}
+\noindent\textbf{Gabriel Arellano.}
+Arellano initiated a study of nonattacking queens through the union of
+the squares excluded by individual queens. In his earlier R work he
+indexed squares by concentric frames and computed the single shadow on
+frame $j$ as $3n-2+2(j-1)$, counting the outside frame first. He also
+studied overlapping shadows and the free cells left for another queen.
+These choices explain the use of closed neighbourhoods and of vacancies
+in Section 7. He asked to recover the earlier boundary arguments, to
+separate the enumeration cost from the formulas and to pursue exact,
+independently usable intermediate results. He selected this follow-up
+and requested targeted formal verification.
+
+\textbf{Mathematical development and implementation.}
+OpenAI's ChatGPT developed the arguments, generated the search code and
+Lean proofs, ran the checks and wrote the text. The earlier project
+calculation combined the three shared cells per neighbouring queen with
+finite bounds for independent placements. It found the six-queen corner
+example and the first vacancy frequencies. For this paper ChatGPT agents
+extended the search to unrestricted deficits zero through two for both
+queen counts, compared a fixed-order search with one using symmetries,
+identified the dilations at side 17 and checked the two corner orbits.
+They formalized the induction from ten finite inputs and compared the
+exported statements. The geometric questions and previous examples come
+from \cite{AJKL}. The known value 347 and earlier four-queen work are
+separated from the present claims above.
+
+\textbf{Verification limits.}
+The programs differ algorithmically but share a union bound and AI
+provenance. Tables derived from external generating functions play no
+role in the proof. Neither independent human verification nor a human
+review of the formal specification is documented. Arellano is the project
+contact. Prior model versions, costs and run times are incompletely
+recorded. We make no priority claim.
+
+\begin{thebibliography}{5}
+\small
+\bibitem{AJKL} H. Agrawal, S. Jahagirdar, P. Kant and U. Larsson.
+\href{https://arxiv.org/abs/2508.02545v2}{Thresholds of Queen covers}.
+arXiv:2508.02545v2 (6 August 2026), pp.~3--8, 14--17 and 21.
+\bibitem{Prev} G. Arellano, project contributor.
+\href{https://hexagonmath.org/2612.08609v1}{Linear thresholds for maximum queen coverage}.
+Hexagon 2612.08609v1 (2026), Theorems 1 and 7 and the side-21 example.
+\bibitem{King} J. King. \href{https://oeis.org/A374935}{OEIS A374935} and
+\href{https://oeis.org/A374936}{A374936} (2024). Maximum coverage by five and six independent queens.
+\bibitem{Triangle} J. King and M. Muessig, contributors.
+\href{https://oeis.org/A376732}{OEIS A376732}, independent coverage triangle
+(2024), \href{https://oeis.org/A376732/b376732.txt}{data file}, item 216.
+\end{thebibliography}
+\end{document}

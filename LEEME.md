@@ -2,6 +2,13 @@
 
 El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
 
+## Dos trabajos complementarios
+
+[Manuscritos, paquetes para Hexagon y comprobaciones](docs/papers.md) · [Alcance de Lean](lean/pair-review.md)
+
+* [Cobertura con cinco y seis reinas](results/bands/bands.pdf). En el tablero de lado 17 hay diez empates adicionales con cinco reinas. En el de lado 21 seis reinas cubren 347 casillas de 16 maneras. Se determinan los umbrales exactos para los tres primeros niveles de puntuación.
+* [Información por filas y columnas](results/signals/signals.pdf). El trabajo estima cuántos pares de patrones hacen falta para representar una fracción fija de las soluciones. Se aplica también a permutaciones, a ciertas familias de cuadrados latinos y al tablero toroidal bajo hipótesis explícitas. La cota se refiere a listas de patrones.
+
 ## Resultado principal
 
 [Umbrales lineales para la cobertura máxima](results/thresholds/thresholds.pdf) · [Demostración en Lean](lean/README.md) · [Archivos y comprobaciones](docs/hexagon.md)
