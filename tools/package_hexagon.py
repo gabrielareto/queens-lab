@@ -15,14 +15,15 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[1]
 names = {'thresholds': ('queens-thresholds', 'thresholds'),
          'bands': ('queen-covers', 'queen-covers'),
-         'signals': ('queen-information', 'queen-information')}
+         'signals': ('queen-information', 'queen-information'),
+         'width': ('queens-width', 'queens-width')}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--paper', choices=names, default='thresholds')
 args = parser.parse_args()
 stem, pdfstem = names[args.paper]
 source = root / 'results' / args.paper / (args.paper + '.tex')
-day = 26 if args.paper == 'thresholds' else 29
+day = {'thresholds': 26, 'width': 30}.get(args.paper, 29)
 out = args.output.resolve()
 out.mkdir(parents=True, exist_ok=True)
 package = out / (stem + '-hexagon.zip')
@@ -35,13 +36,21 @@ if re.search(rb'\\(input|include|includegraphics|write18|openout|usemintedstyle)
     raise SystemExit('Review external source dependencies first.')
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
-    entry = ZipInfo('main.tex', date_time=(2026, 12, day, 0, 0, 0))
-    entry.create_system = 3
-    entry.external_attr = 0o100644 << 16
+    files = {'main.tex': tex}
+    if args.paper == 'width':
+        for name in ['lean/Width11.lean', 'lean/lean-toolchain',
+                     'check_width.py', 'check_parity.py']:
+            path = source.parent / name
+            files['anc/' + path.name] = path.read_bytes()
     with ZipFile(work / package.name, 'w') as archive:
-        archive.writestr(entry, tex, compress_type=ZIP_DEFLATED, compresslevel=9)
+        for name, data in files.items():
+            entry = ZipInfo(name, date_time=(2026, 12, day, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
     with ZipFile(work / package.name) as archive:
-        if archive.namelist() != ['main.tex'] or archive.read('main.tex') != tex:
+        if archive.namelist() != list(files) or any(
+                archive.read(name) != data for name, data in files.items()):
             raise SystemExit('Unexpected source archive.')
         if archive.testzip() is not None:
             raise SystemExit('Corrupt archive.')
@@ -65,7 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
     print(next(line for line in log.splitlines() if 'Output written on' in line))
     pdf = (work / 'main.pdf').read_bytes()
     zipdata = (work / package.name).read_bytes()
-    if len(zipdata) > 100*2**20 or len(zipdata) + len(tex) > 250*2**20:
+    if len(zipdata) > 100*2**20 or len(zipdata) + sum(map(len, files.values())) > 250*2**20:
         raise SystemExit('Check current upload size limits.')
     for dest, data in [(package, zipdata), (preview, pdf)]:
         with dest.open('xb') as f:

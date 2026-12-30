@@ -34,6 +34,8 @@ if args.full:
 run('vacancies',extended=True)
 run('bands',extended=True)
 run('signals')
+run('width','check_width.py')
+run('width','check_parity.py')
 for path in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^ )]+)\)',path.read_text()):
         if link.startswith(('https://','http://','#')):

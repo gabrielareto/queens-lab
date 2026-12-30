@@ -2,6 +2,12 @@
 
 El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
 
+## Anchura típica de las soluciones de n reinas
+
+En cada intervalo de filas se ajustan dos reglas afines módulo n+1, una por paridad de la fila. Si elegimos una solución ordinaria al azar con probabilidad uniforme, el número mínimo de intervalos dividido por n converge en probabilidad a **1/4 para n par y 4/11 para n impar**. Esto vale simultáneamente en las ocho orientaciones. El menor contraejemplo a la conjetura 3.4 de Mikhailovskii tiene orden 11.
+
+[Artículo](results/width/width.pdf) · [Comprobaciones](results/width/README.md) · [Certificado Lean para 11](results/width/lean/README.md) · [Contribuciones y alcance](results/width/CONTRIBUTIONS.md)
+
 ## Dos trabajos complementarios
 
 [Manuscritos, paquetes para Hexagon y comprobaciones](docs/papers.md) · [Alcance de Lean](lean/pair-review.md)

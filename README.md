@@ -4,6 +4,12 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 
 [Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
 
+## The typical width of n-queens solutions
+
+For a uniform ordinary solution, how many consecutive intervals are needed to describe its values by separate modular affine rules on odd and even indices? The number divided by n tends in probability to **1/4 on even boards and 4/11 on odd boards**, in all eight orientations. The least counterexample to Mikhailovskii’s Conjecture 3.4 has order 11.
+
+[Paper](results/width/width.pdf) · [Proof and reproducible checks](results/width/README.md) · [Lean certificate at 11](results/width/lean/README.md) · [Contributions and limits](results/width/CONTRIBUTIONS.md)
+
 ## Two follow-up papers
 
 [Manuscripts, single-source uploads and audit](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)

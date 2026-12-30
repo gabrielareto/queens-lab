@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "Width11"
+  description: "An ordinary order-11 solution has width five in each orientation, refuting Mikhailovskii's Conjecture 3.4."
+  authors: ["OpenAI ChatGPT via Codex (generated Lean development)"]
+  license: "CC-BY-4.0"
+sources:
+  - title: "New explicit solution to the N-Queens Problem and its relation to the Millennium Problem"
+    authors: ["Dmitrii Mikhailovskii"]
+    id: "https://arxiv.org/abs/1805.07329v1"
+    type: "article"
+    location: "Definitions 1.3–1.5, 2.1–2.2, 3.1 and 3.3. Conjecture 3.4."
+    relationship: "other"
+    note: "The conjecture is translated and refuted. The original paper is the source of the question."
+  - title: "The typical width of n-queens solutions"
+    contributors:
+      - name: "Gabriel Arellano"
+        role: "Project direction and selection of the research question"
+    id: "../width.tex"
+    type: "original-proof"
+    location: "Proposition 2, the counterexample at 11"
+    relationship: "formalizes"
+    note: "Only the refutation and the exact widths at 11 are formalized. See ../README.md for AI and human roles."
+classification:
+  arxiv: ["math.CO"]
+status:
+  scope: "The order-11 counterexample, including both irreducibility conditions and all eight orientations."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Width11.refutation
+      file: Width11.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Width11.exact_width
+      file: Width11.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4 standard library. Finite reductions and omega. Additional check by two Python algorithms."
+      prompting_notes: "Audit the original definitions, formalize a counterexample and delimit the coverage."
+  notes: "AI generated the proof and replayed the source. Exact runtime cost of the AI work is unavailable."
+fidelity:
+  divergences: "The negated statement restricts to n > 3. An order-11 witness also refutes the unrestricted claim. Coordinates are zero-based until affine evaluation. The least-order argument is outside this certificate."
+review:
+  status: "agent-reviewed"
+  notes: "Kernel replays are documented in verification.txt. No independent human or external registry review is recorded."
+alignment:
+  namespace: Width11
+  statements:
+    - source: "Definitions 1.3–1.5"
+      lean: Width11.WidthLE
+    - source: "Definitions 2.1–2.2 and 3.1"
+      lean: Width11.QIrreducible
+    - source: "Definition 3.3"
+      lean: Width11.Fundamental
+    - source: "Negation of Conjecture 3.4 for orders greater than 3"
+      lean: Width11.refutation
