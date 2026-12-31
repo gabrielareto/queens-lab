@@ -1,5 +1,7 @@
 # Optimal and near-optimal covers by five and six queens
 
+[Hexagon 2612.11675v1](https://hexagonmath.org/2612.11675v1) · [PDF](bands.pdf) · [TeX](bands.tex) · [Source ZIP](queen-covers-hexagon.zip) · [Version record](../../docs/papers.md)
+
 All placements on distinct cells compete. A square counts if occupied or attacked. Distinct images under board symmetries count separately. The three levels consist of placements scoring exactly the maximum, one less and two less.
 
 * [Small witness checks](check_dilates.py) explain the ten extra ties for five queens at side 17 and a six-queen cover of 347 squares at side 21. A witness alone supplies a lower bound.

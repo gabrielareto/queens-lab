@@ -12,10 +12,10 @@ For a uniform ordinary solution, how many consecutive intervals are needed to de
 
 ## Two follow-up papers
 
-[Manuscripts, single-source uploads and audit](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)
+[Published versions, sources and checks](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)
 
-* **[Optimal and near-optimal covers by five and six queens](results/bands/bands.pdf)**. Five queens on side 17 have 20 optimal placements. Six queens on side 21 attain 347 in 16 ways. The [evidence](results/bands/README.md) covers the top three score levels, exact transitions and parity tails.
-* **[Row and column information in random queen placements](results/signals/signals.pdf)**. How many pairs of row and column reports capture a fixed fraction of legal placements? The [argument](results/signals/README.md) includes biased labels, a counterexample to simple balance and applications to other matching problems. It constrains explicit lists. The concentration proof is not formalized.
+* **[Optimal and near-optimal covers by five and six queens](https://hexagonmath.org/2612.11675v1)** (Hexagon 2612.11675v1). Five queens on side 17 have 20 optimal placements. Six queens on side 21 attain 347 in 16 ways. The [evidence](results/bands/README.md) covers the top three score levels, exact transitions and parity tails.
+* **[Row and column information in random queen placements](https://hexagonmath.org/2612.11677v1)** (Hexagon 2612.11677v1). How many pairs of row and column reports capture a fixed fraction of legal placements? The [argument](results/signals/README.md) includes biased labels, a counterexample to simple balance and applications to other matching problems. It constrains explicit lists. The concentration proof is not formalized.
 
 ## Linear thresholds for maximum queen coverage
 

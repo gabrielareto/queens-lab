@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[1]
 names = {'thresholds': ('queens-thresholds', 'thresholds'),
          'bands': ('queen-covers', 'queen-covers'),
-         'signals': ('queen-information', 'queen-information'),
+         'signals': ('queen-information-r1', 'queen-information-r1'),
          'width': ('queens-width', 'queens-width')}
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--output', type=Path, required=True)
@@ -23,7 +23,7 @@ parser.add_argument('--paper', choices=names, default='thresholds')
 args = parser.parse_args()
 stem, pdfstem = names[args.paper]
 source = root / 'results' / args.paper / (args.paper + '.tex')
-day = {'thresholds': 26, 'width': 30}.get(args.paper, 29)
+day = {'thresholds': 26, 'signals': 30, 'width': 30}.get(args.paper, 29)
 out = args.output.resolve()
 out.mkdir(parents=True, exist_ok=True)
 package = out / (stem + '-hexagon.zip')

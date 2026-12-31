@@ -25,7 +25,7 @@
 \emergencystretch=1.5em
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal} QUEENS LAB \enspace / \enspace MATCHINGS AND ENTROPY}
-\fancyhead[R]{\small\sffamily\color{gray}29 December 2026}
+\fancyhead[R]{\small\sffamily\color{gray}30 December 2026}
 \fancyfoot[L]{\footnotesize\sffamily\color{gray}AI-generated proofs \enspace / \enspace Independent human review pending}
 \fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -165,10 +165,12 @@ Here comparability is by positive absolute constants.
 \begin{proof}
 Strict concavity gives uniqueness on the compact feasible set. At $k<n$
 uniform weights are interior. At $k=n$ the axes are saturated. Mix the
-uniform weights with a proportion in $(0,1/n)$ of a permutation avoiding
-both longest diagonals. Such a permutation exists by Hall's theorem since
-the allowed graph has minimum degree at least $n-2\ge n/2$. Shorter diagonals
-remain slack. Mixing toward this point and using the infinite right derivative
+uniform weights with a permutation matrix avoiding both longest diagonals,
+giving the matrix weight $1/n^2$. Such a permutation exists by Hall's theorem
+since the allowed graph has minimum degree at least $n-2\ge n/2$.
+Each shorter diagonal starts with load at most $1-1/n$ and gains at most
+$(n-1)/n^2$, so its load stays below one.
+Mixing toward this point and using the infinite right derivative
 at zero excludes any unforced zero at the optimum.
 
 Stationarity, symmetry under transposition and the axis constraints give

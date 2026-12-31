@@ -1,5 +1,9 @@
 # Row and column information in random queen placements
 
+[Hexagon 2612.11677v1](https://hexagonmath.org/2612.11677v1) · [Published PDF](https://hexagonmath.org/pdf/2612.11677v1) · [TeX](signals.tex) · [Source archive](https://hexagonmath.org/src/2612.11677v1/files) · [Version record](../../docs/papers.md)
+
+**Version 1** uses the revised proof of Lemma 2 on page 3. The permutation matrix has weight $1/n^2$ so that every shorter diagonal stays strictly below capacity. The [earlier draft](archive/2026-12-29/README.md) is retained for comparison.
+
 What is lost by keeping just a list of the most frequent colour patterns? The occupied rows and columns are supplied for free. Each row and each column reports one symbol from the cell it contains. The two symbol rules can be different. The proposed theorem gives the exponential rate of the shortest lists retaining a fixed positive fraction below one of uniform legal placements, even for biased labels and a changing density. On an ordinary board with checkerboard colours this rate is log 4 per queen. Whole lists can still be aggregated by other algorithms. No general complexity lower bound follows.
 
 ## Proof map and checks

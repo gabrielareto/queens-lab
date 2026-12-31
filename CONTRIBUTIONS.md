@@ -34,7 +34,7 @@ Gabriel authorized publication for scrutiny. A commit made under his account doe
 
 ## Two follow-up papers
 
-See the dedicated statements on [page 8 of the coverage paper](results/bands/bands.pdf#page=8) and [page 12 of the information paper](results/signals/signals.pdf#page=12). The following is a public summary of instructions, decisions and observable tests. Private correspondence and raw conversations are excluded.
+See the dedicated statements on [page 8 of the coverage paper](results/bands/bands.pdf#page=8) and [page 12 of the information paper](https://hexagonmath.org/pdf/2612.11677v1#page=12). The following is a public summary of instructions, decisions and observable tests. Private correspondence and raw conversations are excluded.
 
 | Stage | Arellano’s input | Work by ChatGPT and limits |
 |---|---|---|
@@ -47,6 +47,8 @@ See the dedicated statements on [page 8 of the coverage paper](results/bands/ban
 OpenAI ChatGPT working through Codex (GPT-6, including parallel AI checks) generated the mathematical development, prose and code for this round. The public task summary is to audit the five- and six-queen results, extend the colour argument beyond its initial examples, try to falsify both, and formalize the most consequential feasible steps. The first target has finite witnesses and a uniform tail. The second isolates a limitation of listing patterns. General exact counting remains open in this project. The collaboration on coefficients and the Green problem are separate.
 
 The run used Linux x86-64 reporting AMD EPYC 9V74, Python 3.12.16, GCC 14.2.0, Lean 4.37.1 and pdfTeX 1.40.26. One timed comparison of the two unrestricted searches before integration took 42.472 s elapsed, 41.728 s user CPU and 0.641 s system CPU. This excludes the auxiliary searches, subsequent reruns, review and formalization. Historical model snapshots, exact hardware allocation, total elapsed and compute time, model usage and financial costs are unavailable. [Build record, checks and limits](docs/papers.md).
+
+**Published versions.** [The coverage paper](https://hexagonmath.org/2612.11675v1) uses the original source. During a further AI review of [the information paper](https://hexagonmath.org/2612.11677v1), ChatGPT made the mixing weight in Lemma 2 explicit and added the strict diagonal-load estimate. This revision is the first published version. The theorem statements and attribution are unchanged. The proof of this step is outside the Lean checks. See the [version record](docs/papers.md).
 
 ## Representation width
 
