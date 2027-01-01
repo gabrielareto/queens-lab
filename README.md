@@ -41,7 +41,9 @@ bash verify.sh
 lake env bash compare.sh /tmp/odd-exports-$$
 ```
 
-The last command needs an enabled Comparator sandbox. It runs the bundled checkers on the exported declarations. The project workflow runs the pinned full Palomar preflight on GitHub Actions. A signed report binds a run to source. Only an authorized later submission and registration can produce a registry entry. See the accompanying evidence for actual outcomes.
+The last command needs an enabled Comparator sandbox. It runs the bundled checkers on the exported declarations. If an export exists but the local sandbox could not start, use `lake env bash replay-export.sh /path/to/exports` for direct con-ron and NanoDa checks of the solution. That narrower test does not run the statement comparison, authenticate the export, or replace the full workflow.
+
+The project workflow runs the pinned full Palomar preflight on GitHub Actions. A signed report binds a run to source. Only an authorized later submission and registration can produce a registry entry. See the accompanying evidence for actual outcomes.
 
 ## Contributions
 
