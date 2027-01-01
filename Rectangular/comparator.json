@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoardCheck.eight",
+    "BoardCheck.family",
+    "BoardCheck.shift_and_trim",
+    "BoardCheck.gap",
+    "BoardCheck.all_m",
+    "BoardCheck.all_large",
+    "BoardCheck.finite_iteration",
+    "BoardCheck.asymptotic_bound",
+    "BoardCheck.aspect_ratios",
+    "BoardCheck.uniform_gap",
+    "BoardCheck.forget_independence",
+    "BoardCheck.proposed_bound_false",
+    "BoardCheck.both",
+    "BoardCheck.seventy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

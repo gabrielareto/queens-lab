@@ -1,0 +1,145 @@
+version: v0.4
+project:
+  name: A linear gap in a proposed bound for rectangular queen domination
+  description: On ordinary m by 2m boards one independent dominating placement meets both a finite bound
+    and a bound with leading coefficient 11/12. For m ≥ 693 it beats the proposed lower bound. A linear
+    saving holds on closed interior ranges of aspect ratios.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: A linear gap in a proposed bound for rectangular queen domination
+  contributors:
+  - name: Gabriel Arellano
+    role: Project direction and maintenance
+  id: https://hexagonmath.org/2701.00807v1
+  type: paper
+  relationship: adapts
+  location: Theorem 1 and rectangular aspect ratios
+  license: CC-BY-4.0
+- title: Domination of the rectangular queen’s graph
+  authors:
+  - S. Bozóki
+  - P. Gál
+  - I. Marosi
+  - W. D. Weakley
+  id: https://doi.org/10.37236/6026
+  location: Question 3, second part, p. 15. The eight-queen example comes from the online appendix, table
+    10 by 18, solution 430 with two added columns.
+  type: paper
+  relationship: background
+related_formalizations:
+- id: https://hexagonmath.org/2701.00807v1#anc
+  note: Port of the project sources identified by the pre-port file hashes in README.md from Lean 4.28.0
+    to 4.37.1 with Std. The proof modules are combined, and the Challenge repeats definitions and theorem
+    statements without proof bodies. Shared provenance permits mechanical comparison but is not independent
+    specification discovery.
+  relationship: adapts
+status:
+  scope: Cells are distinct and bounded, with closed domination and no wraparound. The proposed lower
+    bound is refuted on a subdomain where natural subtraction agrees with integer subtraction. The uniform
+    estimate uses integer margins. No optimality, minimal size or external lower bound is certified. The
+    eight-queen witness was previously known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Find and audit counterexamples, formalize the results, then port and compare the
+      principal statements.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: The source project reports a separate AI readback from theorem types and definitions. The present
+    port adds a mechanical comparison. No human mathematical review or registry endorsement is claimed.
+fidelity:
+  divergences: Cells are distinct and bounded, with closed domination and no wraparound. The proposed
+    lower bound is refuted on a subdomain where natural subtraction agrees with integer subtraction. The
+    uniform estimate uses integer margins. No optimality, minimal size or external lower bound is certified.
+    The eight-queen witness was previously known.
+alignment:
+  namespace: BoardCheck
+  statements:
+  - lean: BoardCheck.eight
+    module: Solution
+    source: The known eight-queen independent witness on the 10 by 20 board violates the proposed bound.
+    status: proved locally in Lean
+  - lean: BoardCheck.family
+    module: Solution
+    source: Every positive t coprime to six gives 14t independent dominating queens on a 15t by 30t board.
+    status: proved locally in Lean
+  - lean: BoardCheck.shift_and_trim
+    module: Solution
+    source: The shifted construction survives trimming under the displayed dimension and margin conditions.
+    status: proved locally in Lean
+  - lean: BoardCheck.gap
+    module: Solution
+    source: The deficit below the proposed bound on double boards is unbounded.
+    status: proved locally in Lean
+  - lean: BoardCheck.all_m
+    module: Solution
+    source: The finite upper estimate 61k ≤ 56m + 3402 holds for double boards.
+    status: proved locally in Lean
+  - lean: BoardCheck.all_large
+    module: Solution
+    source: All double boards with m ≥ 693 admit fewer than m − 1 queens.
+    status: proved locally in Lean
+  - lean: BoardCheck.finite_iteration
+    module: Solution
+    source: At every depth d the error in 12k ≤ 11m plus error is at most 672 times 23^d plus three times
+      the integer quotient of m by 23^d.
+    status: proved locally in Lean
+  - lean: BoardCheck.asymptotic_bound
+    module: Solution
+    source: For positive z with m ≤ z² the excess of 12k over 11m is at most 741z.
+    status: proved locally in Lean
+  - lean: BoardCheck.aspect_ratios
+    module: Solution
+    source: The rectangular bound holds under the explicit strict margin.
+    status: proved locally in Lean
+  - lean: BoardCheck.uniform_gap
+    module: Solution
+    source: For each positive integer R, the two aspect inequalities imply a saving of at least m/(24R)
+      for sufficiently large m.
+    status: proved locally in Lean
+  - lean: BoardCheck.forget_independence
+    module: Solution
+    source: Independent domination implies ordinary domination.
+    status: proved locally in Lean
+  - lean: BoardCheck.proposed_bound_false
+    module: Solution
+    source: The universal proposed lower bound for ordinary domination fails.
+    status: proved locally in Lean
+  - lean: BoardCheck.both
+    module: Solution
+    source: Theorem 1. A common witness satisfies both bounds and the strict improvement from 693.
+    status: proved locally in Lean
+  - lean: BoardCheck.seventy
+    module: Solution
+    source: Seventy queens on a 75 by 150 board beat the proposed 74.
+    status: proved locally in Lean
+acknowledgements: Gabriel Arellano chose the problem and its infinite family, requested adversarial review
+  and proposed Lean verification. Source authors are credited for background, without any implication
+  of endorsement.
