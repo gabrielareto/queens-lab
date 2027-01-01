@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Linear cutoffs for maximum and near-maximum queen coverage
+  description: On the ordinary board, the least cutoffs for nonattack and two-step stability of placements
+    within t of the maximum have explicit linear bounds for every q ≥ 2 and t ≥ 0. Above the stated cutoff
+    each exact deficit through t is preserved in fixed centered coordinates. The independent maximum also
+    has an eventual exact two-step increment.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: Linear thresholds for maximum queen coverage
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Frame model, coverage questions and selection of the general theorem
+  id: https://hexagonmath.org/2612.08609v1
+  type: paper
+  relationship: adapts
+  location: Theorem 1 and independent maximum corollary
+  license: CC-BY-4.0
+- title: Thresholds of Queen covers
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2508.02545v2
+related_formalizations:
+- id: https://github.com/gabrielareto/queens-lab/tree/3d292a86cfcce0024d413aa1a8563b056591ce6a/lean
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+status:
+  scope: The eligible start must admit q distinct cells. Occupied cells count as covered. No enumeration
+    of finite optima, least finite cutoffs for small q, parity-family classification, or isolation result
+    is included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The eligible start must admit q distinct cells. Occupied cells count as covered. No enumeration
+    of finite optima, least finite cutoffs for small q, parity-family classification, or isolation result
+    is included.
+alignment:
+  namespace: Verified
+  statements:
+  - source: Theorem 1. The first cutoff lies between q + floor(t/3) + 1 and 14(q−1)+3+t. The second lies
+      between the first and 33(q−1)+7+3t.
+    lean: Verified.bounds
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Theorem 1. For n ≥ 33(q−1)+7+3t the maximum rises by 8q at n+2 and each labeled exact-deficit
+      family through t is unchanged.
+    lean: Verified.deficits
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Independent maximum corollary. For n ≥ 33q−26 the best nonattacking score rises by 8q at n+2.
+    lean: Verified.columns
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.
