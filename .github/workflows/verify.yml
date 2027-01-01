@@ -46,8 +46,18 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends bubblewrap
           fi
-          bwrap --version
-          bwrap --ro-bind / / --unshare-net /usr/bin/true
+          /usr/bin/bwrap --version
+          # Ubuntu Noble restricts user namespaces. Grant the packaged sandbox
+          # that ability only on this disposable verifier, never to the signer.
+          if ! /usr/bin/bwrap --ro-bind / / --unshare-net /usr/bin/true 2>/dev/null; then
+            sudo /usr/sbin/apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+            /usr/bin/bwrap --ro-bind / / --unshare-net /usr/bin/true
+          fi
       - name: Run checks from this revision
         env:
           MODE: ${{ github.event_name == 'pull_request' && 'quick' || 'full' }}
