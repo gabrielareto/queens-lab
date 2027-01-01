@@ -12,6 +12,8 @@ For a uniform ordinary solution, how many consecutive intervals are needed to de
 
 [Paper](results/width/width.pdf) · [Proof and reproducible checks](results/width/README.md) · [Lean certificate at 11](results/width/lean/README.md) · [Contributions and limits](results/width/CONTRIBUTIONS.md)
 
+The [finite extension](results/width/lean/WidthMinimum.lean) proves minimality at order 11. See [the precise challenge](audit/MinimumChallenge.lean). The previously archived verification covered three results at order 11 only. The limit laws remain paper arguments.
+
 ## Two follow-up papers
 
 [Published versions, sources and checks](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)

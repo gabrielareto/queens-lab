@@ -40,6 +40,16 @@
         "Width11.refutation"
       ],
       "scope": "Order 11 only. No claim of minimality or typical width."
+    },
+    {
+      "directory": "results/width/lean",
+      "solution": "WidthMinimum",
+      "challenge": "MinimumChallenge",
+      "targets": [
+        "WidthMinimum.smaller",
+        "WidthMinimum.leastFailure"
+      ],
+      "scope": "Orders 4 to 10 admit a fundamental set of width at most four. The least failure of Conjecture 3.4 on n > 3 is at 11. No asymptotics."
     }
   ]
 }
