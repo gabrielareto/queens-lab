@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: Vertex denominators beyond golden parallelograms and twisted Fibonacci spirals
+  description: Four exact vertex denominators exceed the bounds for the specified golden and twisted patterns.
+    Bisection gives denominators 2^r in two infinite trident families, exceeding the corresponding numerical
+    Fibonacci predictions.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+sources:
+- title: Vertex denominators beyond golden parallelograms and twisted Fibonacci spirals
+  contributors:
+  - name: Gabriel Arellano
+    role: Project direction and maintenance
+  id: https://hexagonmath.org/2701.00808v1
+  type: paper
+  relationship: adapts
+  location: Theorems 1 and 2
+  license: CC-BY-4.0
+- title: A q-Queens Problem IV. Attacking configurations and their denominators
+  authors:
+  - Seth Chaiken
+  - Christopher R. H. Hanusa
+  - Thomas Zaslavsky
+  id: https://arxiv.org/abs/1807.04741v1
+  location: Sections 2, 5 and 6. Conjectures 5.5, 5.8, 5.10 and 6.7.
+  type: paper
+  relationship: background
+related_formalizations:
+- id: https://hexagonmath.org/2701.00808v1#anc
+  note: Port of the project sources identified by the pre-port file hashes in README.md from Lean 4.28.0
+    to 4.37.1 with Std. The proof modules are combined, and the Challenge repeats definitions and theorem
+    statements without proof bodies. Shared provenance permits mechanical comparison but is not independent
+    specification discovery. Two redundant dsimp steps were removed after the port.
+  relationship: adapts
+status:
+  scope: Normalized vertices are over ordered fields. Competitors may have repeated points. The integer
+    rigidity condition is necessary only. The six golden maps and 24 orders use the indicated labels.
+    The infinite comparisons concern numerical predictions only. Identification with the literature, exact
+    maxima, periods and priority are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Find and audit counterexamples, formalize the results, then port and compare the
+      principal statements.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: The source project reports a separate AI readback from theorem types and definitions. The present
+    port adds a mechanical comparison. No human mathematical review or registry endorsement is claimed.
+fidelity:
+  divergences: Normalized vertices are over ordered fields. Competitors may have repeated points. The
+    integer rigidity condition is necessary only. The six golden maps and 24 orders use the indicated
+    labels. The infinite comparisons concern numerical predictions only. Identification with the literature,
+    exact maxima, periods and priority are outside the comparison.
+alignment:
+  namespace: RiderVertices
+  statements:
+  - lean: RiderVertices.IsVertex.unitBoard
+    module: Solution
+    source: Normalization gives a unique solution with the stated exact denominator on the unit board
+      over each ordered field.
+    status: proved locally in Lean
+  - lean: RiderVertices.span_bound
+    module: Solution
+    source: A common integral span bound for a similar array bounds the exact denominator under integer
+      rigidity.
+    status: proved locally in Lean
+  - lean: RiderVertices.candidate_of_unit
+    module: Solution
+    source: Uniqueness on the unit board and the exact denominator imply the necessary competitor conditions.
+    status: proved locally in Lean
+  - lean: RiderVertices.golden_bound
+    module: Solution
+    source: A bound for every allowed golden image bounds each golden candidate.
+    status: proved locally in Lean
+  - lean: RiderVertices.trident_gap
+    module: Solution
+    source: Theorem 1. The seven-point trident witness has denominator 8, exceeding the golden upper bound
+      7.
+    status: proved locally in Lean
+  - lean: RiderVertices.semiqueen_gap
+    module: Solution
+    source: Theorem 1. At ten points the semiqueen witness has denominator 9, exceeding 8.
+    status: proved locally in Lean
+  - lean: RiderVertices.semiqueen12_gap
+    module: Solution
+    source: Theorem 1. At twelve points the semiqueen witness has denominator 14, exceeding 13.
+    status: proved locally in Lean
+  - lean: RiderVertices.rider_gap
+    module: Solution
+    source: Theorem 1. The four-point rider witness has denominator 8, exceeding the twisted upper bound
+      7.
+    status: proved locally in Lean
+  - lean: RiderVertices.odd_counterexamples
+    module: Solution
+    source: Theorem 2. At 2r + 1 points, r ≥ 3, the bisection denominator 2^r exceeds the numerical prediction.
+    status: proved locally in Lean
+  - lean: RiderVertices.even_counterexamples
+    module: Solution
+    source: Theorem 2. At 2r + 2 points, r ≥ 4, the bisection denominator 2^r exceeds the numerical prediction.
+    status: proved locally in Lean
+acknowledgements: Gabriel Arellano directed the counterexample search, set the review and verification
+  requirements and selected the publication route. Source authors are credited for background, without
+  any implication of endorsement.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RiderVertices.IsVertex.unitBoard",
+    "RiderVertices.span_bound",
+    "RiderVertices.candidate_of_unit",
+    "RiderVertices.golden_bound",
+    "RiderVertices.trident_gap",
+    "RiderVertices.semiqueen_gap",
+    "RiderVertices.semiqueen12_gap",
+    "RiderVertices.rider_gap",
+    "RiderVertices.odd_counterexamples",
+    "RiderVertices.even_counterexamples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
