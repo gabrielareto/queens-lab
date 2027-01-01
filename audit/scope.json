@@ -1,0 +1,45 @@
+{
+  "repository": "gabrielareto/queens-lab",
+  "pin": "leanprover/lean4:v4.37.1",
+  "credit": [
+    "CONTRIBUTIONS.md",
+    "results/width/CONTRIBUTIONS.md"
+  ],
+  "groups": [
+    {
+      "directory": "lean",
+      "solution": "Targets",
+      "challenge": "Challenge",
+      "targets": [
+        "Verified.bounds",
+        "Verified.deficits",
+        "Verified.columns"
+      ],
+      "scope": "General threshold theorem. No finite optimizer or isolation claims.",
+      "config": "comparator.json"
+    },
+    {
+      "directory": "lean",
+      "solution": "BandsListSolution",
+      "challenge": "BandsListChallenge",
+      "targets": [
+        "Queens.SixBands.sharp_tail",
+        "Queens.MaskLists.list_bound",
+        "Queens.MaskLists.short_list"
+      ],
+      "scope": "Conditional induction given bases and anchors, plus two finite list inequalities.",
+      "config": "comparator-pair.json"
+    },
+    {
+      "directory": "results/width/lean",
+      "solution": "Width11",
+      "challenge": "WidthChallenge",
+      "targets": [
+        "Width11.exact_width",
+        "Width11.counterexample",
+        "Width11.refutation"
+      ],
+      "scope": "Order 11 only. No claim of minimality or typical width."
+    }
+  ]
+}

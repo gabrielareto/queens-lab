@@ -1,5 +1,7 @@
 # Queens Lab
 
+[![Lean verification](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml) · [Scope and signed evidence](audit/README.md)
+
 Reproducible results on ordinary square chessboards. The focus is counting independent queens, maximizing coverage and understanding which further placements are possible.
 
 [Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
