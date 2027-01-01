@@ -1,0 +1,47 @@
+Independent finite audit of three constructions, Python 3.9+.
+
+Coordinates in order from P0. Bill Parker, Counterexamples to the Fibonacci conjecture for
+vertex denominators of nonattacking queens, v1.0.3 (2026-12-12), section 3,
+Table 2 (lines 190-191) and Table 3 (lines 253-257). Question 2 in section 6.
+https://github.com/Mind37/queens-vertex-denominators/blob/908bbcfe158210450c9df74a4e85bd8ad8b0e47b/paper/queens-denominators.md
+Definitions from Seth Chaiken, Christopher R. H. Hanusa and Thomas Zaslavsky,
+A q-Queens Problem IV. Attacking Configurations and Their Denominators,
+arXiv:1807.04741v1 (2018), pp. 3-5, 17-18, sections 2 and 6.
+https://arxiv.org/pdf/1807.04741v1
+
+A appends (0,61) to the nine-queen seed. B appends (-82,0) to the eleven-queen seed.
+C starts at P4=(56,37) in Parker's ten-queen seed, with no preliminary step.
+Rank pairs give attack rank / rank with all incident facets.
+ q     F_q      A_q   ranks      B_q   ranks    prime powers missing from lcm(1,...,F_q)
+ 9      34      37   15/18       -       -    A=37
+10      55      56   17/20       -       -    -
+11      89      93   19/22     109   19/22    B=109
+12     144     149   21/24     152   21/24    A=149
+13     233     242   23/26     261   23/26    -
+14     377     391   25/28     413   25/28    -
+15     610     633   27/30     674   27/30    -
+16     987    1024   29/32    1087   29/32    A=1024 B=1087
+17    1597    1657   31/34    1761   31/34    A=1657
+18    2584    2681   33/36    2848   33/36    -
+19    4181    4338   35/38    4609   35/38    -
+20    6765    7019   37/40    7457   37/40    A=7019 B=7457
+21   10946   11357   39/42   12066   39/42    -
+22   17711   18376   41/44   19523   41/44    -
+23   28657   29733   43/46   31589   43/46    -
+24   46368   48109   45/48   51112   45/48    A=48109
+25   75025   77842   47/50   82701   47/50    -
+26  121393  125951   49/52  133813   49/52    B=133813
+27  196418  203793   51/54  216514   51/54    -
+28  317811  329744   53/56  350327   53/56    -
+29  514229  533537   55/58  566841   55/58    -
+30  832040  863281   57/60  917168   57/60    -
+31 1346269 1396818   59/62 1484009   59/62    B=1484009
+32 2178309 2260099   61/64 2401177   61/64    -
+C adds (0,93) and then (-93,0). At every q from 10 through 32 its two spans,
+ranks and denominator match A's. Its least squared distance is 4 versus 18 in A
+in the integral model, distinguishing the configurations even after relabeling.
+Controls passed. (0,60) gives ranks 16/19. Doubling A at q=10 gives span 112
+but denominator 56. This divides lcm(1,...,55), while 1024 does not divide lcm(1,...,987).
+Every witness has distinct queens and normalizes to the closed cube.
+Each witness has difference gcd 1 and least common denominator equal to its long span.
+These finite checks give witnesses only. No optimality or period is inferred.

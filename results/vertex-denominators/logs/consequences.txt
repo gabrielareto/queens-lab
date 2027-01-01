@@ -1,0 +1,10 @@
+Corner.bound : ∀ (q M : ℕ), 9 ≤ q → (∀ (d : ℕ), VertexQuestion.Realized q d → d ≤ M) → Nat.fib q < M
+Corner.stronger : ∀ (q M : ℕ), 15 ≤ q → (∀ (d : ℕ), VertexQuestion.Realized q d → d ≤ M) → 11 * Nat.fib q < 10 * M
+Corner.sevenSizes : ∀ (q D : ℕ),
+  q = 12 ∨ q = 16 ∨ q = 17 ∨ q = 20 ∨ q = 24 ∨ q = 26 ∨ q = 31 →
+    (∀ (d : ℕ), VertexQuestion.Realized q d → d ∣ D) → D ≠ (Finset.Icc 1 (Nat.fib q)).lcm id
+'Corner.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.sevenSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Corner.multipleTrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Consequences
