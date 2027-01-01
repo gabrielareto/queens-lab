@@ -1,0 +1,19 @@
+The limiting density of peaceable queens in Lean
+Anton Nazarov
+
+This distribution includes work from Open Math Agents (Left to Solve).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+In lean/Board.lean, OnLine, Coexist and A250000 are reproduced verbatim
+from Sudharsan Rajendiran's statement in statements/oeis-a308632.lean at
+https://github.com/lefttosolve2/open-math-agents/blob/545efe76c8d26cf15acf9b212b92a1c78198ac1f/statements/oeis-a308632.lean
+The open conjecture in that file is omitted. The definitions are embedded
+in a different development with its own imports and proof of a limit.
+The original notice and Apache License 2.0 are preserved under
+third_party/open-math-agents/.
+
+The construction in lean/Board.lean is due to Stephen Ainley, with a
+parametrization by Jason Davies. The file incorporates excerpts from
+FullDawn.lean, an earlier stage of this project.
+
+Lean and Mathlib are external dependencies, distributed separately.

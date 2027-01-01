@@ -1,0 +1,29 @@
+A uniform entry bound for peaceable queens on odd boards
+Lean formalization maintained by Gabriel Arellano, 2027
+Apache License 2.0
+
+This distribution includes work from Open Math Agents (Left to Solve).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See third_party/open-math-agents for the original license and notice.
+The definitions OnLine, Coexist and A250000 in OddQueens/Board.lean
+and a in OddQueens/Join.lean adapt the statement by Sudharsan
+Rajendiran at
+https://github.com/lefttosolve2/open-math-agents/blob/7015513b9c6aa44e39623c0c71906424d4e3ddb0/statements/oeis-a308632.lean
+We changed the namespaces, module headers and imports. The conjecture
+declaration is omitted. No open declaration is imported.
+
+The elementary bounds, trimming and attainment in OddQueens/Extremum.lean
+adapt work by Anton Nazarov under the Apache License 2.0. Imports,
+namespaces, names and parameters have been modified. See NOTICE.Nazarov and
+https://github.com/mrkombat/peaceable-queens/blob/6fd7f1553ffe6263df394ebb2b551cdf7440a363/lean/Board.lean
+
+Jason Davies, Peaceable Queens on Odd Squares, Hexagon 2612.03110v1 (2026)
+https://hexagonmath.org/2612.03110v1
+is the source of the algebraic approximation, direction and quantitative
+criterion. Proposition 5.1 is an external mathematical result used only
+in the written corollary. No endorsement is implied.
+
+Gabriel Arellano chose the problem, directed the work and is responsible
+for maintaining this project. AI systems developed the mathematical argument,
+formal proofs, code, prose and checks. No part of the proof was personally
+checked and understood by the human maintainer. See formalization.yaml.

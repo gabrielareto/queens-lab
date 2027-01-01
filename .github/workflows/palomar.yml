@@ -1,0 +1,73 @@
+name: Palomar full preflight for odd boards
+'on':
+  push:
+    branches:
+    - palomar-odd-queens
+permissions:
+  contents: read
+jobs:
+  mechanical:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: oddqueens001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path": "comparator.json", "formalization_metadata_path": "formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+
+  provenance:
+    needs: mechanical
+    if: github.repository == 'gabrielareto/queens-lab' && github.ref == 'refs/heads/palomar-odd-queens' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      attestations: write
+      id-token: write
+    steps:
+      # No checkout or execution of project code in the signing job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mechanical-report-oddqueens001
+          merge-multiple: true
+          path: evidence
+          digest-mismatch: error
+      - name: Check the project, verifier, declaration and kernel verdicts
+        run: |
+          jq -e --arg r "$GITHUB_REPOSITORY" --arg s "$GITHUB_SHA" --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" '
+            .status == "pass" and .source.repository == $r and .source.commit == $s and
+            .workflow_url == $url and .pipeline_commit == "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8" and
+            .comparator.path == "comparator.json" and
+            .comparator.theorem_names == ["OddQueens.entry_bound"] and
+            .challenge.module == "Challenge" and .solution.module == "Solution" and
+            .lean_toolchain == "leanprover/lean4:v4.37.1" and
+            (.comparator.permitted_axioms | sort) == ["Classical.choice","Quot.sound","propext"] and
+            any(.kernels[]; .name == "con-ron") and
+            (.errors | length) == 0' evidence/mechanical-report.json
+      - name: Sign report provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: attest
+        with:
+          subject-path: evidence/mechanical-report.json
+          create-storage-record: false
+      - name: Verify the signed report against the exact workflow and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          URL: ${{ steps.attest.outputs.attestation-url }}
+        run: |
+          cp "$BUNDLE" evidence/bundle.json
+          gh attestation verify evidence/mechanical-report.json --bundle evidence/bundle.json \
+            --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref "$GITHUB_REF" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/palomar.yml" \
+            --deny-self-hosted-runners --format json > evidence/verification.json
+          jq -e 'length > 0' evidence/verification.json >/dev/null
+          echo "[Verified provenance]($URL) for $GITHUB_SHA. See mechanical-report.json for coverage and limits." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error

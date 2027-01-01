@@ -1,4 +1,0 @@
-https://github.com/Mind37/queens-vertex-denominators/tree/908bbcfe158210450c9df74a4e85bd8ad8b0e47b/lean
-Queens9Vertex.lean reconstituted Git blob 246862927e5b4c6d461cc6d8bf8ace8da58a8eda OK
-Queens11Vertex.lean reconstituted Git blob 0092327ef89d76efb8bd6496c1164fe4bbf0525e OK
-Both match after restoring the single import. One-byte changes detected.

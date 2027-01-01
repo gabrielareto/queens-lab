@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: A uniform entry bound for peaceable queens on odd boards
+  description: >-
+    On every ordinary square board of odd side n at least 5 times 10^28, two
+    armies simultaneously have at least T(n) minus 16600 minus 31 sqrt(n)/10^12
+    queens with no attack between colours. Here T is the explicit algebraic
+    approximation of Jason Davies. Its largest real root and positive scale
+    are included in the theorem. A fixed unimodular basis controls the losses
+    from rounding nine coordinates. The bound meets the quantitative premise
+    of Davies's Proposition 5.1 throughout this range. Applying his written
+    result gives an exact integer program and a surplus of at most two.
+    Those upper conclusions and the conjecture for all sides are outside
+    the compared theorem.
+  authors: ["Gabriel Arellano"]
+  responsible_maintainers: ["Gabriel Arellano"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D99", "11H06"]
+sources:
+  - title: A uniform entry bound for peaceable queens on odd boards
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Gabriel Arellano
+        role: Project lead and maintainer. Selected the problem and directed the geometric investigation.
+    note: The theorem first presented here gives a uniform witness for a sufficient condition in Davies.
+  - title: Peaceable Queens on Odd Squares
+    authors: [Jason Davies]
+    id: https://hexagonmath.org/2612.03110v1
+    type: paper
+    location: Equations (1.1), (1.2), (4.1), (4.5), Sections 4–6 and 10
+    relationship: background
+    note: Provides the target, direction and quantitative test. Proposition 5.1 is cited separately for the corollary.
+  - title: Kamenetsky's conjecture on peaceable queens
+    type: other
+    relationship: background
+    id: https://oeis.org/A308632
+    contributors:
+      - name: Dmitry Kamenetsky
+        role: Problem proposer
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/7015513b9c6aa44e39623c0c71906424d4e3ddb0/statements/oeis-a308632.lean
+    relationship: adapts
+    note: Board definitions and aggressor convention by Sudharsan Rajendiran, with new namespaces.
+  - id: https://github.com/mrkombat/peaceable-queens/blob/6fd7f1553ffe6263df394ebb2b551cdf7440a363/lean/Board.lean
+    relationship: adapts
+    note: Elementary bounds, attainment and trimming from Anton Nazarov.
+  - id: https://github.com/jasondavies/peaceable-queens-odd/tree/fba941bc102544564ea50765f372f6a75a95ec51/lean
+    relationship: other
+    note: Partial formalization of Davies's results. Not imported. The note identifies useful arithmetic for future work.
+status:
+  scope: >-
+    Theorem 1 proves a placement and the numerical premise for odd boards only.
+    Corollary 2 uses an external written proposition. OddQueens.Join provides
+    conditional lemmas for future formalization of the surplus bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI ChatGPT, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: Lean 4.37.1, Mathlib, Lake, Python rational arithmetic and independent AI audits.
+      prompting_notes: Preserve the integer quotas, isolate the odd result, audit its correspondence with Davies and enable reuse.
+  spend_usd: not tracked
+  notes: >-
+    Gabriel Arellano chose the problem, prioritized the geometric approach and
+    required Lean verification, adversarial checks and an interface to remaining
+    work. OpenAI systems developed the mathematical argument, numerical
+    certificate, formal proofs, tests and prose. Codex prepared the module port.
+    Exact historical model versions and total cost are unavailable.
+fidelity:
+  divergences: >-
+    The Challenge states the simultaneous board form of Theorem 1 with explicit
+    loss and positive scale. The project also proves equivalence to the
+    maximum-size test. No compared claim asserts the integer program, the
+    surplus conclusion, a runtime bound or a theorem for every board size.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI agents (AI)"]
+  notes: >-
+    Separate agents reconstructed the Lean statement from printed types,
+    compared it to the published source, and checked the rational estimates.
+    The human maintainer reports no part of the mathematical proof personally
+    checked and understood. No human peer review is claimed.
+alignment:
+  namespace: OddQueens
+  statements:
+    - source: Theorem 1 of the accompanying note
+      lean: OddQueens.entry_bound
+      module: Solution
+      status: proved
+      note: Includes existence of the root, positive denominators, both armies and the size test of (4.5).
+acknowledgements: Jason Davies supplied the mathematical setting. See NOTICE for the Lean sources and adaptations.

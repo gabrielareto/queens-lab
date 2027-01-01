@@ -1,78 +1,48 @@
-# Queens Lab
+# A uniform entry bound for peaceable queens on odd boards
 
-[![Lean verification](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml) · [Verification scope](audit/README.md) · [Archived evidence](evidence/README.md)
+**Lean 4.37.1 · Mathlib 4.37.1 · Apache-2.0**
 
-Reproducible results on ordinary square chessboards. The focus is counting independent queens, maximizing coverage and understanding which further placements are possible.
+Let $M(n)$ be the largest common army size on the ordinary square board. Queens of the same colour may share lines. Queens of different colours cannot. For every odd $n\ge5\cdot10^{28}$, we construct a single placement with both counts at least $T(n)-h$, where
 
-[Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
+$$h=16600+31\sqrt n/10^{12},\qquad \sqrt n\ge10^9(h+200000).$$
 
-## The typical width of n-queens solutions
+Here $T(n)$ is the algebraic approximation of [Jason Davies, *Peaceable Queens on Odd Squares*, Hexagon 2612.03110v1 (2026)](https://hexagonmath.org/pdf/2612.03110v1#page=11). A fixed integer basis controls the linear and quadratic rounding losses for both colours. This proves the numerical premise of his [Proposition 5.1, p. 14](https://hexagonmath.org/pdf/2612.03110v1#page=14). The proposition supplies the exact program and the surplus bound in the written corollary. **Both upper conclusions are outside the compared declaration.**
 
-For a uniform ordinary solution, how many consecutive intervals are needed to describe its values by separate modular affine rules on odd and even indices? The number divided by n tends in probability to **1/4 on even boards and 4/11 on odd boards**, in all eight orientations. The least counterexample to Mikhailovskii’s Conjecture 3.4 has order 11.
+[Paper, independent mathematical checks and evidence](https://github.com/gabrielareto/queens-lab/tree/main/results/odd-queens) · [Lean reference](Challenge.lean) · [Proved statement](Solution.lean) · [Client examples](Example.lean)
 
-[Paper](results/width/width.pdf) · [Proof and reproducible checks](results/width/README.md) · [Lean certificate at 11](results/width/lean/README.md) · [Contributions and limits](results/width/CONTRIBUTIONS.md)
+## What is compared
 
-The [finite extension](results/width/lean/WidthMinimum.lean) proves minimality at order 11. See [the precise challenge](audit/MinimumChallenge.lean). The previously archived verification covered three results at order 11 only. The limit laws remain paper arguments.
+The only Comparator target is `OddQueens.entry_bound`. The [Challenge](Challenge.lean) imports only Mathlib. It writes out the largest root, positive scale, ordinary integer diagonals, real threshold and joint witnesses. Its sole deliberate placeholder specifies the question. [Solution](Solution.lean) imports the actual proof and does not import the question. Never import both files together.
 
-## Two follow-up papers
+- [Statement](OddQueens/Statement.lean) defines the equivalent maximum-size formulation. [Bridge](OddQueens/Bridge.lean) proves root existence, identification of scales and equivalence for arbitrary thresholds by attainment and trimming. Use `OddQueens.uniform` or `OddQueens.on_board` in a client.
+- [Rounding](OddQueens/Rounding.lean) and [Data](OddQueens/Data.lean) control a common displacement. [Counting](OddQueens/Counting.lean) counts the two armies. [Ray](OddQueens/Ray.lean) combines the real estimates with the geometry. [Lower](OddQueens/Lower.lean) specializes to the reals.
+- [Join](OddQueens/Join.lean) proves conditional composition lemmas and preserves the A308632 zero convention. These are separately checked Lean results outside Comparator's single target. All new board declarations are namespaced to allow coexistence with the original statement.
 
-[Published versions, sources and checks](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)
+## What another formalization can supply
 
-* **[Optimal and near-optimal covers by five and six queens](https://hexagonmath.org/2612.11675v1)** (Hexagon 2612.11675v1). Five queens on side 17 have 20 optimal placements. Six queens on side 21 attain 347 in 16 ways. The [evidence](results/bands/README.md) covers the top three score levels, exact transitions and parity tails.
-* **[Row and column information in random queen placements](https://hexagonmath.org/2612.11677v1)** (Hexagon 2612.11677v1). How many pairs of row and column reports capture a fixed fraction of legal placements? The [argument](results/signals/README.md) includes biased labels, a counterexample to simple balance and applications to other matching problems. It constrains explicit lists. The concentration proof is not formalized.
+Import `OddQueens.Join`. Set $M=M(n)$ and let `packed w b` mean that your admissible data yield counts $w,b$. You control this predicate. [Example.lean](Example.lean) compiles with abstract arguments and no placeholders.
 
-## Linear thresholds for maximum queen coverage
+1. **Packing.** Under the quantitative test and $M>0$, start with a hypothetical placement of sizes $M,M+3$. Produce **one** packed pair with $w+b\ge2M+2$ and $w+2b\ge3M+3$. A swapped orientation must still meet both inequalities. Localization and admissibility need proof.
+2. **Realization.** For each packed pair realize two armies of the common size $s=\min(\lfloor(w+b)/2\rfloor,\lfloor(w+2b)/3\rfloor)$. The two inequalities force $s\ge M+1$, contradicting maximality.
 
-[Hexagon 2612.08609v1](https://hexagonmath.org/2612.08609v1) · [Manuscript](results/thresholds/thresholds.pdf) · [Lean 4 proofs](lean/README.md) · [Evidence and source package](docs/hexagon.md) · [Small cases](results/thresholds/README.md)
+Pass these proofs to `surplus_of_packing`, then use `large_odd_of_surplus`. A direct proof of `DaviesSurplusAt n` also works. This interface is sufficient for the gap alone. It never postulates the full integer optimization theorem. See [Davies §§5.2–5.4](https://github.com/jasondavies/peaceable-queens-odd/blob/fba941bc102544564ea50765f372f6a75a95ec51/paper/main.tex#L1066-L1188) and [his arithmetic lemmas](https://github.com/jasondavies/peaceable-queens-odd/blob/fba941bc102544564ea50765f372f6a75a95ec51/lean/Program.lean). Those files are not imported.
 
-Four queens illustrate the distinction. One fixed pattern can win at every size from **11**. The entire family only stabilizes by parity from **15**. The [finite test](results/thresholds/README.md#a-finite-test-for-an-infinite-tail) explains how a calculation on finitely many boards can settle an infinite tail.
-
-How large must the board be for all optimal k-queen covers to be nonattacking, and for the family of optimizers to stop changing when a frame is added? For the **least** such cutoffs we obtain
-
-$$
-k+1\le N_1(k)\le14k-11,\qquad N_1(k)\le N_2(k)\le33k-26\quad(k\ge2).
-$$
-
-Both grow linearly in k. Allowing a deficit of $t$ squares gives the joint order $\Theta(k+t)$. [Theorem 1 in Lean](lean/Specification.lean) includes the strengthened lower bound $k+\lfloor t/3\rfloor+1$ and the equality of every exact deficit family. The [analytic argument](results/frames/README.md) addresses the order-of-growth question in [Agrawal et al., Section 8](https://arxiv.org/pdf/2508.02545v2#page=21) and covers any fixed shortfall from the maximum. These bounds are sufficient, often loose, and open for review.
-
-A separate [parity argument](results/thresholds/README.md#persistence-across-odd-and-even-boards) guarantees a permanent winner for every even number of queens. The [first appearance of an isolated queen](results/thresholds/README.md#first-isolated-queen) has an explicit formula.
-
-## A boundary case with six queens
-
-**A small check with a surprising outcome.** Six mutually nonattacking queens cover **347 squares** on a 21 × 21 board. The 346-square configurations discussed on [p. 16 of Agrawal et al.](https://arxiv.org/pdf/2508.02545v2#page=16) therefore miss the maximum on this board. The value 347 is also in [A376732, item 216](https://oeis.org/A376732/b376732.txt). Here is an explicit witness, a test of all 441 squares and a separate argument for optimality.
-
-![Six queens on side 21. Their score increases by 42 on side 23, where a different pattern wins.](results/six-queens/transition.svg)
-
-```sh
-python3 results/six-queens/check_witness.py
-```
-
-## What is established, and how
-
-$Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions. In the threshold results $U_k(n)$ allows attacking queens. Always distinguish these two domains when comparing small boards.
-
-| Result | Main finding | Evidence and limits |
-|---|---|---|
-| [Placement counts](results/placements/README.md) | One complete extra row for A348129 passes a second comparison. | Audit of archived results. Eighteen entries on later sides lack a separate cell-level check. |
-| [Four and five queens](results/coverage/README.md) | $M_4=16n-72$ from 11, $M_5=20n-108+(n\bmod 2)$ from 13. | Frame induction and 18 finite bounds checked in Python and C++. |
-| [General frame bound](results/frames/README.md) | Each deficit from 0 to t has a stable family within each parity for $n\ge33(k-1)+7+3t$, $k\ge2$. | [Lean proof](lean/Targets.lean). Sufficient threshold, no enumeration of the families. |
-| [Isolation and persistence](results/thresholds/README.md) | An exact formula for $N_3$, an odd/even criterion for a permanent optimum and all four least cutoffs for 2–4 queens. | Analytic proofs plus 61 board records. Two programs agree on 45 complete families. |
-| [Six queens](results/six-queens/README.md) | $M_6(21)=347$. From 22, $M_6=24n-158$ with 32 optimizers at each size. | Computer-assisted proof, including unrestricted coverage from 21. |
-| [Vacancy distribution](results/vacancies/README.md) | From side 24, six queens can leave the minimum number of free squares or two more, never exactly one more. | Exact first three frequencies. A two-insertion identity explains where geometry enters the counting problem. |
-
-Gabriel Arellano's earlier frame and shadow calculations motivated the coverage work. Arellano selected the general theorem for verification. ChatGPT developed the proofs, programs, Lean formalization and verification runs. The auxiliary parity proof and finite results remain outside Lean. See the [technical record](CONTRIBUTIONS.md#coverage-thresholds) for sources, scope and dates. Independent human review is outstanding. The fixed-queen calculations do not give a scalable exact count for $k=n$. No OEIS submission is implied by these files.
+With the surplus input for large odd sides, `all_iff_remaining` still asks for all positive even sides and all smaller positive odd sides. `transport` accepts external sequence functions together with proofs of pointwise equality on positive sides. At $M=0$, A308632 is zero by convention even when an empty army can coexist with three opposing queens.
 
 ## Reproduce
 
-Run these commands from the repository root with Python 3.10 or later. No third-party Python packages are needed.
+From this checkout with elan, GNU coreutils, Bash and Python 3 on Linux, run
 
-```sh
-python3 tools/check.py
-python3 tools/check.py --full
+```bash
+lake exe cache get
+lake build Challenge Solution OddQueens.Join
+lake env lean Example.lean
+bash verify.sh
+lake env bash compare.sh /tmp/odd-exports-$$
 ```
 
-The first command verifies the saved outputs, witnesses and consistency checks. The second also builds the C++17 programs using GCC or Clang, replays the finite searches and cross-checks the 21-board without symmetry reduction. Use `CXX=clang++` to select Clang. Tested on Linux with Python 3.12 and GCC 14. Checks run offline in temporary build directories. Neither command reruns the historical exponential placement count.
+The last command needs an enabled Comparator sandbox. It runs the bundled checkers on the exported declarations. The project workflow runs the pinned full Palomar preflight on GitHub Actions. A signed report binds a run to source. Only an authorized later submission and registration can produce a registry entry. See the accompanying evidence for actual outcomes.
 
-## Related projects
+## Contributions
 
-[Counting nonattacking queens with trees and cycles](https://github.com/gabrielareto/q-queens-c9) maintains the connected coefficients and the original placement records. [Green 97](https://github.com/gabrielareto/green97) maintains the separate asymptotic argument and its review status. Reuse an existing proof by linking to a specific revision. Keep a single source for each result.
+Gabriel Arellano selected the problem, prioritized preserving integer quotas in a geometric construction, required adversarial checks and directs and maintains this project. OpenAI systems derived the argument, produced the basis and certificates, formalized the proof, conducted automated reviews and drafted the text. The maintainer reports no part of the proof personally checked and understood. Agent reviews share some tooling and are not human peer review. See [metadata](formalization.yaml) and [NOTICE](NOTICE) for provenance and credits.
