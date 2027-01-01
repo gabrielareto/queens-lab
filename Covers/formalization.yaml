@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Conditional propagation of the first three queen coverage levels
+  description: For q = 5 or 6 and n ≥ 48, six independent upper bounds and four full anchor assertions
+    imply an exact maximum, localization and independence of all placements within two of it, and two-step
+    stability at each deficit 0, 1 and 2.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+sources:
+- title: Optimal and near-optimal covers by five and six queens
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Choice of finite-to-infinite coverage problem
+  id: https://hexagonmath.org/2612.11675v1
+  type: paper
+  relationship: adapts
+  location: §5, propagation from finite inputs
+  license: CC-BY-4.0
+- title: Thresholds of Queen covers
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2508.02545v2
+related_formalizations:
+- id: https://github.com/gabrielareto/queens-lab/tree/3d292a86cfcce0024d413aa1a8563b056591ce6a/lean
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+status:
+  scope: The six independent bounds use q = 2, 3, 4 and n = 15, 16. The four anchors use q = 5, 6 and
+    n = 48, 49. Each anchor includes attainment, an unrestricted upper bound, independence and containment
+    in the centered square [−5,5]² for all near-optimal placements. The ten finite hypotheses, earlier
+    cutoffs and optimizer tables are outside this proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The six independent bounds use q = 2, 3, 4 and n = 15, 16. The four anchors use q = 5,
+    6 and n = 48, 49. Each anchor includes attainment, an unrestricted upper bound, independence and containment
+    in the centered square [−5,5]² for all near-optimal placements. The ten finite hypotheses, earlier
+    cutoffs and optimizer tables are outside this proof.
+alignment:
+  namespace: Queens
+  statements:
+  - source: §5. Under Bases and Anchors, all n ≥ 48 satisfy the anchor conclusion. The maxima are 20n
+      + n mod 2 − 108 for five queens and 24n − 158 for six. Each of the three exact-deficit families
+      persists in both directions.
+    lean: Queens.SixBands.sharp_tail
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.
