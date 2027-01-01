@@ -1,0 +1,107 @@
+version: v0.4
+project:
+  name: Order eleven is the first failure of the four-piece queens conjecture
+  description: An ordinary order-eleven placement has width exactly five in every orientation. The two
+    irreducibility conditions hold and no generator of the example has width at most four. Each smaller
+    order greater than three admits a generating family of width at most four. This gives the least failure
+    of the stated version of Mikhailovskii’s Conjecture 3.4.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+sources:
+- title: The typical width of $n$-queens solutions
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Selection of the conjecture and the parity question
+  id: https://hexagonmath.org/2612.12073v1
+  type: paper
+  relationship: adapts
+  location: Proposition 2
+  license: CC-BY-4.0
+- title: New explicit solution to the N-Queens Problem and its relation to the Millennium Problem
+  authors:
+  - Dmitrii Mikhailovskii
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/1805.07329v1
+  location: Definitions 1.3–1.5, 2.1, 3.3 and Conjecture 3.4
+related_formalizations:
+- id: https://github.com/gabrielareto/queens-lab/tree/3d292a86cfcce0024d413aa1a8563b056591ce6a/results/width/lean
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+- id: https://github.com/gabrielareto/queens-lab/tree/4f904f0a19a7cb3489fd2b236cb9edd0526fb5d4/results/width/lean
+  relationship: adapts
+  note: Includes the minimality extension associated with the submitted revision 2612.12073v2.
+status:
+  scope: The domain tested for minimality starts at n = 4. Composition uses a common outer board. Generation
+    permits reflections and interchange of the two axes. The affine equation restores one-based coordinates
+    and uses independent coefficients by interval and parity. There is no statement on the limiting width
+    distribution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: The domain tested for minimality starts at n = 4. Composition uses a common outer board.
+    Generation permits reflections and interchange of the two axes. The affine equation restores one-based
+    coordinates and uses independent coefficients by interval and parity. There is no statement on the
+    limiting width distribution.
+alignment:
+  namespace: Width11
+  statements:
+  - source: Proposition 2. All eight orientations of the specified witness are legal, generate it and
+      have least width five.
+    lean: Width11.exact_width
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Proposition 2. Orders 10 and 11 are irreducible, the witness is legal and every generator
+      of it fails the four-piece bound.
+    lean: Width11.counterexample
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Proposition 2. The quantified four-piece conjecture fails.
+    lean: Width11.refutation
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Proposition 2, new proof. Each order 4 through 10 admits a generating family with width at
+      most four.
+    lean: WidthMinimum.smaller
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Proposition 2, new proof. Eleven is the least failing order greater than three.
+    lean: WidthMinimum.leastFailure
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.

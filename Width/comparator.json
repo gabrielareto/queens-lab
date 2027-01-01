@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Width11.exact_width",
+    "Width11.counterexample",
+    "Width11.refutation",
+    "WidthMinimum.smaller",
+    "WidthMinimum.leastFailure"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

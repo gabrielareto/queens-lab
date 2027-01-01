@@ -1,0 +1,18 @@
+name: Palomar full preflight for Width
+'on':
+  push:
+    branches:
+    - palomar-width
+permissions:
+  contents: read
+jobs:
+  mechanical:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight002
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "Width", "comparator_config_path": "Width/comparator.json", "formalization_metadata_path": "Width/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
