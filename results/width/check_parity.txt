@@ -1,8 +1,0 @@
-All 65534 nonempty binary words through length 15 passed.
-Fair-bit counts, length 15: [(4, 640), (5, 10304), (6, 16320), (7, 5248), (8, 256)]
-n Q_n sum_w sum_W sum_capped sum_T max_parity_fiber num_parity_words
-5 10 26 22 26 6 2 5
-7 40 128 112 128 44 4 14
-9 352 1328 1168 1356 220 16 66
-11 2680 12192 11048 12268 2000 40 275
-13 73712 386988 354608 391964 60896 256 1328

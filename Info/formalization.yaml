@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Two finite bounds for conditional prediction lists
+  description: Over rational finite lists, the retained mass of a list of size m is bounded by the mass
+    of an exceptional set plus m times an outside atom bound. A complementary threshold selection has
+    an exact failure identity and a size inequality.
+  authors:
+  - Gabriel Arellano
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Gabriel Arellano
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 94A17
+sources:
+- title: Row and column information in random queen placements
+  contributors:
+  - name: Gabriel Arellano
+    role: Project contact. Question about the cost of listing masks and extension beyond colour
+  id: https://hexagonmath.org/2612.11677v1
+  type: paper
+  relationship: adapts
+  location: Corollary 1, finite list arguments only
+  license: CC-BY-4.0
+related_formalizations:
+- id: https://github.com/gabrielareto/queens-lab/tree/3d292a86cfcce0024d413aa1a8563b056591ce6a/lean
+  relationship: adapts
+  note: Pinned Lean source, ported to modules and an independently compiled Challenge. The two files share
+    mathematical provenance.
+status:
+  scope: List sums count repeated entries. The first theorem normalizes nonnegative axis weights, without
+    requiring each output law to be normalized. The second normalizes each nonnegative output law, without
+    assumptions on axis weights or positivity of the threshold. Inverting the size estimate needs a positive
+    threshold. These statements do not derive information concentration, a queen model or an asymptotic
+    list rate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 (port)
+    framework: Codex
+    tool_setup: Lean 4.37.1, Lake and local scripts. See README for scope.
+    prompting_notes: Audit the earlier formalization, separate conditional results and prepare reproducible
+      comparisons.
+  spend_usd: not tracked
+  notes: OpenAI systems developed the mathematical arguments, Lean code and checks under human research
+    direction. This adaptation was prepared by Codex. Individual historical model builds and total cost
+    are unknown. The human project author directed and maintains the work. AI developed the formal proofs.
+    No personal human proof verification or understanding is claimed.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (AI)
+  notes: AI agents audited statement alignment and scope using shared project materials. This is not human
+    peer review or a Palomar endorsement.
+fidelity:
+  divergences: List sums count repeated entries. The first theorem normalizes nonnegative axis weights,
+    without requiring each output law to be normalized. The second normalizes each nonnegative output
+    law, without assumptions on axis weights or positivity of the threshold. Inverting the size estimate
+    needs a positive threshold. These statements do not derive information concentration, a queen model
+    or an asymptotic list rate.
+alignment:
+  namespace: Queens
+  statements:
+  - source: Corollary 1, upper bound. Outside the exceptional set each listed atom costs at most u, so
+      at most m such atoms contribute m·u.
+    lean: Queens.MaskLists.list_bound
+    module: Solution
+    status: proved under the displayed hypotheses
+  - source: Corollary 1, selection. Retain all atoms at least u. Their number times u is at most one and
+      the omitted mass equals the mass strictly below u.
+    lean: Queens.MaskLists.short_list
+    module: Solution
+    status: proved under the displayed hypotheses
+acknowledgements: Gabriel Arellano directed the research. Source credits do not indicate approval of this
+  port.
