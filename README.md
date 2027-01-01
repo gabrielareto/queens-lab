@@ -6,6 +6,12 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 
 [Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
 
+## Peaceable queens on odd boards
+
+When can the two opposing armies reach the numerical threshold of Davies's exact reduction? A fixed integer basis works for **every odd side $n\ge5\cdot10^{28}$**. The Lean proof supplies both armies on one board. The exact integer program and the aggressor bound of two use [Davies, Proposition 5.1](https://hexagonmath.org/pdf/2612.03110v1#page=14). The all-sizes conjecture remains open.
+
+[Note and proof coverage](results/odd-queens/README.md) · [Lean package](https://github.com/gabrielareto/queens-lab/tree/408a893d8cb2b8b7f25e4e8f56a60e99d596acd4) · [Conditional interfaces for future proofs](https://github.com/gabrielareto/queens-lab/blob/408a893d8cb2b8b7f25e4e8f56a60e99d596acd4/Example.lean)
+
 ## The typical width of n-queens solutions
 
 For a uniform ordinary solution, how many consecutive intervals are needed to describe its values by separate modular affine rules on odd and even indices? The number divided by n tends in probability to **1/4 on even boards and 4/11 on odd boards**, in all eight orientations. The least counterexample to Mikhailovskii’s Conjecture 3.4 has order 11.

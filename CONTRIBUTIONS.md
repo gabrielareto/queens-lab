@@ -1,5 +1,9 @@
 # Contributions, scope of review and reuse
 
+## Peaceable queens on odd boards
+
+Gabriel Arellano selected the problem, prioritized preserving integer quotas under geometric rounding, asked for independent adversarial checks, and directed consolidation into a reusable result. He is the responsible project maintainer. He reports no part of the mathematical proof personally checked and understood. OpenAI systems developed the mathematical argument, Lean proofs, checks and text. [Scope and contributions](results/odd-queens/README.md) distinguish the input proved here from Davies's cited reduction. The article is CC BY 4.0. The separately pinned Lean project and supporting scripts are Apache-2.0 with notices.
+
 ## Project and research decisions
 
 Gabriel Arellano initiated and directed this project on counting nonattacking queens. His starting ideas included drawing cells with replacement, treating coincidences as conflicts, using concentric frames and tracking how attack regions overlap. He asked for intermediate results that could be evaluated independently, explicit tests for hidden exponential work, comparisons against existing results and a public repository organized across related sequences. He approved the progression from auditing counts to coverage, general frames and the distribution of available squares. The sampling idea motivates the larger project. It is not a premise of the proofs about maximum coverage.

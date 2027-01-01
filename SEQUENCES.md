@@ -4,6 +4,8 @@ Snapshot checked on 26 December 2026. A file named like a b-file here is a local
 
 | OEIS | Quantity | Evidence in this repository | Data |
 |---|---|---|---|
+| [A250000](https://oeis.org/A250000) | Maximum common size of two peaceable armies | [Uniform lower bound](results/odd-queens/README.md) for all odd sides from $5\cdot10^{28}$ | No new table |
+| [A308632](https://oeis.org/A308632) | Largest opponent against that common size | [Written corollary](results/odd-queens/README.md) via Davies, Proposition 5.1, in the same range. The all-sizes Lean target remains open. | No new table |
 | [A348129](https://oeis.org/A348129) | $T(n,k)=Q(k,n)$, flattened at $n(n+1)/2+k$ | [Audit](results/placements/README.md) of 70 entries beyond index 65. The contiguous candidate stops at 77. | [0–77](results/placements/b348129.txt) · [checks on 66–135](results/placements/extension.csv) |
 | [A374934](https://oeis.org/A374934) | $M_4(n)$ | [Proof](results/coverage/README.md), formula from 11 | [4–100](results/coverage/b374934.txt) |
 | [A374935](https://oeis.org/A374935) | $M_5(n)$ | [Proof](results/coverage/README.md), formula from 13 | [5–100](results/coverage/b374935.txt) |

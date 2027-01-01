@@ -1,0 +1,354 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Challenge.lean:24:8: warning: declaration uses `sorry`
+Elaborating OddQueens/Board
+Elaborating OddQueens/Extremum
+Elaborating OddQueens/Rounding
+Elaborating OddQueens/Data
+Elaborating OddQueens/Frame
+Elaborating OddQueens/Triangles
+Elaborating OddQueens/Cells
+Elaborating OddQueens/Coordinates
+Elaborating OddQueens/Counting
+Elaborating OddQueens/Polynomial
+Elaborating OddQueens/Derivatives
+Elaborating OddQueens/Scalars
+Elaborating OddQueens/Quadratic
+Elaborating OddQueens/Intervals
+Elaborating OddQueens/Ray
+Elaborating OddQueens/Reals
+Elaborating OddQueens/Lower
+Elaborating OddQueens/Statement
+Elaborating OddQueens/Bridge
+Elaborating OddQueens/Join
+Executing Example
+Executing Inspect
+def OddQueens.Model.OnLine : {n : ℕ} → Fin n × Fin n → Fin n × Fin n → Prop :=
+fun {n} p q => p.1 = q.1 ∨ p.2 = q.2 ∨ ↑↑p.1 - ↑↑p.2 = ↑↑q.1 - ↑↑q.2 ∨ ↑↑p.1 + ↑↑p.2 = ↑↑q.1 + ↑↑q.2
+def OddQueens.Model.Coexist : ℕ → ℕ → ℕ → Prop :=
+fun n w b => ∃ W B, W.card = w ∧ B.card = b ∧ ∀ p ∈ W, ∀ q ∈ B, ¬OddQueens.Model.OnLine p q
+def OddQueens.Model.A250000 : ℕ → ℕ :=
+fun n => sSup {m | OddQueens.Model.Coexist n m m}
+def OddQueens.P : ℝ → ℝ :=
+fun t => t ^ 6 + 134 * t ^ 5 - 1101 * t ^ 4 + 556 * t ^ 3 + 3703 * t ^ 2 - 1698 * t - 27
+def OddQueens.largestRoot : ℝ → Prop :=
+fun t => OddQueens.P t = 0 ∧ ∀ (u : ℝ), OddQueens.P u = 0 → u ≤ t
+def OddQueens.D₁ : ℝ → ℝ :=
+fun t => 7 * t ^ 6 + 450 * t ^ 5 - 2357 * t ^ 4 + 2312 * t ^ 3 + 1345 * t ^ 2 - 186 * t - 3
+def OddQueens.P' : ℝ → ℝ :=
+fun t => 6 * t ^ 5 + 670 * t ^ 4 - 4404 * t ^ 3 + 1668 * t ^ 2 + 7406 * t - 1698
+def OddQueens.ξ : ℝ → ℝ :=
+fun t => √(OddQueens.D₁ t / (12 * t ^ 2 * OddQueens.P' t))
+def OddQueens.κ : ℝ → ℝ :=
+fun t => -((t ^ 2 - 1) * (t ^ 4 - 46 * t ^ 3 + 120 * t ^ 2 - 26 * t - 1)) / (2 * OddQueens.D₁ t)
+def OddQueens.T : ℕ → ℝ → ℝ :=
+fun n t => 7 * ↑n ^ 2 / 48 - ↑n / (24 * t) - OddQueens.ξ t * OddQueens.κ t * √↑n
+def OddQueens.loss : ℕ → ℝ :=
+fun n => 16600 + 31 * √↑n / 10 ^ 12
+def OddQueens.separated : {n : ℕ} → Finset (Fin n × Fin n) → Finset (Fin n × Fin n) → Prop :=
+fun {n} W B => ∀ p ∈ W, ∀ q ∈ B, p.1 ≠ q.1 ∧ p.2 ≠ q.2 ∧ ↑↑p.2 - ↑↑p.1 ≠ ↑↑q.2 - ↑↑q.1 ∧ ↑↑p.1 + ↑↑p.2 ≠ ↑↑q.1 + ↑↑q.2
+def OddQueens.BoardTest : ℕ → ℝ → ℝ → Prop :=
+fun n t h =>
+  0 ≤ h ∧
+    √↑n ≥ 10 ^ 9 * (h + 200000) ∧
+      ∃ W B, OddQueens.separated W B ∧ OddQueens.T n t - h ≤ ↑W.card ∧ OddQueens.T n t - h ≤ ↑B.card
+def OddQueens.test : ℕ → ℝ → ℝ → Prop :=
+fun n t h => 0 ≤ h ∧ OddQueens.T n t - h ≤ ↑(OddQueens.Model.A250000 n) ∧ √↑n ≥ 10 ^ 9 * (h + 200000)
+def OddQueens.Claim : Prop :=
+(∃ t, OddQueens.largestRoot t) ∧
+  ∀ (n : ℕ), Odd n → 5 * 10 ^ 28 ≤ n → ∀ (t : ℝ), OddQueens.largestRoot t → OddQueens.test n t (OddQueens.loss n)
+structure RayProof.Parameters {R : Type} [Field R] [LinearOrder R] (n : ℕ) (t x τ : R) : Prop
+number of parameters: 7
+fields:
+  RayProof.Parameters.inside : Tube.Inside t
+  RayProof.Parameters.root : ExactRay.Jet.ev t ExactRay.P = 0
+  RayProof.Parameters.pos : 0 ≤ x
+  RayProof.Parameters.sq : x * x = ↑n
+  RayProof.Parameters.tau : 0 ≤ τ
+  RayProof.Parameters.scale : 12 * t ^ 2 * ExactRay.Jet.ev t ExactRay.E * τ ^ 2 = ExactRay.Jet.ev t ExactRay.D * ↑n
+constructor:
+  RayProof.Parameters.mk {R : Type} [Field R] [LinearOrder R] {n : ℕ} {t x τ : R} (inside : Tube.Inside t)
+    (root : ExactRay.Jet.ev t ExactRay.P = 0) (pos : 0 ≤ x) (sq : x * x = ↑n) (tau : 0 ≤ τ)
+    (scale : 12 * t ^ 2 * ExactRay.Jet.ev t ExactRay.E * τ ^ 2 = ExactRay.Jet.ev t ExactRay.D * ↑n) :
+    RayProof.Parameters n t x τ
+def RayProof.Entry : {R : Type} → [Field R] → [LinearOrder R] → ℕ → R → R → R → Prop :=
+fun {R} [Field R] [LinearOrder R] n t x τ =>
+  have h := 16600 + 31 * x / 10 ^ 12;
+  0 ≤ h ∧ RayProof.target n t τ ≤ ↑(OddQueens.Model.A250000 n) + h ∧ 10 ^ 9 * (h + 200000) ≤ x
+def RayProof.target : {R : Type} → [Field R] → ℕ → R → R → R :=
+fun {R} [Field R] n t τ => (84 * ↑n ^ 2 + -24 * ↑n / t) / 576 - RayProof.lossAt t * τ
+def RayProof.lossAt : {R : Type} → [Field R] → R → R :=
+fun {R} [Field R] t => -(t * t - 1) * ExactRay.Jet.ev t ExactRay.K / (2 * ExactRay.Jet.ev t ExactRay.D)
+RayReal.lower : ∀ (n : ℕ),
+  n % 2 = 1 →
+    5 * 10 ^ 28 ≤ n →
+      ∃ t x τ,
+        RayProof.Parameters n t x τ ∧
+          have h := 16600 + 31 * x / 10 ^ 12;
+          0 ≤ h ∧ RayProof.target n t τ ≤ ↑(OddQueens.Model.A250000 n) + h ∧ 10 ^ 9 * (h + 200000) ≤ x
+OddQueens.parameters_iff : ∀ (n : ℕ) (t x τ : ℝ),
+  RayProof.Parameters n t x τ ↔ OddQueens.largestRoot t ∧ x = √↑n ∧ τ = OddQueens.ξ t * √↑n
+@OddQueens.scale_spec : ∀ {t : ℝ},
+  OddQueens.largestRoot t →
+    0 < t ∧
+      0 < OddQueens.D₁ t ∧
+        0 < OddQueens.P' t ∧ 0 < OddQueens.ξ t ∧ OddQueens.ξ t ^ 2 = OddQueens.D₁ t / (12 * t ^ 2 * OddQueens.P' t)
+@OddQueens.entry_iff : ∀ {n : ℕ} {t x τ : ℝ},
+  RayProof.Parameters n t x τ → (RayProof.Entry n t x τ ↔ OddQueens.test n t (OddQueens.loss n))
+@OddQueens.target_eq : ∀ {n : ℕ} {t x τ : ℝ}, RayProof.Parameters n t x τ → RayProof.target n t τ = OddQueens.T n t
+@OddQueens.separated_iff : ∀ {n : ℕ} (W B : Finset (Fin n × Fin n)),
+  OddQueens.separated W B ↔ ∀ p ∈ W, ∀ q ∈ B, ¬OddQueens.Model.OnLine p q
+OddQueens.min_iff : ∀ (n : ℕ) (s : ℝ),
+  s ≤ ↑(OddQueens.Model.A250000 n) ↔ ∃ W B, OddQueens.separated W B ∧ s ≤ ↑W.card ∧ s ≤ ↑B.card
+OddQueens.test_iff_board : ∀ (n : ℕ) (t h : ℝ), OddQueens.test n t h ↔ OddQueens.BoardTest n t h
+OddQueens.test_exists_iff : ∀ (n : ℕ) (t : ℝ),
+  (∃ h, OddQueens.test n t h) ↔
+    2 * 10 ^ 14 ≤ √↑n ∧ OddQueens.T n t + 200000 - √↑n / 10 ^ 9 ≤ ↑(OddQueens.Model.A250000 n)
+@OddQueens.necessary : ∀ {n : ℕ} {t h : ℝ}, OddQueens.test n t h → 4 * 10 ^ 28 ≤ n
+OddQueens.root_exists : ∃ t, OddQueens.largestRoot t
+OddQueens.uniform : ∀ (n : ℕ),
+  Odd n → 5 * 10 ^ 28 ≤ n → ∀ (t : ℝ), OddQueens.largestRoot t → OddQueens.test n t (OddQueens.loss n)
+OddQueens.on_board : ∀ (n : ℕ),
+  Odd n → 5 * 10 ^ 28 ≤ n → ∀ (t : ℝ), OddQueens.largestRoot t → OddQueens.BoardTest n t (OddQueens.loss n)
+OddQueens.main : OddQueens.Claim
+def OddQueens.test : (n : Nat) → (t h : Real) → Prop :=
+fun (n : Nat) (t h : Real) =>
+  And (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) h)
+    (And
+      (@LE.le.{0} Real Real.instLE
+        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (OddQueens.T n t) h)
+        (@Nat.cast.{0} Real Real.instNatCast (OddQueens.Model.A250000 n)))
+      (@GE.ge.{0} Real Real.instLE (Real.sqrt (@Nat.cast.{0} Real Real.instNatCast n))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (@OfNat.ofNat.{0} Real (nat_lit 10)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 10) Real.instNatCast OddQueens.loss._proof_3))
+            (@OfNat.ofNat.{0} Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) h
+            (@OfNat.ofNat.{0} Real (nat_lit 200000)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 200000) Real.instNatCast OddQueens.test._proof_1))))))
+OddQueens.uniform : ∀ (n : Nat) (o : @Odd.{0} Nat Nat.instSemiring n)
+  (b :
+    @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+        (@HPow.hPow.{0, 0, 0} Nat Nat Nat
+          (@instHPow.{0, 0} Nat Nat (@NPow.toPow.{0} Nat (@Monoid.toNPow.{0} Nat Nat.instMonoid)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+          (@OfNat.ofNat.{0} Nat (nat_lit 28) (instOfNatNat (nat_lit 28)))))
+      n)
+  (t : Real) (g : OddQueens.largestRoot t), OddQueens.test n t (OddQueens.loss n)
+def OddQueens.Model.OnLine : {n : Nat} → (p q : Prod.{0, 0} (Fin n) (Fin n)) → Prop :=
+fun {n : Nat} (p q : Prod.{0, 0} (Fin n) (Fin n)) =>
+  Or (@Eq.{1} (Fin n) (@Prod.fst.{0, 0} (Fin n) (Fin n) p) (@Prod.fst.{0, 0} (Fin n) (Fin n) q))
+    (Or (@Eq.{1} (Fin n) (@Prod.snd.{0, 0} (Fin n) (Fin n) p) (@Prod.snd.{0, 0} (Fin n) (Fin n) q))
+      (Or
+        (@Eq.{1} Int
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) p)))
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) p))))
+          (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) q)))
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) q)))))
+        (@Eq.{1} Int
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) p)))
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) p))))
+          (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) q)))
+            (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) q)))))))
+def OddQueens.separated : {n : Nat} → (W B : Finset.{0} (Prod.{0, 0} (Fin n) (Fin n))) → Prop :=
+fun {n : Nat} (W B : Finset.{0} (Prod.{0, 0} (Fin n) (Fin n))) =>
+  ∀ (p : Prod.{0, 0} (Fin n) (Fin n)),
+    @Membership.mem.{0, 0} (Prod.{0, 0} (Fin n) (Fin n)) (Finset.{0} (Prod.{0, 0} (Fin n) (Fin n)))
+        (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} (Fin n) (Fin n))) (Prod.{0, 0} (Fin n) (Fin n))
+          (@Finset.instSetLike.{0} (Prod.{0, 0} (Fin n) (Fin n))))
+        W p →
+      ∀ (q : Prod.{0, 0} (Fin n) (Fin n)),
+        @Membership.mem.{0, 0} (Prod.{0, 0} (Fin n) (Fin n)) (Finset.{0} (Prod.{0, 0} (Fin n) (Fin n)))
+            (@SetLike.instMembership.{0, 0} (Finset.{0} (Prod.{0, 0} (Fin n) (Fin n))) (Prod.{0, 0} (Fin n) (Fin n))
+              (@Finset.instSetLike.{0} (Prod.{0, 0} (Fin n) (Fin n))))
+            B q →
+          And (@Ne.{1} (Fin n) (@Prod.fst.{0, 0} (Fin n) (Fin n) p) (@Prod.fst.{0, 0} (Fin n) (Fin n) q))
+            (And (@Ne.{1} (Fin n) (@Prod.snd.{0, 0} (Fin n) (Fin n) p) (@Prod.snd.{0, 0} (Fin n) (Fin n) q))
+              (And
+                (@Ne.{1} Int
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) p)))
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) p))))
+                  (@HSub.hSub.{0, 0, 0} Int Int Int (@instHSub.{0} Int Int.instSub)
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) q)))
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) q)))))
+                (@Ne.{1} Int
+                  (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) p)))
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) p))))
+                  (@HAdd.hAdd.{0, 0, 0} Int Int Int (@instHAdd.{0} Int Int.instAdd)
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.fst.{0, 0} (Fin n) (Fin n) q)))
+                    (@Nat.cast.{0} Int instNatCastInt (@Fin.val n (@Prod.snd.{0, 0} (Fin n) (Fin n) q)))))))
+RayReal.lower : ∀ (n : Nat),
+  @Eq Nat
+      (@HMod.hMod Nat Nat Nat (@instHMod Nat Nat.instMod) n (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) →
+    @LE.le Nat instLENat
+        (@HMul.hMul Nat Nat Nat (@instHMul Nat instMulNat) (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+          (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@NPow.toPow Nat (@Monoid.toNPow Nat Nat.instMonoid)))
+            (@OfNat.ofNat Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))
+            (@OfNat.ofNat Nat (nat_lit 28) (instOfNatNat (nat_lit 28)))))
+        n →
+      ∃ t x τ,
+        And (@RayProof.Parameters Real Real.instField Real.linearOrder n t x τ)
+          (have h :=
+            @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@OfNat.ofNat Real (nat_lit 16600) (@instOfNatAtLeastTwo Real (nat_lit 16600) Real.instNatCast ⋯))
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@OfNat.ofNat Real (nat_lit 31) (@instOfNatAtLeastTwo Real (nat_lit 31) Real.instNatCast ⋯)) x)
+                (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                  (@OfNat.ofNat Real (nat_lit 10) (@instOfNatAtLeastTwo Real (nat_lit 10) Real.instNatCast ⋯))
+                  (@OfNat.ofNat Nat (nat_lit 12) (instOfNatNat (nat_lit 12)))));
+          And (@LE.le Real Real.instLE (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)) h)
+            (And
+              (@LE.le Real Real.instLE (@RayProof.target Real Real.instField n t τ)
+                (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+                  (@Nat.cast Real Real.instNatCast (OddQueens.Model.A250000 n)) h))
+              (@LE.le Real Real.instLE
+                (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+                  (@HPow.hPow Real Nat Real
+                    (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid)))
+                    (@OfNat.ofNat Real (nat_lit 10) (@instOfNatAtLeastTwo Real (nat_lit 10) Real.instNatCast ⋯))
+                    (@OfNat.ofNat Nat (nat_lit 9) (instOfNatNat (nat_lit 9))))
+                  (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) h
+                    (@OfNat.ofNat Real (nat_lit 200000)
+                      (@instOfNatAtLeastTwo Real (nat_lit 200000) Real.instNatCast ⋯))))
+                x)))
+def OddQueens.a : ℕ → ℕ :=
+fun n => if OddQueens.Model.A250000 n = 0 then 0 else sSup {k | OddQueens.Model.Coexist n (OddQueens.Model.A250000 n) k}
+def OddQueens.DaviesSurplusAt : ℕ → Prop :=
+fun n =>
+  ∀ (t h : ℝ),
+    OddQueens.largestRoot t →
+      OddQueens.test n t h →
+        0 < OddQueens.Model.A250000 n →
+          ∀ (k : ℕ), OddQueens.Model.Coexist n (OddQueens.Model.A250000 n) k → k ≤ OddQueens.Model.A250000 n + 2
+OddQueens.entry_bound : have P := fun t =>
+  t ^ 6 + 134 * t ^ 5 - 1101 * t ^ 4 + 556 * t ^ 3 + 3703 * t ^ 2 - 1698 * t - 27;
+∃ t,
+  P t = 0 ∧
+    (∀ (u : ℝ), P u = 0 → u ≤ t) ∧
+      have D := 7 * t ^ 6 + 450 * t ^ 5 - 2357 * t ^ 4 + 2312 * t ^ 3 + 1345 * t ^ 2 - 186 * t - 3;
+      have slope := 6 * t ^ 5 + 670 * t ^ 4 - 4404 * t ^ 3 + 1668 * t ^ 2 + 7406 * t - 1698;
+      have ξ := √(D / (12 * t ^ 2 * slope));
+      have κ := -((t ^ 2 - 1) * (t ^ 4 - 46 * t ^ 3 + 120 * t ^ 2 - 26 * t - 1)) / (2 * D);
+      0 < t ∧
+        0 < D ∧
+          0 < slope ∧
+            0 < ξ ∧
+              ∀ (n : ℕ),
+                Odd n →
+                  5 * 10 ^ 28 ≤ n →
+                    have X := √↑n;
+                    have T := 7 * ↑n ^ 2 / 48 - ↑n / (24 * t) - ξ * κ * X;
+                    have h := 16600 + 31 * X / 10 ^ 12;
+                    0 ≤ h ∧
+                      X ≥ 10 ^ 9 * (h + 200000) ∧
+                        ∃ W B,
+                          (∀ p ∈ W,
+                              ∀ q ∈ B,
+                                p.1 ≠ q.1 ∧ p.2 ≠ q.2 ∧ ↑↑p.2 - ↑↑p.1 ≠ ↑↑q.2 - ↑↑q.1 ∧ ↑↑p.1 + ↑↑p.2 ≠ ↑↑q.1 + ↑↑q.2) ∧
+                            T - h ≤ ↑W.card ∧ T - h ≤ ↑B.card
+OddQueens.surplus_of_packing : ∀ (n : ℕ) (packed : ℕ → ℕ → Prop),
+  (∀ (t h : ℝ),
+      OddQueens.largestRoot t →
+        OddQueens.test n t h →
+          0 < OddQueens.Model.A250000 n →
+            OddQueens.Model.Coexist n (OddQueens.Model.A250000 n) (OddQueens.Model.A250000 n + 3) →
+              ∃ w b,
+                packed w b ∧
+                  2 * OddQueens.Model.A250000 n + 2 ≤ w + b ∧ 3 * OddQueens.Model.A250000 n + 3 ≤ w + 2 * b) →
+    (∀ (w b : ℕ),
+        packed w b →
+          have s := min ((w + b) / 2) ((w + 2 * b) / 3);
+          OddQueens.Model.Coexist n s s) →
+      OddQueens.DaviesSurplusAt n
+OddQueens.all_iff_remaining : (∀ (n : ℕ), Odd n → 5 * 10 ^ 28 ≤ n → OddQueens.DaviesSurplusAt n) →
+  ((∀ (n : ℕ), 1 ≤ n → OddQueens.a n ≤ OddQueens.Model.A250000 n + 2) ↔
+    (∀ (n : ℕ), 1 ≤ n → Even n → OddQueens.a n ≤ OddQueens.Model.A250000 n + 2) ∧
+      ∀ (n : ℕ), 1 ≤ n → Odd n → n < 5 * 10 ^ 28 → OddQueens.a n ≤ OddQueens.Model.A250000 n + 2)
+Executing Axioms
+'FixedBox.round_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBox.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinary.analytic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayProof.lower_of_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayProof.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayReal.entry_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RayReal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.poly_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.denominator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.slope_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.lossAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.parameters_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.scale_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.target_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.separated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.test_iff_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.test_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.on_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.surplus_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.large_odd_of_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.all_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Executing Readback
+RayReal.lower : ∀ (n : ℕ),
+  n % 2 = 1 →
+    5 * 10 ^ 28 ≤ n →
+      ∃ t x τ,
+        RayProof.Parameters n t x τ ∧
+          have h := 16600 + 31 * x / 10 ^ 12;
+          0 ≤ h ∧ RayProof.target n t τ ≤ ↑(Model.A250000 n) + h ∧ 10 ^ 9 * (h + 200000) ≤ x
+def OddQueens.Claim : Prop :=
+(∃ t, largestRoot t) ∧ ∀ (n : ℕ), Odd n → 5 * 10 ^ 28 ≤ n → ∀ (t : ℝ), largestRoot t → test n t (loss n)
+parameters_iff : ∀ (n : ℕ) (t x τ : ℝ), RayProof.Parameters n t x τ ↔ largestRoot t ∧ x = √↑n ∧ τ = ξ t * √↑n
+@entry_iff : ∀ {n : ℕ} {t x τ : ℝ}, RayProof.Parameters n t x τ → (RayProof.Entry n t x τ ↔ test n t (loss n))
+test_iff_board : ∀ (n : ℕ) (t h : ℝ), test n t h ↔ BoardTest n t h
+'RayReal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddQueens.on_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Readback.0.auditIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Executing Checks
+'_private.Checks.0.positive_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Checks.0.mutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom lists checked
+replaying OddQueens.Board
+replaying OddQueens.Extremum
+replaying OddQueens.Rounding
+replaying OddQueens.Data
+replaying OddQueens.Frame
+replaying OddQueens.Triangles
+replaying OddQueens.Cells
+replaying OddQueens.Coordinates
+replaying OddQueens.Counting
+replaying OddQueens.Polynomial
+replaying OddQueens.Derivatives
+replaying OddQueens.Scalars
+replaying OddQueens.Quadratic
+replaying OddQueens.Intervals
+replaying OddQueens.Ray
+replaying OddQueens.Reals
+replaying OddQueens.Lower
+replaying OddQueens.Statement
+replaying OddQueens.Bridge
+replaying OddQueens.Join
+replaying Solution
+Lean verification finished

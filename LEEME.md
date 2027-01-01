@@ -2,6 +2,10 @@
 
 El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
 
+## Reinas pacíficas en tableros impares
+
+El [resultado para impares](results/odd-queens/README.md) aporta una construcción simultánea para todo lado impar $n\ge5\cdot10^{28}$. Lean comprueba que las dos cuotas satisfacen la hipótesis de la proposición 5.1 de Davies. La fórmula exacta y la cota de dos para el excedente usan esa proposición en papel. El paquete permite incorporar las pruebas geométricas pendientes y separa los tamaños restantes.
+
 ## Anchura típica de las soluciones de n reinas
 
 En cada intervalo de filas se ajustan dos reglas afines módulo n+1, una por paridad de la fila. Si elegimos una solución ordinaria al azar con probabilidad uniforme, el número mínimo de intervalos dividido por n converge en probabilidad a **1/4 para n par y 4/11 para n impar**. Esto vale simultáneamente en las ocho orientaciones. El menor contraejemplo a la conjetura 3.4 de Mikhailovskii tiene orden 11.

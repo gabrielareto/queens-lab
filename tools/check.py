@@ -34,6 +34,7 @@ if args.full:
 run('vacancies',extended=True)
 run('bands',extended=True)
 run('signals')
+run('odd-queens')
 run('width','check_width.py')
 run('width','check_parity.py')
 for path in root.rglob('*.md'):
