@@ -1,0 +1,21 @@
+stage=0 m=4 k=33 predicted=46
+  verify_bits=352 nx=88 ny=50 dx=175 dy=99 rho_x=5 rho_y=0
+  width_estimate=1.64088e-47 U=1.10824e-48 V=1.3878e-53
+  generate m=8 k=33 bits=256 matrix_MiB=0 solver_budget_est_MiB=0.331604
+  iteration=0 collocation=2.43729e-24
+  gmres_steps=16 projected_relative=1.06472e-15
+  iteration=1 collocation=2.43003e-38
+  gmres_steps=17 projected_relative=4.12264e-15
+  iteration=2 collocation=1.76104e-52
+  extra_row=1.19186e-31 extra_diag=3.03914e-35
+stage=1 m=8 k=33 predicted=61.8475
+  generate m=16 k=37 bits=256 matrix_MiB=0 solver_budget_est_MiB=0.710815
+  iteration=0 collocation=1.19187e-31
+  gmres_steps=15 projected_relative=1.53998e-15
+  iteration=1 collocation=2.4197e-46
+  extra_row=2.40024e-41 extra_diag=2.71908e-44
+stage=2 m=16 k=37 predicted=81.2395
+  verify_bits=352 nx=52 ny=49 dx=102 dy=96 rho_x=11 rho_y=11
+  width_estimate=1.39626e-81 U=7.42427e-83 V=1.2878e-85
+seconds=17.8659
+wall_s 17.871 cpu_s 35.36 maxrss_KiB 8704 exit 0

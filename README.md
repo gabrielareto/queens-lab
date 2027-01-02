@@ -6,6 +6,10 @@ Reproducible results on ordinary square chessboards. The focus is counting indep
 
 [Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
 
+## Computing the n-queens constant
+
+[Ask for an interval of a specified width](results/simkin-alpha/README.md), reproduce a calculation with 129 shared significant digits, or check a saved witness without running the solver. Two Lean packages cover an exhaustive approximation theorem and conditional estimates. The interval for the constant still depends on mathematical and numerical steps outside Lean.
+
 ## Peaceable queens on odd boards
 
 When can the two opposing armies reach the numerical threshold of Davies's exact reduction? A fixed integer basis works for **every odd side $n\ge5\cdot10^{28}$**. The Lean proof supplies both armies on one board. The exact integer program and the aggressor bound of two use [Davies, Proposition 5.1](https://hexagonmath.org/pdf/2612.03110v1#page=14). The all-sizes conjecture remains open.

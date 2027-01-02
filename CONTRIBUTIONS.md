@@ -1,5 +1,9 @@
 # Contributions, scope of review and reuse
 
+## The n-queens constant
+
+Gabriel Arellano directed the move from a fixed decimal result to a reusable solver, requested an absolute tolerance, testing of memory and fallback costs, and a comparison with previous estimates. OpenAI systems designed the mathematical and computational arguments, developed and ran the code and formalizations, reviewed the evidence and drafted the text. [Earlier sources and dependencies](results/simkin-alpha/finite/SOURCES.md) and [limits of the proof](results/simkin-alpha/README.md) are documented separately. No independent human mathematical verification is claimed.
+
 ## Peaceable queens on odd boards
 
 Gabriel Arellano selected the problem, prioritized preserving integer quotas under geometric rounding, asked for independent adversarial checks, and directed consolidation into a reusable result. He is the responsible project maintainer. He reports no part of the mathematical proof personally checked and understood. OpenAI systems developed the mathematical argument, Lean proofs, checks and text. [Scope and contributions](results/odd-queens/README.md) distinguish the input proved here from Davies's cited reduction. The article is CC BY 4.0. The separately pinned Lean project and supporting scripts are Apache-2.0 with notices.

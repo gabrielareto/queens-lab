@@ -1,0 +1,16 @@
+./alpha 1e-106 --solver richardson --threads 2 --exact --save logs/r106.txt
+stage=0 m=32 k=45 predicted=103
+  generate m=32 k=53 bits=320 matrix_MiB=0 solver_budget_est_MiB=1.96838
+  iteration=0 b_lower=1.99366e-52 b_upper=1.99366e-52
+  fallback=richardson start=zero cap=384
+  test=richardson inner=34 frozen_bound=1.13286e-56 mixed_limit=4.86734e-56 accepted=1
+  iteration=1 b_lower=1.13286e-56 b_upper=1.13286e-56
+  fallback=richardson start=zero cap=384
+  test=richardson inner=148 frozen_bound=6.8429e-61 mixed_limit=2.76577e-60 accepted=1
+  iteration=2 b_lower=6.8429e-61 b_upper=6.8429e-61
+  extra_row=6.00762e-54 extra_diag=1.15516e-58
+stage=1 m=32 k=53 predicted=106.443
+  verify_bits=464 nx=74 ny=70 dx=146 dy=139 rho_x=9 rho_y=11
+  width_estimate=1.83949e-107 U=1.24482e-108 V=1.06262e-117
+seconds=174.02
+wall_s 174.053 cpu_s 299.48 maxrss_KiB 8704 exit 0

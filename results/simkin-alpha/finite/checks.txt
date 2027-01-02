@@ -1,0 +1,35 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Foundation
+Checking Base
+Checking Lift
+Checking Profile
+Checking Lower
+Checking Endpoints
+Checking Entropy
+Checking SimkinBound
+Checking Price
+Checking Approx
+Checking RationalGrid
+'QueenGrid.upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenGrid.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenGrid.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AnyTolerance
+'QueenGrid.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenGrid.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit
+'IndependentTarget.audited' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cert
+'QueenCertificate.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.marginal_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.repair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.repair_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.balanced_of_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.positive_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.decimal_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueenCertificate.decimal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport
+'Decimal129.primitive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decimal129.deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decimal129.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decimal129.digits_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

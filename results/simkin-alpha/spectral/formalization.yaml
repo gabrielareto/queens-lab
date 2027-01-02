@@ -1,0 +1,16 @@
+version: "v0.4"
+project:
+  name: "Stability and reserve for finite-dimensional nodal correction"
+  authors: ["OpenAI ChatGPT under the research direction of Gabriel Arellano"]
+  license: "Apache-2.0"
+sources:
+  - title: "Stability and reserve for finite-dimensional nodal correction"
+    type: "original-proof"
+    relationship: "formalizes"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+review:
+  status: "agent-reviewed"
+  notes: "The estimates assume quantitative analytic bounds. They are not instantiated for a concrete profile."

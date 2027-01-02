@@ -1,0 +1,16 @@
+./alpha 1e-128 --threads 4 --exact --save logs/128.txt
+stage=0 m=32 k=45 predicted=103
+  generate m=64 k=53 bits=320 matrix_MiB=0 solver_budget_est_MiB=3.9614
+  iteration=0 b_lower=2.26708e-52 b_upper=2.26708e-52
+  gmres_steps=15 projected_relative=9.49152e-16
+  test=gmres inner=0 frozen_bound=4.88717e-66 mixed_limit=5.53486e-56 accepted=1
+  iteration=1 b_lower=4.88717e-66 b_upper=4.88717e-66
+  gmres_steps=17 projected_relative=3.10283e-15
+  test=gmres inner=0 frozen_bound=2.12382e-79 mixed_limit=1.19316e-69 accepted=1
+  iteration=2 b_lower=2.08165e-79 b_upper=2.12382e-79
+  extra_row=4.0239e-65 extra_diag=7.14188e-69
+stage=1 m=64 k=53 predicted=128.791
+  verify_bits=528 nx=68 ny=66 dx=135 dy=130 rho_x=15 rho_y=15
+  width_estimate=1.45424e-129 U=9.8411e-131 V=4.57994e-138
+seconds=166
+wall_s 166.025 cpu_s 628.52 maxrss_KiB 9756 exit 0

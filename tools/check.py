@@ -20,6 +20,7 @@ def run(result,script='verify.py',extended=False):
     subprocess.run(command,check=True,cwd=path.parent)
 
 
+run('simkin-alpha')
 run('placements')
 run('coverage',extended=True)
 run('frames')

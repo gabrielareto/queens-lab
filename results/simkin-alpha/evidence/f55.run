@@ -1,0 +1,20 @@
+./alpha 1e-55 --seed data/seed.txt --gmres-cap 1 --threads 2 --exact --save logs/f55.txt
+stage=0 m=4 k=33 predicted=46
+  verify_bits=288 nx=75 ny=50 dx=148 dy=99 rho_x=5 rho_y=0
+  width_estimate=1.64088e-47 U=1.10824e-48 V=1.3878e-53
+  generate m=8 k=33 bits=266 matrix_MiB=0 solver_budget_est_MiB=0.331604
+  iteration=0 b_lower=2.43729e-24 b_upper=2.43729e-24
+  gmres_steps=1 projected_relative=0.0042312
+  test=gmres inner=0 frozen_bound=9.01122e-27 mixed_limit=5e-32 accepted=0
+  fallback=richardson start=zero cap=384
+  test=richardson inner=217 frozen_bound=1.20802e-32 mixed_limit=5e-32 accepted=1
+  iteration=1 b_lower=1.20802e-32 b_upper=1.20802e-32
+  gmres_steps=1 projected_relative=1.45173e-06
+  test=gmres inner=0 frozen_bound=1.50836e-37 mixed_limit=2.94927e-36 accepted=1
+  iteration=2 b_lower=1.50836e-37 b_upper=1.50836e-37
+  extra_row=1.19186e-31 extra_diag=3.03918e-35
+stage=1 m=8 k=33 predicted=61.8475
+  verify_bits=288 nx=51 ny=46 dx=101 dy=90 rho_x=9 rho_y=9
+  width_estimate=2.24101e-62 U=1.14332e-63 V=2.37402e-66
+seconds=12.412
+wall_s 12.421 cpu_s 24.51 maxrss_KiB 8832 exit 0

@@ -2,6 +2,10 @@
 
 El repositorio agrupa resultados que se pueden comprobar por separado. [El índice](SEQUENCES.md) permite entrar por secuencia y [la portada](README.md) por pregunta matemática. Los documentos técnicos están en inglés para facilitar la revisión externa.
 
+## La constante de las n reinas
+
+[El programa en C++](results/simkin-alpha/README.md) acepta una tolerancia y permite comprobar un testigo guardado. Los extremos calculados comparten 129 cifras significativas por truncamiento. Lean cubre un algoritmo exhaustivo y varios resultados condicionales. Falta certificar formalmente el paso del testigo al valor de la constante.
+
 ## Reinas pacíficas en tableros impares
 
 El [resultado para impares](results/odd-queens/README.md) aporta una construcción simultánea para todo lado impar $n\ge5\cdot10^{28}$. Lean comprueba que las dos cuotas satisfacen la hipótesis de la proposición 5.1 de Davies. La fórmula exacta y la cota de dos para el excedente usan esa proposición en papel. El paquete permite incorporar las pruebas geométricas pendientes y separa los tamaños restantes.

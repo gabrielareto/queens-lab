@@ -1,0 +1,131 @@
+a21b7e06a66116e7e7a02b7838f43a78ad53108eec28448d92dc804b22278040  SpectralA.lean
+595eae9c52affe64c9eae47edc5f0442fb6f43841ff376488f11adca11125ad1  SpectralATarget.lean
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking SpectralATarget
+Checking SpectralA
+@stability_and_reserve : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : InnerProductSpace ℝ F] {J R : E →ₗ[ℝ] E} {T : E →ₗ[ℝ] F} {A : F →ₗ[ℝ] F},
+  Claim J R T A
+def SpectralA.Claim.{u_1, u_2} : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : NormedSpace ℝ E] →
+        [inst_2 : NormedAddCommGroup F] →
+          [inst_3 : InnerProductSpace ℝ F] → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] F) → (F →ₗ[ℝ] F) → Prop :=
+fun {E} {F} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] J R T A =>
+  FiniteDimensional ℝ E → Bounds J R T A → Stable J ∧ Reserve J R
+structure SpectralA.Bounds.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] (J R : E →ₗ[ℝ] E) (T : E →ₗ[ℝ] F) (A : F →ₗ[ℝ] F) : Prop
+number of parameters: 10
+fields:
+  SpectralA.Bounds.symmetry : A.IsSymmetric
+  SpectralA.Bounds.low : ∀ (v : F), ‖v‖ ^ 2 / 24 ≤ ⟪A v, v⟫
+  SpectralA.Bounds.high : ∀ (v : F), ⟪A v, v⟫ ≤ 4 * ‖v‖ ^ 2
+  SpectralA.Bounds.interp : ∀ (x : E), ‖T (R (J x)) - A (T x)‖ ≤ ‖T x‖ / 40
+  SpectralA.Bounds.smooth : ∀ (x : E), ‖R (J x) - x‖ ≤ 32 * ‖T x‖
+  SpectralA.Bounds.reconstruct : ∀ (x : E), ‖T x‖ ≤ 24 * ‖x‖
+  SpectralA.Bounds.weight : ∀ (b : E), ‖T (R b)‖ ≤ 4 * ‖b‖
+  SpectralA.Bounds.scale : ∀ (b : E), ‖R b‖ ≤ 10 * ‖b‖
+  SpectralA.Bounds.unscale : ∀ (b : E), ‖b‖ ≤ 10 * ‖R b‖
+constructor:
+  SpectralA.Bounds.mk.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] {J R : E →ₗ[ℝ] E} {T : E →ₗ[ℝ] F} {A : F →ₗ[ℝ] F}
+    (symmetry : A.IsSymmetric) (low : ∀ (v : F), ‖v‖ ^ 2 / 24 ≤ ⟪A v, v⟫) (high : ∀ (v : F), ⟪A v, v⟫ ≤ 4 * ‖v‖ ^ 2)
+    (interp : ∀ (x : E), ‖T (R (J x)) - A (T x)‖ ≤ ‖T x‖ / 40) (smooth : ∀ (x : E), ‖R (J x) - x‖ ≤ 32 * ‖T x‖)
+    (reconstruct : ∀ (x : E), ‖T x‖ ≤ 24 * ‖x‖) (weight : ∀ (b : E), ‖T (R b)‖ ≤ 4 * ‖b‖)
+    (scale : ∀ (b : E), ‖R b‖ ≤ 10 * ‖b‖) (unscale : ∀ (b : E), ‖b‖ ≤ 10 * ‖R b‖) : Bounds J R T A
+def SpectralA.Stable.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E →ₗ[ℝ] E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] J => Function.Bijective ⇑J ∧ ∀ (x : E), ‖x‖ ≤ 7690 * ‖J x‖
+def SpectralA.Reserve.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] J R =>
+  ∀ (j : ℕ) (b : E),
+    ‖b‖ ≤ 1303 →
+      ∀ (d : ℕ → E),
+        d 0 = 0 →
+          (∀ i < cap j, ‖d (i + 1) - (d i - (1 / 4) • R (J (d i) + b))‖ ≤ target j b / (4 * 10 ^ 9)) →
+            ‖J (d (cap j)) + b‖ ≤ target j b
+def SpectralA.target.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → ℕ → E → ℝ :=
+fun {E} [NormedAddCommGroup E] j b => min (1 / (10 ^ 31 * 2 ^ j)) (‖b‖ / 4096)
+def SpectralA.cap : ℕ → ℕ :=
+fun j => 240 * (j + 132)
+@Bounds.weighted_step : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : InnerProductSpace ℝ F] {J R : E →ₗ[ℝ] E} {T : E →ₗ[ℝ] F} {A : F →ₗ[ℝ] F},
+  Bounds J R T A → ∀ (x : E), ‖T (step J R x)‖ ≤ 239 / 240 * ‖T x‖
+@Bounds.after_steps : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : InnerProductSpace ℝ F] {J R : E →ₗ[ℝ] E} {T : E →ₗ[ℝ] F} {A : F →ₗ[ℝ] F},
+  Bounds J R T A →
+    ∀ (b : E) (d : ℕ → E),
+      d 0 = 0 →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            ∀ (n : ℕ),
+              (∀ i < n, ‖d (i + 1) - (d i - (1 / 4) • R (J (d i) + b))‖ ≤ δ) →
+                ‖T (R (J (d n) + b))‖ ≤ 4 * (239 / 240) ^ n * ‖b‖ + 46080 * δ ∧
+                  ‖R (J (d n) + b)‖ ≤ 8000 * (239 / 240) ^ n * ‖b‖ + 1500000 * δ
+@Bounds.level : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : InnerProductSpace ℝ F] {J R : E →ₗ[ℝ] E} {T : E →ₗ[ℝ] F} {A : F →ₗ[ℝ] F}
+  {f : E → E} {s : E} [FiniteDimensional ℝ E], Bounds J R T A → LocalData f s J → ChordClaim f s J R
+structure SpectralA.LocalData.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → E) (s : E)
+  (J : E →ₗ[ℝ] E) : Prop
+number of parameters: 6
+fields:
+  SpectralA.LocalData.initial : ‖f s‖ ≤ 1 / 10 ^ 48
+  SpectralA.LocalData.jacobian : J = ↑(fderiv ℝ f s)
+  SpectralA.LocalData.first : ∀ x ∈ ballAt s, DifferentiableAt ℝ f x
+  SpectralA.LocalData.second : ∀ x ∈ ballAt s, DifferentiableAt ℝ (fderiv ℝ f) x
+  SpectralA.LocalData.bound : ∀ x ∈ ballAt s, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ 10 ^ 6
+constructor:
+  SpectralA.LocalData.mk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → E} {s : E}
+    {J : E →ₗ[ℝ] E} (initial : ‖f s‖ ≤ 1 / 10 ^ 48) (jacobian : J = ↑(fderiv ℝ f s))
+    (first : ∀ x ∈ ballAt s, DifferentiableAt ℝ f x) (second : ∀ x ∈ ballAt s, DifferentiableAt ℝ (fderiv ℝ f) x)
+    (bound : ∀ x ∈ ballAt s, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ 10 ^ 6) : LocalData f s J
+def SpectralA.ballAt.{u_1} : {E : Type u_1} → [NormedAddCommGroup E] → E → Set E :=
+fun {E} [NormedAddCommGroup E] s => Metric.closedBall s (1 / 10 ^ 18)
+def SpectralA.ChordClaim.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → E) → E → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f s J R =>
+  (∃! z, z ∈ ballAt s ∧ f z = 0) ∧
+    ∀ z ∈ ballAt s,
+      f z = 0 →
+        ∀ (j : ℕ) (v : ℕ → E),
+          v 0 = s → (∀ i < j, Allowed j J R (f (v i)) (v (i + 1) - v i)) → v j ∈ ballAt s ∧ ‖v j - z‖ ≤ budget j
+def SpectralA.Allowed.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → ℕ → (E →ₗ[ℝ] E) → (E →ₗ[ℝ] E) → E → E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] j J R b c =>
+  ‖J c + b‖ ≤ target j b ∨
+    ∃ d,
+      d 0 = 0 ∧ c = d (cap j) ∧ ∀ i < cap j, ‖d (i + 1) - (d i - (1 / 4) • R (J (d i) + b))‖ ≤ target j b / (4 * 10 ^ 9)
+def SpectralA.budget : ℕ → ℝ :=
+fun j => (1 / 1000) ^ j * (1 / 10 ^ 18) + 8000 * (1 / (10 ^ 31 * 2 ^ j)) / (1 - 1 / 1000)
+SpectralA.budget_limit : Filter.Tendsto budget Filter.atTop (nhds 0)
+@idle_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] (j : ℕ) (b : E), ‖b‖ ≤ target j b ↔ b = 0
+@idle_absolute : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] {j : ℕ},
+  j ≤ 56 → ∀ (b : E), ‖b‖ ≤ 1 / 10 ^ 48 → ‖b‖ < 1 / (10 ^ 31 * 2 ^ j)
+SpectralA.mutation :
+  have b := 1 / 10 ^ 52;
+  ‖b‖ ≤ 1 / (10 ^ 31 * 2 ^ 1) ∧ ¬‖b‖ ≤ target 1 b ∧ ‖0‖ ≤ target 1 0
+'SpectralA.identity_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.mutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.idle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.idle_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.nodal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.after_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.stability_and_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.LocalData.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.local_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.Bounds.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralA.budget_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Both modules checked. All 22 axiom reports match.

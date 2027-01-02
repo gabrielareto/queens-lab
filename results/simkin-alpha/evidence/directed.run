@@ -1,0 +1,20 @@
+./alpha 1e-55 --seed data/seed.txt --solver directed --threads 2 --exact --save logs/directed.txt
+stage=0 m=4 k=33 predicted=46
+  verify_bits=288 nx=75 ny=50 dx=148 dy=99 rho_x=5 rho_y=0
+  width_estimate=1.64088e-47 U=1.10824e-48 V=1.3878e-53
+  generate m=8 k=33 bits=266 matrix_MiB=0 solver_budget_est_MiB=0.331604
+  iteration=0 b_lower=2.43729e-24 b_upper=2.43729e-24
+  fallback=directed start=zero cap=384
+  steps_checked=178 worst_perturbation=1.61391e-42 perturbation_limit=1.25e-41
+  test=directed inner=178 frozen_bound=4.83378e-32 mixed_limit=5e-32 accepted=1
+  iteration=1 b_lower=4.83378e-32 b_upper=4.83378e-32
+  fallback=directed start=zero cap=384
+  steps_checked=234 worst_perturbation=1.81011e-49 perturbation_limit=2.9503e-45
+  test=directed inner=234 frozen_bound=1.17764e-35 mixed_limit=1.18012e-35 accepted=1
+  iteration=2 b_lower=1.17764e-35 b_upper=1.17764e-35
+  extra_row=1.1918e-31 extra_diag=3.96747e-35
+stage=1 m=8 k=33 predicted=61.8476
+  verify_bits=288 nx=51 ny=46 dx=101 dy=90 rho_x=9 rho_y=9
+  width_estimate=2.24102e-62 U=1.14332e-63 V=2.37407e-66
+seconds=456.492
+wall_s 456.505 cpu_s 745.09 maxrss_KiB 8704 exit 0

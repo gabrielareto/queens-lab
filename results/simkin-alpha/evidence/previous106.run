@@ -1,0 +1,11 @@
+stage=0 m=32 k=45 predicted=103
+  generate m=32 k=53 bits=320 matrix_MiB=0 solver_budget_est_MiB=1.96838
+  iteration=0 collocation=1.99366e-52
+  gmres_steps=15 projected_relative=1.21113e-15
+  iteration=1 collocation=8.05476e-66
+  extra_row=6.00762e-54 extra_diag=1.15198e-58
+stage=1 m=32 k=53 predicted=106.443
+  verify_bits=464 nx=74 ny=70 dx=146 dy=139 rho_x=9 rho_y=11
+  width_estimate=1.83949e-107 U=1.24482e-108 V=1.06247e-117
+seconds=96.6681
+wall_s 96.675 cpu_s 191.46 maxrss_KiB 8704 exit 0
