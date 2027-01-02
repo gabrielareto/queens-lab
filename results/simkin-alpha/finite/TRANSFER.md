@@ -11,7 +11,7 @@ AlphaBoard.Pieces.conditional_129 :
   Rate129.Goal
 ~~~
 
-Both antecedents remain to be proved in Lean. In particular, proving the recorded values pass a numerical threshold is different from proving that those values enclose the required quantities. The first is a kernel computation in [Pieces129](Pieces129.lean). The second uses the local arguments below and executable arithmetic outside Lean.
+The [subsequent logarithm proof](LOG-VERIFICATION.md) discharges LogTests and bounds both grid means unconditionally. Only CellTests remains in the [updated implication](LogDone.lean). In particular, proving the recorded values pass a numerical threshold is different from proving that those values enclose the required quantities. The first is a kernel computation in [Pieces129](Pieces129.lean). The moment estimates still use the local arguments below and executable arithmetic outside Lean.
 
 ## 1. Removing two tests
 
@@ -73,9 +73,9 @@ $$
 
 on the line mean. It also proves the transfer through a first or second power. The test in [Compact129](Compact129.lean) has no sum over all cells of a line. It still quantifies over sample locations. A proof uniform in those locations is required.
 
-## 4. Evidence for the remaining local hypotheses
+## 4. Evidence for the local hypotheses
 
-The following two arguments explain the remaining trust boundary. They are **outside Lean** except for the lemmas explicitly identified.
+The first argument identifies the remaining proof obligations. The second describes the original Python audit. The [kernel proof for the logarithms](LOG-VERIFICATION.md) uses a separate integer check.
 
 ### CellTests
 
@@ -96,7 +96,7 @@ For a stored mean, the C++ numerator per piece differs from the original-orienta
 1. Bound $P$ between $1/6$ and 6 on the entire piece using its constant coefficient and the sum of absolute nonconstant coefficients.
 2. Enclose $\log P(0)$ by scaling to $[1,2]$ and using 182 terms of $2\operatorname{atanh}((x-1)/(x+1))$. At scale $2^{528}$ all powers are rounded down. The multiplier is at most $1/9$, so the error in the state is at most $9/8$ units. Each series term costs at most four units including the division. The tail is below one unit since $3^{365}>3\cdot2^{528}$. The audit also bounds $\log 2$ and reverses the endpoints for a negative exponent.
 3. Check $|\log P(0)-G(0)|\le10^{-143}$ and the coefficient mass of $PG'-P'$ at most $10^{-144}$. [LogContact](LogContact.lean) proves $|\log P-G|\le10^{-142}$ on all of $[0,1]$ under these conditions.
-4. For $c=G$ on an axial panel and $c=G-P$ on a diagonal panel, check coefficient mass at most $10^{10}$ and $|I(c)-\mathrm{record}|\le10^{-137}$ by common denominators. [LogModel](LogModel.lean) combines this with the grid and log-series bounds. The Python calculation of the coefficients, their checks and identification with the Lean polynomials are still external.
+4. For $c=G$ on an axial panel and $c=G-P$ on a diagonal panel, check coefficient mass at most $10^{10}$ and $|I(c)-\mathrm{record}|\le10^{-137}$ by common denominators. [LogModel](LogModel.lean) combines this with the grid and log-series bounds. Python proposes coefficients. The later Lean proof checks the polynomial identities, estimates and matching to the saved entries in the kernel.
 
 The audit checks four deliberately invalid global inputs as well. Swapping the units convention or changing the last truncated digit cannot be justified by this argument. The digit target remains the [original one](Target.lean).
 
@@ -113,6 +113,7 @@ cmp local-pieces.txt pieces.txt
 python3 -B make_pieces.py
 git diff --exit-code -- Pieces129.lean
 lake env bash replay.sh
+JOBS=2 lake env bash replay_logs.sh
 ~~~
 
-[The replay log](transfer-checks.txt) covers the 20 new modules. They were rebuilt in two clean directories against two copies of the previous project modules, with a shared Lean toolchain and Mathlib cache. The logs agreed byte for byte. An independent AI reading checked the indexing, normalization and margins of the first local reduction. It did not supply proofs of the remaining hypotheses. No independent external certification or human mathematical verification is claimed.
+[The replay log](transfer-checks.txt) covers the 20 modules of the local transfer. The [logarithm replay](log-checks.txt) is separate. They were rebuilt in two clean directories against two copies of the previous project modules, with a shared Lean toolchain and Mathlib cache. The logs agreed byte for byte. An independent AI reading checked the indexing, normalization and margins of the first local reduction. It did not supply proofs of the remaining hypotheses. No independent external certification or human mathematical verification is claimed.

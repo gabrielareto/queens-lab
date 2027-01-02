@@ -1,0 +1,43 @@
+g++ (Debian 14.2.0-19) 14.2.0
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp src/alpha.cpp -o alpha -lgmpxx -lgmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp src/tests.cpp -o tests -lgmpxx -lgmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp src/compare.cpp -o compare -lgmpxx -lgmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp src/mixed_test.cpp -o mixed_test -lgmpxx -lgmp
+g++ -O3 -std=c++17 -Wall -Wextra -fopenmp src/facts.cpp -o facts -lgmpxx -lgmp
+./mixed_test
+Mixed bounds, zero update, exact splits, signed residuals, Taylor error and duplicate roots passed.
+./compare
+m=4 k=8 nvar=108 trial=0 Jv_peak=0.873533 Jv_wall=0.000394018 dense_bytes=93312 relative_dense=2.54191e-16 relative_centered=1.72532e-14
+m=4 k=8 nvar=108 trial=1 Jv_peak=0.061644 Jv_wall=0.00246275 dense_bytes=93312 relative_dense=4.50256e-16
+m=4 k=8 nvar=108 trial=2 Jv_peak=0.808729 Jv_wall=0.000417736 dense_bytes=93312 relative_dense=8.2368e-16
+m=4 k=8 nvar=108 trial=3 Jv_peak=1.03627 Jv_wall=0.000451125 dense_bytes=93312 relative_dense=2.14273e-16
+m=4 k=33 nvar=408 trial=0 Jv_peak=2.2038 Jv_wall=0.00965036 dense_bytes=1331712 relative_dense=8.06043e-16 relative_centered=4.91686e-14
+m=4 k=33 nvar=408 trial=1 Jv_peak=0.256598 Jv_wall=0.00702426 dense_bytes=1331712 relative_dense=5.94922e-16
+m=4 k=33 nvar=408 trial=2 Jv_peak=2.20815 Jv_wall=0.00834704 dense_bytes=1331712 relative_dense=1.40779e-15
+m=4 k=33 nvar=408 trial=3 Jv_peak=1.0373 Jv_wall=0.0075555 dense_bytes=1331712 relative_dense=2.14061e-16
+m=8 k=21 nvar=528 trial=0 Jv_peak=1.5598 Jv_wall=0.00429265 dense_bytes=2230272 relative_dense=1.28119e-15 relative_centered=5.29381e-14
+m=8 k=21 nvar=528 trial=1 Jv_peak=0.11378 Jv_wall=0.00389215 dense_bytes=2230272 relative_dense=7.31821e-16
+m=8 k=21 nvar=528 trial=2 Jv_peak=1.58713 Jv_wall=0.00404621 dense_bytes=2230272 relative_dense=1.39903e-15
+m=8 k=21 nvar=528 trial=3 Jv_peak=1.01463 Jv_wall=0.00387881 dense_bytes=2230272 relative_dense=2.18843e-16
+12 dense products and 3 centered differences passed.
+./tests
+48 profiles evaluated. 8 corrupted rules rejected.
+  verify_bits=272 nx=71 ny=50 dx=141 dy=99 rho_x=5 rho_y=0
+  verify_bits=272 nx=134 ny=50 dx=266 dy=99 rho_x=0 rho_y=0
+Full and reduced checks overlap. Corrupted witness rejected.
+bash tests.sh
+stage=0 m=4 k=33 predicted=46
+  verify_bits=233 nx=63 ny=50 dx=124 dy=99 rho_x=5 rho_y=0
+  width_estimate=2.16366e-46 U=1.19377e-48 V=8.55423e-50
+seconds=1.32874
+CLI verified: invalid requests, exhausted budgets, outward interval, saved witness.
+Forced fallback and budget exhaustion passed.
+
+real	0m40.583s
+user	1m15.419s
+sys	0m2.602s
+48 profiles checked against exact polynomial integration. All four moments agree within the error bounds.
+
+real	0m2.260s
+user	0m2.866s
+sys	0m0.044s

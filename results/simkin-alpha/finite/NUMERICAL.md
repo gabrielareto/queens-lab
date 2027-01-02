@@ -1,6 +1,6 @@
 # A finite certificate for the 129-digit prefix
 
-**Follow-up.** [The local transfer](TRANSFER.md) eliminates both maximum tests, formalizes the remaining grid-averaging step and isolates the local polynomial obligations. This page records the original five-test reduction.
+**Follow-up.** [The local transfer](TRANSFER.md) eliminates both maximum tests, formalizes the remaining grid-averaging step and isolates the local polynomial obligations. The [logarithm proof](LOG-VERIFICATION.md) has since reduced the remaining assumptions to three local residual tests. This page records the original five-test reduction.
 
 **Scope.** The [target](Target.lean) fixes the count by ordinary permutations, with integer diagonal exclusions, and defines the rate by the normalized root limit. Let $D$ be its 129-digit integer. The two claims are $\lfloor10^{128}\alpha\rfloor=D$ and $\lfloor10^{128}\alpha+1/2\rfloor=D+1$. The last four digits are 6094 and 6095 respectively.
 

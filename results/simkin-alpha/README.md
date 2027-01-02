@@ -10,7 +10,7 @@ For the ordinary board let $Q_n$ count all permutations of $n$ columns with dist
 
 Both endpoints round to the same 129-digit number, ending in **6095**. Neither convention fixes 130 digits. The claim that the interval contains $\alpha$ uses Simkin's variational principle, the [continuous estimate and error analysis](METHOD.md), and the numerical checker. **There is no end-to-end Lean proof of these digits.** The result does not estimate the finite-board error in the counting asymptotic.
 
-**Finite route to the prefix.** [Three](finite/Three.lean) reduces the numerical test to two mean squares and one price band. The [local transfer proof](finite/TRANSFER.md) checks how the 704 piece values and their error allowances imply the digits. [Two families of local estimates](finite/Handoff129.lean) still have to be proved in Lean. The local calculation and [the axiom reports](finite/transfer-checks.txt) distinguish the computational and formal claims.
+**Finite route to the prefix.** [Three](finite/Three.lean) reduces the numerical test to two mean squares and one price band. The [local transfer proof](finite/TRANSFER.md) checks how the 704 piece values and their error allowances imply the digits. Lean now proves [both logarithmic grid means](finite/LOG-VERIFICATION.md) for all 384 oriented pieces. [The remaining hypothesis](finite/LogDone.lean) concerns three residual moments in CellTests. The [axiom reports and controls](finite/log-checks.txt) state the exact scope.
 
 [Prior work and numerical comparisons](PRIOR-ART.md) · [Verification of the rate](finite/Audit.lean) · [Formalized spectral estimates](spectral/README.md) · [Arithmetic audit](verify.py)
 
@@ -50,7 +50,7 @@ python3 -B controls.py
 cmp local_facts.txt evidence/facts.txt
 ~~~
 
-The first step checks the [digests](SHA256SUMS), arithmetic of the saved rational bounds, rounding, overlap and recorded acceptance decisions. It does not recompute the integrals. The compiled tests compare Jacobian products with dense references and directional differences, corrupt rules and inputs, test both correction paths and force a failure. The Python control evaluates four moments by exact polynomial integration on 48 small synthetic profiles. See [test output](evidence/tests.txt). The facts program reuses the C++ verifier. Its output is evidence for numerical hypotheses, not a proof term.
+The first step checks the [digests](SHA256SUMS), arithmetic of the saved rational bounds, rounding, overlap and recorded acceptance decisions. It does not recompute the integrals. The compiled tests compare Jacobian products with dense references and directional differences, corrupt rules and inputs, test both correction paths and force a failure. The Python control evaluates four moments by exact polynomial integration on 48 small synthetic profiles. See [test output](evidence/tests.txt) and the [clean rerun](evidence/recheck.txt). The facts program reuses the C++ verifier. Its output is evidence for numerical hypotheses, not a proof term.
 
 To repeat timings on Linux use a fresh output directory for each repeat. The two commands below can share one because the names are disjoint. The directed test is relatively expensive.
 
@@ -87,10 +87,10 @@ Single runs on shared x86-64 Linux, Intel Xeon Platinum 8573C, GCC 14.2, GMP 6.3
 Use Lean 4.37.1 and the pinned Mathlib dependency in each directory. With dependencies prepared run the following.
 
 ~~~sh
-(cd finite && lake env bash replay.sh)
+(cd finite && lake env bash replay.sh && JOBS=2 lake env bash replay_logs.sh)
 (cd spectral && lake env bash build.sh)
 ~~~
 
-The [finite axiom reports](finite/checks.txt) and [spectral reports](spectral/evidence/replay.log) come from local builds with a shared compiler and Mathlib cache. They are separate from CI badges for other results. The [provenance map](finite/SOURCES.md) identifies reused proofs. No external certification or human mathematical verification is claimed.
+The [initial finite check](finite/checks.txt), [board reduction](finite/board-checks.txt), [local transfer](finite/transfer-checks.txt), [logarithm proofs](finite/log-checks.txt) and [spectral reports](spectral/evidence/replay.log) come from local builds with a shared compiler and Mathlib cache. They are separate from CI badges for other results. The [provenance map](finite/SOURCES.md) identifies reused proofs. No external certification or human mathematical verification is claimed.
 
 Gabriel Arellano directed the work. OpenAI systems developed the analysis, code and formalizations and carried out the checks. See [contributions](../../CONTRIBUTIONS.md). Code and Lean files are under the [Apache License 2.0](LICENSE-code), subject to the included notices. Text is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,176 @@
+New logarithm modules, local replay in two stages (2 January 2027).
+The finite prerequisites are covered by checks.txt, board-checks.txt and transfer-checks.txt.
+JOBS=2 bash replay_logs.sh (new modules only, after building prerequisites)
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking IntData
+Checking AnchorData
+Checking LocalTest
+Checking Bundle
+Checking IntLemma
+Checking Anchor
+'PieceCert.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IntegralCert
+@integral_cert : ∀ {c : List ℤ} {v : ℤ},
+  intOK c v →
+    ∑ i ∈ range 427, |coeff c i| ≤ 10 ^ 10 ∧
+      |GridRule.integralPoly 427 (coeff c) - ↑v / ↑unit| ≤ 1 / 10 ^ 137 ∧
+        ∀ (x : ℚ), GridRule.poly 427 (coeff c) x = ev c x / ↑S
+'PieceCert.integral_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Packing
+'PieceCert.ev_add' depends on axioms: [propext]
+'PieceCert.ev_times' depends on axioms: [propext, Quot.sound]
+'PieceCert.packed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.packed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.residual_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Evaluation
+PieceCert.derive (p : List ℤ) (x : ℝ) : HasDerivAt (fun y => ev p y) (ev (diffZ p) x) x
+PieceCert.ev_bound (p : List ℤ) (x : ℝ) (hx : |x| ≤ 1) : |ev p x| ≤ ↑(sizeZ p)
+PieceCert.ev_zero (p : List ℤ) : ev p 0 = ↑(p.headD 0)
+PieceCert.ev_cast (p : List ℤ) (x : ℚ) : ev p ↑x = ↑(ev p x)
+'PieceCert.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.ev_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.ev_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.ev_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Elementary
+Checking ReflectCert
+'PieceCert.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogSound
+'PieceCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PieceCert.all_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked LogBatch/B000.lean
+Checked LogBatch/B002.lean
+Checked LogBatch/B004.lean
+Checked LogBatch/B006.lean
+Checked LogBatch/B008.lean
+Checked LogBatch/B010.lean
+Checked LogBatch/B012.lean
+Checked LogBatch/B014.lean
+Checked LogBatch/B016.lean
+Checked LogBatch/B018.lean
+Checked LogBatch/B020.lean
+Checked LogBatch/B022.lean
+Checked LogBatch/B024.lean
+Checked LogBatch/B026.lean
+Checked LogBatch/B028.lean
+Checked LogBatch/B030.lean
+Checked LogBatch/B032.lean
+Checked LogBatch/B034.lean
+Checked LogBatch/B036.lean
+Checked LogBatch/B038.lean
+Checked LogBatch/B040.lean
+Checked LogBatch/B042.lean
+Checked LogBatch/B044.lean
+Checked LogBatch/B046.lean
+Checked LogBatch/B048.lean
+Checked LogBatch/B050.lean
+Checked LogBatch/B052.lean
+Checked LogBatch/B054.lean
+Checked LogBatch/B056.lean
+Checked LogBatch/B058.lean
+Checked LogBatch/B060.lean
+Checked LogBatch/B062.lean
+Checked LogBatch/B064.lean
+Checked LogBatch/B066.lean
+Checked LogBatch/B068.lean
+Checked LogBatch/B070.lean
+Checked LogBatch/B072.lean
+Checked LogBatch/B074.lean
+Checked LogBatch/B076.lean
+Checked LogBatch/B078.lean
+Checked LogBatch/B080.lean
+Checked LogBatch/B082.lean
+Checked LogBatch/B084.lean
+Checked LogBatch/B086.lean
+Checked LogBatch/B088.lean
+Checked LogBatch/B090.lean
+Checked LogBatch/B092.lean
+Checked LogBatch/B094.lean
+Checked LogBatch/B096.lean
+Checked LogBatch/B098.lean
+Checked LogBatch/B100.lean
+Checked LogBatch/B102.lean
+Checked LogBatch/B104.lean
+Checked LogBatch/B106.lean
+Checked LogBatch/B108.lean
+Checked LogBatch/B110.lean
+Checked LogBatch/B112.lean
+Checked LogBatch/B114.lean
+Checked LogBatch/B116.lean
+Checked LogBatch/B118.lean
+Checked LogBatch/B120.lean
+Checked LogBatch/B122.lean
+Checked LogBatch/B124.lean
+Checked LogBatch/B126.lean
+Checked LogBatch/B128.lean
+Checked LogBatch/B130.lean
+Checked LogBatch/B132.lean
+Checked LogBatch/B134.lean
+Checked LogBatch/B136.lean
+Checked LogBatch/B138.lean
+Checked LogBatch/B140.lean
+Checked LogBatch/B142.lean
+Checked LogBatch/B144.lean
+Checked LogBatch/B146.lean
+Checked LogBatch/B148.lean
+Checked LogBatch/B150.lean
+Checked LogBatch/B152.lean
+Checked LogBatch/B154.lean
+Checked LogBatch/B156.lean
+Checked LogBatch/B158.lean
+Checked LogBatch/B160.lean
+Checked LogBatch/B162.lean
+Checked LogBatch/B164.lean
+Checked LogBatch/B166.lean
+Checked LogBatch/B168.lean
+Checked LogBatch/B170.lean
+Checked LogBatch/B172.lean
+Checked LogBatch/B174.lean
+Checked LogBatch/B176.lean
+Checked LogBatch/B178.lean
+Checked LogBatch/B180.lean
+Checked LogBatch/B182.lean
+Checked LogBatch/B184.lean
+Checked LogBatch/B186.lean
+Checked LogBatch/B188.lean
+Checked LogBatch/B190.lean
+Checking LogTables
+'PieceCert.axis_checked' does not depend on any axioms
+'PieceCert.slant_checked' does not depend on any axioms
+Checking LogDone
+'AlphaBoard.Pieces.log_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.Pieces.log_tests : AlphaBoard.Pieces.LogTests AlphaBoard.Pieces.saved
+AlphaBoard.Pieces.remaining : AlphaBoard.Pieces.CellTests AlphaBoard.Pieces.saved → Rate129.Goal
+Checking LogMeans
+'AlphaBoard.Pieces.log_tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.log_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.value_plus_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.Pieces.log_means : |AlphaBoard.Pieces.mean (AlphaBoard.axialLog AlphaBoard.trial) -
+        AlphaBoard.Pieces.center AlphaBoard.Pieces.saved.la| ≤
+    2 / 10 ^ 135 ∧
+  |AlphaBoard.Pieces.mean (AlphaBoard.padded (AlphaBoard.diagLog AlphaBoard.trial)) -
+        AlphaBoard.Pieces.center AlphaBoard.Pieces.saved.lh| ≤
+    2 / 10 ^ 135
+AlphaBoard.Pieces.value_plus_row : |AlphaBoard.qvalue AlphaBoard.trial +
+        AlphaBoard.Pieces.mean (AlphaBoard.qrowErr AlphaBoard.trial) -
+      (AlphaBoard.Pieces.price AlphaBoard.Pieces.saved + AlphaBoard.Pieces.center AlphaBoard.Pieces.saved.r)| ≤
+  12 / 10 ^ 135
+Checking five negative controls
+3 valid local witnesses accepted. 5 specific corrupted checks rejected by the kernel.
+Timing, through LogDone
+
+real	5m46.791s
+user	9m55.332s
+sys	0m44.400s
+Timing, LogMeans and negative controls
+
+real	0m10.104s
+user	0m8.903s
+sys	0m1.155s
+
+Separate optional scope probe, python3 -B cell_cost.py --probe
+Full-degree bands with carry 0 and 1: [51360, 51360]
+Row terms 420741120, sum-diagonal terms 841482240, total 1262223360
+0 terms in 0 vectors, wall including startup 0.382 s
+4096 terms in 1 vectors, wall including startup 0.768 s
+32768 terms in 8 vectors, wall including startup 4.734 s

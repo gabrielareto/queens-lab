@@ -13,4 +13,4 @@ automation:
       framework: "Codex"
 review:
   status: "agent-reviewed"
-  notes: "The rate and uniform approximation hold unconditionally. The 129-digit theorem is conditional on explicit rational grid inequalities. The transfer from local bounds to the rate and the arithmetic of the 704 recorded entries are kernel-checked. CellTests and LogTests remain external. See TRANSFER.md. Prior proofs and adaptations are credited in SOURCES.md."
+  notes: "The rate and uniform approximation hold unconditionally. The 129-digit theorem is conditional on explicit rational grid inequalities. The transfer from local bounds to the rate and the arithmetic of the 704 recorded entries are kernel-checked. Both logarithmic grid means are proved in LogMeans. The three residual tests in CellTests remain open. See LOG-VERIFICATION.md. Prior proofs and adaptations are credited in SOURCES.md."

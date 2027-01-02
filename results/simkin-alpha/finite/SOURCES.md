@@ -21,6 +21,9 @@ Paths in this directory are modules in the current snapshot. The upstream proof 
 | SumPower, InnerSum, Panel, Paired, PriceFold, LocalTransfer | Transfer shifted polynomial sums, handle padding, and aggregate the local error allowances on the actual board. |
 | Pieces129, Lines, Compression, Compact129 | Checked per-piece arithmetic and reduction of the line sums to local polynomial tests. |
 | LogIndex, LogContact, LogModel, Handoff129, Guards129 | Physical coordinates, error via a derivative residual, conditional prefix implication and negative controls. |
+| IntData, AnchorData, LocalTest, Bundle | Fixed-point integer checks for a pair of orientations of each logarithmic piece. |
+| IntLemma, Anchor, IntegralCert, Packing, Evaluation, Elementary, ReflectCert | Integer-to-real bounds, reflection and polynomial identities via signed evaluation. |
+| LogSound, generated LogBatch and LogTables, LogDone, LogMeans | Both finite logarithmic means and the remaining implication to the 129 digits. The generated inputs come from [make_log.py](make_log.py). See [scope](LOG-VERIFICATION.md). |
 
 The earlier [A000170 snapshot](https://github.com/gabrielareto/green97/tree/f184acb85421e8db7a46a22ee437de60dd50412b/LTS) informed the compatibility fixes for matrix entries, transpose and ordered products. This snapshot adds an explicit import for continuity of x log x, updates the finite sum continuity lemma and exposes the diagonal mass identity used in the fitted data. The build may issue deprecation and style warnings. No upstream review is implied for these adaptations.
 
