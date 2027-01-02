@@ -1,4 +1,8 @@
-# Computing the n-queens constant to a requested tolerance
+# Computing the n-queens constant to a prescribed tolerance
+
+[Research note](paper/main.tex) · [Copyable values and absolute errors](paper/anc/alpha.json)
+
+Run `pdflatex main.tex` twice in `paper/` to build the note. For decimal or rational arithmetic, read the strings in the JSON file directly. Converting them to double precision discards most digits.
 
 For the ordinary board let $Q_n$ count all permutations of $n$ columns with distinct sums and distinct differences of row and column indices. Rotations and reflections are counted separately when they give different solutions. Define $\alpha$ by $Q_n^{1/n}/n\to e^{-\alpha}$. All logarithms are natural.
 
@@ -9,6 +13,18 @@ For the ordinary board let $Q_n$ count all permutations of $n$ columns with dist
 ~~~
 
 Both endpoints round to the same 129-digit number, ending in **6095**. Neither convention fixes 130 digits. The claim that the interval contains $\alpha$ uses Simkin's variational principle, the [continuous estimate and error analysis](METHOD.md), and the numerical checker. **There is no end-to-end Lean proof of these digits.** The result does not estimate the finite-board error in the counting asymptotic.
+
+The rounded value and a bound on its absolute error are
+
+~~~text
+1.94400102260000149077907968640643615844077869593230107492567634699201175166418460701286627306834922594922011724503140696455606095 +/- 3.58187e-129
+~~~
+
+To retain the entire interval, use the midpoint and radius instead. The extra midpoint digits locate the centre of the interval.
+
+~~~text
+1.944001022600001490779079686406436158440778695932301074925676346992011751664184607012866273068349225949220117245031406964556060947145255 +/- 7.27125e-130
+~~~
 
 **Finite route to the prefix.** [Three](finite/Three.lean) reduces the numerical test to two mean squares and one price band. The [local transfer proof](finite/TRANSFER.md) checks how the 704 piece values and their error allowances imply the digits. Lean now proves [both logarithmic grid means](finite/LOG-VERIFICATION.md) for all 384 oriented pieces. [The remaining hypothesis](finite/LogDone.lean) concerns three residual moments in CellTests. The [axiom reports and controls](finite/log-checks.txt) state the exact scope.
 

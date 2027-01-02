@@ -1,0 +1,650 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor,graphicx}
+\definecolor{ink}{RGB}{14,55,80}
+\definecolor{sea}{RGB}{0,93,97}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Computing the n-queens constant to a prescribed tolerance},pdfauthor={Gabriel Arellano}}
+\newcommand{\repo}[2]{\href{https://github.com/gabrielareto/queens-lab/blob/0352d72aa449e4e71f24ccff1dcc079f979cb23e/results/simkin-alpha/#1}{#2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\newtheorem{prop}{Proposition}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.035}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{G. Arellano \quad / \quad Computing the $n$-queens constant \hspace{12mm} 2 January 2027}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\color{sea}\small\textsf{RESEARCH NOTE\quad / \quad 2 JANUARY 2027 \hfill FORMAL COVERAGE PARTIAL}}\par
+\vskip 6mm
+{\color{ink}\huge\bfseries Computing the $n$-queens constant\\[3pt] to a prescribed tolerance\par}
+\vskip 3mm
+{\large Gabriel Arellano}\hfill\repo{README.md}{Code, witnesses and checks}\par
+\vskip 3mm
+{\color{sea}\hrule height 0.8pt}
+\vskip 2mm
+\textbf{Abstract.}
+Let $Q_n$ count placements of $n$ nonattacking queens on an ordinary $n\times n$ board. We study the constant
+\[
+  \alpha=\lim_{n\to\infty}\left(\log n-\frac{\log Q_n}{n}\right).
+\]
+We use one piecewise polynomial profile to obtain upper and lower bounds on Simkin's variational minimum. Repairing the axial marginals bounds the gap in terms of two mean square residuals. Given a positive rational tolerance, our C++ program returns an interval of smaller width or reports failure. A computer-assisted interval of width $1.45425\times10^{-129}$ fixes 129 significant digits. Lean verifies a separate exhaustive algorithm for arbitrary precision, a conditional stability result for a linear correction and two logarithmic means on a finite grid. A proof of the digits in Lean still requires three residual estimates.
+
+\section{The value of the constant}
+We use natural logarithms and count every distinct solution, including distinct images under symmetries. The first line gives $\alpha$ rounded to 129 significant digits, including the units digit. The error is an absolute bound from the computer-assisted calculation in Sections~\ref{sec:gap} and~\ref{sec:numbers}.
+
+\medskip
+{\color{sea}\hrule height 0.6pt}
+\vskip 6pt
+{\bfseries Rounded value}\hfill$\displaystyle\pm\,3.58187\times10^{-129}$\par
+\noindent\resizebox{\linewidth}{5.8pt}{\ttfamily 1.94400102260000149077907968640643615844077869593230107492567634699201175166418460701286627306834922594922011724503140696455606095}\par
+\vskip 5pt
+{\bfseries Interval midpoint}\hfill$\displaystyle\pm\,7.27125\times10^{-130}$\par
+\noindent\resizebox{\linewidth}{5.8pt}{\ttfamily 1.944001022600001490779079686406436158440778695932301074925676346992011751664184607012866273068349225949220117245031406964556060947145255}\par
+\vskip 6pt
+{\color{sea}\hrule height 0.6pt}
+\medskip
+The midpoint and its radius reproduce the outward interval exactly. Its extra places locate the midpoint. Both values and their respective errors are strings in \code{anc/alpha.json} in the source archive. Read them with decimal or rational arithmetic.
+
+Let $D$ be the integer obtained by removing the decimal point from the first line and subtracting one. The \repo{evidence/128.bounds}{outward endpoints} give
+\begin{equation}
+ \frac{10^6 D+641813}{10^{134}}\le\alpha\le
+ \frac{10^6 D+787238}{10^{134}}. \label{eq:result}
+\end{equation}
+Thus $\lfloor10^{128}\alpha\rfloor=D$ ends in 6094, while rounding at the same scale gives $D+1$, ending in 6095. The interval crosses a boundary at the next place. The error allowance for the rounded value includes the shift from the midpoint.
+
+The \repo{data/alpha129.txt}{saved profile} can be checked without repeating the search. These bounds concern the exponential rate only. They leave the subexponential factor in $Q_n$ undetermined.
+
+\start{What earlier methods measured}
+\subsection{From an empirical slope to certified bounds}
+In their 2008 preprint, Zhang and Ma~\cite[p.~5]{ZhangMa} fitted
+$\log(n!/Q_n)\simeq 0.944001n-0.937$ to simulations for $n>100$.
+Stirling's formula translates the fitted slope into a prediction
+$\alpha\simeq 1.944001$. The accuracy of that prediction is striking.
+A fit to finite boards gives no interval for the limit.
+
+In a paper first circulated in July 2021, Simkin~\cite[Theorem~1.1 and Section~6]{Simkin} established the limit
+and bounded $\alpha$ between $1.94$ and $1.9449$. The two endpoints
+came from different constructions. A feasible density constant on
+$12\times12$ squares gave the upper bound on $\alpha$. A dual vector
+at resolution 17 gave the lower bound. Knuth~\cite[pp.~2--3]{Knuth}
+enlarged the class of feasible densities by allowing four triangular
+pieces per square. Nobel, Agrawal and Boyd~\cite[pp.~1230, 1233--1234]{NAB}
+used Newton's method and matrix-free MINRES to reach resolutions
+2048 and 1024 for the lower and upper problems. They reported
+$[1.944000752,1.944001082]$ in floating point and explicitly left
+the rational certification step open.
+
+Liu, Liao and Wang~\cite[Section~V, Fig.~4 and Table~III]{LLW}
+obtained an independent estimate by thermodynamic integration.
+Their $\gamma$ is our $\alpha$. At finite size the target is
+$\gamma_{\rm eff}(n)=\log n-(\log Q_n)/n$. They report
+$\gamma_{\rm MC}(1024)=1.946\pm0.003$ and an indicative extrapolation
+$\gamma_\infty=1.947\pm0.004$. Their fitted exponent
+$\alpha\simeq0.81$ describes the finite-size correction. The reference
+value $1.94400(1)$ is taken from Nobel et al. Sampling uncertainty
+and finite-size bias are separate. Neither error bar bounds the
+limiting rate rigorously. We use the notation and locators of the
+preprint, version~2. The full journal text was unavailable for comparison.
+
+In 2026 Huang et al.\ reported separate witnesses at resolutions
+65536 and 4096. With rational feasibility checks and directed
+rounding, their \'Epi study~\cite[Section~5.3, (4) and Appendix~A.5]{Epi}
+gives
+\[
+  1.9440010223327\leq\alpha\leq 1.9440010262694 .
+\]
+The displayed interval has width $3.9367\times10^{-9}$.
+
+A different route uses one approximate density to bound both endpoints.
+For the single score $2y-x$, Oakwood~\cite[Section~7]{OakScore} repaired
+the marginals of a product of polynomial factors and bounded the
+entropy gap quadratically in the residual. His ordinary semi-queens
+paper~\cite[Sections~5--6]{OakSemi} treats $y-x$ with Chebyshev witnesses.
+Here both diagonal families act simultaneously. We study how the
+coupled equations can be refined and how to verify the resulting
+interval independently of the success of the linear solver.
+\subsection{Comparable widths}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Source & Width & Shared digits & Status\\
+\midrule
+Simkin & $4.9\times10^{-3}$ & 3 & Theorem\\
+Nobel et al. & $3.30\times10^{-7}$ & 6 & Floating point\\
+Huang et al. & $3.9367\times10^{-9}$ & 9 & Directed bounds\\
+This calculation & $1.45425\times10^{-129}$ & 129 & Computer-assisted\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are differences and common prefixes of the displayed endpoints. The last width is smaller than the preceding one by a factor exceeding $2.70\times10^{120}$. The comparison does not imply a speedup or a claim of priority. We have not repeated earlier authors' large calculations. The \repo{PRIOR-ART.md}{source record} gives the search scope, dates and links.
+
+\start{Bounding both endpoints with one profile}\label{sec:gap}
+Put $I=[-1/2,1/2]$, $S=I^2$ and $T=[-1,1]$. Write $P_\pm$ for the pushforwards under $x\pm y$, as densities with respect to Lebesgue measure. Integrate along a fiber using $dx$. A feasible density $g\ge0$ on $S$ has both axial marginals equal to one, and nonnegative diagonal vacancies $g_\pm=1-P_\pm g$.
+
+We invoke Simkin~\cite[Remark~2.7, Definitions~2.8--2.9 and Theorem~2.24]{Simkin}. In this normalization $\alpha$ is the infimum of
+\[
+ J(g)=3+\int_S g\log g+\sum_\pm\int_T g_\pm\log g_\pm .
+\]
+Each vacancy has mass one on an interval of length two. The two normalization terms $\log2$ cancel the corresponding entropy constant. A singular board law has infinite relative entropy. We set $0\log0=0$.
+
+For positive piecewise polynomials $A,H$ on $[0,1]$ bounded away from zero, put $a(x)=A(2|x|)$, $h(t)=H(|t|)$ and
+\[
+ F(x,y)=a(x)a(y)h(x+y)h(x-y).
+\]
+Define $r(2|x|)=\int_I F(x,y)\,dy-1$ and $p(|t|)=h(t)+P_+F(t)-1$. Reflection and exchange give the same residuals for both axes and both diagonals. Write
+\[
+ e=\int_0^1r,\qquad U=\int_0^1r^2,\qquad V=\int_0^1p^2,\qquad \mu=\int_0^1H.
+\]
+Let $A_0,H_0$ be positive lower bounds and $r_*,p_*$ upper bounds for the absolute residuals. The lower bounds used below are
+\[
+ a_0=(A_0H_0)^2-3r_*,\qquad b_0=H_0-p_*-3r_* .
+\]
+\textbf{Analytic estimate used in the computation.}
+If $a_0,b_0>0$, set
+\[
+ B=5-e-4\mu+2\int_0^1\log A+4\int_0^1\log H.
+\]
+Then
+\begin{equation}
+ 0\le \alpha-B\le\frac{U}{a_0}
+       +\frac{101U/300+202(2V+e^2)}{b_0}.\label{eq:quad}
+\end{equation}
+\par\textit{Derivation.} Write $d(v,w)=v\log(v/w)-v+w$. Substitution and the marginal constraints give, for each feasible $g$,
+\begin{equation}
+ J(g)-B=\int_S d(g,F)+\sum_\pm\int_T d(g_\pm,h).\label{eq:identity}
+\end{equation}
+Indeed, the two terms in $\log a$ integrate against unit marginals and the $\log h$ terms against $P_\pm g+g_\pm=1$. The mass of $F$ is $1+e$. Convexity now yields the lower bound.
+\clearpage
+To prove the upper bound use
+\[
+ \Delta(x,y)=-r(2|x|)-r(2|y|)+e,\qquad g=F+\Delta .
+\]
+Its two axial marginals equal one. Also $\int_S\Delta^2=2U-e^2$. Since $|\Delta|\le3r_*$ and fiber lengths are at most one, the cell densities $g,F$ are at least $a_0$, and $g_\pm,h$ are at least $b_0$. This proves feasibility.
+
+Define $R(z)=\int_0^z(r-e)$. For $0\le t\le1$,
+\begin{align*}
+P_\pm\Delta(t)&=-2\int_{t-1/2}^{1/2}r(2|x|)\,dx+e(1-t)\\
+ &=-e(1-t)+\operatorname{sgn}(2t-1)R(|2t-1|).
+\end{align*}
+Split the integral at zero when $t<1/2$. This gives the sign change. Extend the expression evenly to $T$. Pairing $r-e$ with $\mathbf{1}_{[0,z]}-z$ gives $R(z)^2\le z(1-z)(U-e^2)$ by Cauchy--Schwarz. The primitive term therefore has squared integral over $T$ at most $U/3$.
+
+The error $g_\pm-h=-p(|t|)-P_\pm\Delta(t)$ has two further terms, with squared integrals $2V$ and $2e^2/3$. Taking the primitive term first in
+\[
+ (x+y+z)^2\le \tfrac{101}{100}x^2+202(y^2+z^2)
+\]
+bounds each vacancy error in squared norm by $101U/300+202(2V+e^2)$. Taylor's theorem gives $d(v,w)\le(v-w)^2/(2\min(v,w))$. Apply this in~\eqref{eq:identity} to the repaired density, counting both directions.
+
+\subsection{Why two one-dimensional equations suffice}
+The folded functions satisfy
+\begin{align*}
+r(u)&= A(u)\int_0^1 A(v) H((u+v)/2)H(|u-v|/2)\,dv-1,\\
+p(t)&= H(t)\left(1+\int_0^{1-t}A(t+s)A(|t-s|)H(s)\,ds\right)-1 .
+\end{align*}
+In the first line the two half-axes give equal integrals. In the second, split at $x=t/2$ and set $s=|2x-t|$. The factor $1/2$ in $dx$ cancels the multiplicity two. When the two residuals vanish, $F$ is feasible with vacancies $h$. Equation~\eqref{eq:identity} then proves optimality without assuming that a finite-dimensional stationary point is a continuous optimum.
+
+For the numerical claim only a sufficiently accurate pair is needed. A residual that vanishes on a finite sample need not vanish between sample points. Equation~\eqref{eq:quad} uses integrated errors on the whole domain. This distinction also allows the search to use floating-point linear algebra.
+
+\start{A posteriori verification of the calculation}\label{sec:numbers}
+The \repo{data/alpha129.txt}{saved witness} has 64 axial and 128 diagonal pieces of degree at most 53. Each row gives the integer numerators of ascending powers of the local coordinate in $[0,1]$. The common denominator is $2^{320}$. No floating-point candidate is trusted as an endpoint.
+
+\textbf{Partition.} For $m$ axial and $2m$ diagonal panels the two interior cuts in local coordinates are $y=x$ and $y=1-x$. Their order is fixed on each half-panel in $x$. Restriction to one band leaves a polynomial of degree at most $3k$ in $y$. Integration between affine limits and multiplication by the outside factor give degree at most $4k+1$. The squared residual has degree at most $8k+2$. Both traces are included at a seam. The Legendre expansion and Cauchy--Schwarz give
+\[
+ r_*\le (4k+2)\sqrt{2mU},\qquad p_*\le(4k+2)\sqrt{4mV}
+\]
+when the stars denote the actual suprema. This follows by rescaling each half-panel and summing $2i+1$ for $0\le i\le4k+1$. Bernstein coefficients supply lower bounds on the factors.
+
+\textbf{Integration.} The scale for the final check is $L=2^{528}$. The \repo{src/verify.hpp}{checker} tests positive rules against the shifted Chebyshev moments through the retained degree. Each moment has an error budget $2^{24}/L$. For this witness the reduced degrees 130 inside and 135 outside are accepted by an integer test on the omitted tail. Section~\ref{sec:error} gives the details. Mean squares are increased by $2^{70}/L$, with a two-sided allowance of that size for the mean. Meanwhile $\int H$ is rational and the two logarithmic integrals use convergent series with remainders.
+
+\textbf{A compact interface.} The \repo{evidence/facts.txt}{rational output} also suffices for the coarser inequalities
+\[
+ U\le99\cdot10^{-132},\qquad V\le5\cdot10^{-138},\qquad |e|\le10^{-68},
+\]
+\[
+ a_0\ge 77/1000,\qquad b_0\ge173/1000,\qquad
+ \frac{1000D+641}{10^{131}}\le B\le\frac{1000D+643}{10^{131}} .
+\]
+Inserting them into~\eqref{eq:quad} places $\alpha$ between $(1000D+641)/10^{131}$ and $(1000D+800)/10^{131}$, strictly below the latter. This weaker statement already implies both 129-digit claims. The sharper endpoints in~\eqref{eq:result} use the full fractions.
+
+\textbf{What the comparison establishes.} The \repo{verify.py}{arithmetic audit} checks these comparisons on saved fractions. Recomputing them requires the numerical checker. The continuous argument uses Simkin's theorem, the analysis above and executable arithmetic. Sections~\ref{sec:finite} and~\ref{sec:log} give a separate finite route in Lean and identify its remaining premise.
+
+\start{Stopping a matrix-free correction}
+At a stage, let $f$ be the vector of the two residuals at $k+1$ interior Chebyshev nodes on each panel. Use the maximum sample norm. Let $s$ be the seed lifted exactly to the current mesh, $J=f'(s)$, $v$ the current iterate and $b=f(v)$. We allow $d$ only if
+\begin{equation}
+ \norm{Jd+b}\le\tau_j(b)=\min\left(10^{-31}2^{-j},\,\norm b/4096\right).
+ \label{eq:target}
+\end{equation}
+The stage index $j$ starts at one and stays fixed during the corrections on that mesh. With $b=0$ we can keep $v$. An absolute test alone would accept $d=0$ whenever $\norm b$ falls below its threshold. For example $10^{-52}$ already passes that test at level one. The second term rules this out for every nonzero $b$.
+
+The C++ code first tries matrix-free GMRES~\cite{GMRES}. The projected residual only schedules a test. Let $r_d$ be the maximum panel sum of absolute Chebyshev coefficients of the actual dyadic update. Let $a$ be the sum of these bounds for previously accepted updates since the seed. Then
+\[
+ \norm{Jd+b}\le\norm{f(v+d)}+768r_d(a+r_d/2).
+\]
+On the convex hull of $s,v,v+d$ the checked factors are bounded by 8. The second variation of a product of four factors has 12 ordered terms with two remaining factors. Integration of the variation from the frozen derivative yields the bound. Coefficient sums control the entire interpolants. The program compares an upper enclosure of the left side with a lower enclosure of~\eqref{eq:target}. If the latter cannot be separated from zero it can decline the correction.
+
+\subsection{A fallback with a finite stopping bound}
+Let $R$ be inverse pointwise scaling by the multiplicative part of the residual. With componentwise operations it has entries $s/(1+f(s))$. Starting from zero, use
+\[
+ d_{t+1}=d_t-\tfrac14R(Jd_t+b)+\xi_t .
+\]
+The fast variant forms proposals and checks the final dyadic correction. The directed variant additionally bounds every $\norm{\xi_t}$ by $\tau_j(b)/(4\cdot10^9)$. The \repo{METHOD.md}{implementation note} gives the root, scaling and cosine-transform errors.
+
+Here is the precise scope of the termination argument. Let $E$ be a finite-dimensional real normed space, $F_0$ a real inner product space, $T:E\to F_0$ a linear reconstruction and $A$ a symmetric linear operator on $F_0$. In the intended application $T$ recovers a piecewise polynomial, and $A$ is a continuously normalized derivative. We state their quantitative hypotheses explicitly on the next page.
+
+\clearpage
+\begin{prop}[Conditional stability and reserve]\label{prop:reserve}
+Let $J,R:E\to E$ be linear. Assume, for all $u\in F_0$, $x,b\in E$,
+\begin{align*}
+ \norm u^2/24&\le\langle Au,u\rangle\le4\norm u^2,
+ &\norm{TRJx-ATx}&\le\norm{Tx}/40,\\
+ \norm{RJx-x}&\le32\norm{Tx},
+ &\norm{Tx}&\le24\norm x,\\
+ \norm{TRb}&\le4\norm b,
+ &\norm{Rb}/10&\le\norm b\le10\norm{Rb}.
+\end{align*}
+Then $J$ is bijective and $\norm{J^{-1}}\le7690$. If $\norm b\le1303$ and every perturbation satisfies the directed bound, $240(j+132)$ iterations suffice for~\eqref{eq:target}.
+\end{prop}
+\begin{proof}
+Polarization applied to the bounds for $I-A/4$ gives $\norm{I-A/4}\le1-1/96$. Write $K=I-RJ/4$. The interpolation error gives
+\[
+ \norm{TKx}\le(1-1/96+1/160)\norm{Tx}=(239/240)\norm{Tx}.
+\]
+Put $\rho=239/240$. By the reverse triangle inequality, $\norm{Tx}/240\le\norm{TRJx}/4\le\norm{Jx}$. Now $\norm x\le10\norm{Jx}+32\norm{Tx}$. Injectivity gives bijectivity by finite dimension.
+
+Moreover $\norm{K^{t+1}x}\le(3/4)\norm{K^t x}+192\rho^t\norm x$. Since $800(\rho-3/4)>192$, induction yields $\norm{K^t}\le800\rho^t$. The scaled residual in the exact iteration starts at $Rb$ and evolves by $K$. Undoing the scaling gives a defect at most $80000\rho^t\norm b$. Since $\rho^{240}<1/2$, the proposed cap makes this at most half the target, using $2\cdot80000\cdot1303\cdot10^{31}<2^{132}$ and $2^{13}\cdot80000<2^{132}$.
+
+Finally $\norm J\le10(1+32\cdot24)<8000$. Summing the propagated perturbations contributes at most $8000\cdot800\cdot240\,\tau_j(b)/(4\cdot10^9)<\tau_j(b)/2$ to the defect.
+\end{proof}
+
+\textbf{Local nonlinear consequence.} Assume also $\norm{f(s)}\le10^{-48}$ and twice differentiability with $\norm{f''}\le10^6$ on the closed ball of radius $10^{-18}$ about $s$. With $J=f^\prime(s)$, the map $v\mapsto v-J^{-1}f(v)$ contracts there by at most $10^{-3}$ and maps the ball into itself. Fix $j$ throughout the next $j$ corrections, as in the \repo{spectral/SpectralATarget.lean}{formal target}. Each adds at most $8000\cdot10^{-31}2^{-j}$ to the exact step error. The ball is invariant. After $j$ steps from $s$ the distance to the unique local root is at most
+\[
+ 10^{-3j}10^{-18}+\frac{8000\cdot10^{-31}2^{-j}}{1-10^{-3}} .
+\]
+The \repo{spectral/SpectralA.lean}{Lean development} proves these implications. Application to the continuous board requires more than the abstract estimates.
+
+\start{What arbitrary precision means here}
+\subsection{An unconditional finite algorithm}
+The \repo{finite/Audit.lean}{formal target} counts permutations $\sigma$ of $\{0,\ldots,n-1\}$ satisfying $|\sigma(i)-\sigma(j)|\ne|i-j|$ for each $i\ne j$. It proves a unique $c$ with $Q_n^{1/n}/n\to\exp(-c)$ and a total rational function returning bounds for $c$ of width strictly below any given rational $\eps>0$.
+
+For clarity, set $d=\lfloor13/\eps\rfloor+1$ and $n=1224+2^{760}d$. There are $6n-2$ labels for rows, columns and individual diagonals. Each has a coordinate $x_l=i/d-76-1/d$ with $0\le i\le152d$. For $M=200000d$ put $P_d(t)=(1-t/M)^{-M}$. Minimize over all assignments the rational expression
+\[
+ W(x)=\frac1n\sum_{\text{cells }b}P_d\Big(\sum_{l\ni b}x_l\Big)
+       +\sum_{\text{diagonals }l}P_d(x_l)-\sum_l x_l .
+\]
+Here each cell has four incident labels. For $w=\min W$ set $v=1-(w-(4n-2)-n)/n$. The output is $[v-1/d,v+12/d]$.
+
+The proof combines a finite approximation error at most $e^{760}/n^2$ with $e^t\le P_d(t)\le e^{t+1/d}$ on $|t|\le308$. Rounding down with a further shift of $1/d$ absorbs the exponential overestimate. The linear part costs at most $(6n-2)2/d$ before division by $n$. See \repo{finite/RationalGrid.lean}{RationalGrid} and \repo{finite/AnyTolerance.lean}{AnyTolerance}. Width $13/d<\eps$ is unconditional. Enumeration of $(152d+1)^{6n-2}$ assignments is impractical.
+
+\subsection{The spectral route}
+For the practical algorithm there is a separate proof obligation. Suppose the hypotheses of Proposition~\ref{prop:reserve} and the local nonlinear bounds hold uniformly at refinements of the same seed. Suppose a positive Lipschitz equilibrium $z_*$ admits approximants $p$ inside the ball with $\norm{p-z_*}_\infty\le\delta$ and $\norm{f(p)}\le865\delta$. By contraction, the distance from $p$ to the discrete root at the nodes is bounded by $8000\cdot865\delta/(1-10^{-3})$. With interpolation norm $\Lambda$ the uniform error is at most
+\[
+ \left(1+\Lambda\,8000\cdot865/(1-10^{-3})\right)\delta .
+\]
+For fixed degree and dyadic refinement the interpolation norm is fixed and panelwise constant approximants already have error $O(1/m)$. Adding the local iteration error times $\Lambda$ still gives convergence. With margins bounded away from zero, uniformly vanishing residuals and increasingly accurate integration,~\eqref{eq:quad} then gives arbitrarily small widths. A sufficient margin is that the equilibrium lies strictly inside the ball uniformly in the refinement. The bounded executable restarts from new profiles and can exhaust its budget. Its timings establish no asymptotic complexity bound.
+
+\textbf{Practical limits.} In this version the default mesh limit is 64 axial panels. The generator permits up to 256 and degree at most 64. Width requests below $10^{-160}$ return an unmet status. The largest demonstrated calculation here uses 64 axial panels and degree 53. There is no claim of a precision ceiling at 129 digits. Section~\ref{sec:replay} describes how to repeat the run.
+
+\start{A finite route to the two digit claims}\label{sec:finite}
+The continuous argument gives the narrower endpoints in~\eqref{eq:result}.
+A separate finite calculation would suffice to establish the common prefix
+and the rounding decision. Its advantage is a direct connection to the
+ordinary permutation count in \repo{finite/Target.lean}{the formal target}.
+
+\subsection{Three inequalities suffice}
+Take $N=2^{1024}$. This board is used only in the proof. At
+$x_i=(i+1/2)/N-1/2$ and $t_k=(k+1-N)/N$, take cell masses
+$F(x_i,x_j)/N$ and vacancy values $h(t_k)$. Let $R_i$ be the row sum
+minus one. Let $P_k$ be the sum of cell masses on $x_i+x_j=t_k$, plus its vacancy $h(t_k)$, minus one.
+There are $2N-1$ such diagonals. Write $\bar R=N^{-1}\sum_i R_i$.
+
+For a positive factor $z$, let $\ell(z)$ be the
+\repo{finite/LogSeries.lean}{rational approximation} to its logarithm.
+Define
+\[
+ L_a=\frac1N\sum_i\ell(a(x_i)),\qquad
+ L_h=\frac1{2N}\sum_k\bigl(\ell(h(t_k))-h(t_k)\bigr).
+\]
+The diagonal denominator includes one extra zero. Reflection identifies
+the two axial families and the two diagonal families. The factor four
+comes from both the number of families and the normalization by $2N$.
+The \repo{finite/PriceFold.lean}{rational objective} is therefore
+\[
+  B_q=5-\bar R-2/N+2L_a+4L_h .
+\]
+
+\begin{prop}[Finite implication for this profile]\label{prop:finite}
+Suppose the following bounds hold for the saved coefficients.
+\begin{align*}
+ \frac1N\sum_i R_i^2 &\le 10^{-130}, &
+ \frac1N\sum_k P_k^2 &\le \tfrac12\,10^{-134},\\
+ D+0.641 &\le 10^{128}B_q\le D+0.643 .
+\end{align*}
+Then $D+0.639\le 10^{128}\alpha\le D+0.924$. In particular both digit
+claims of Section~1 follow.
+\end{prop}
+\begin{proof}
+The \repo{finite/Continuity.lean}{coefficient and seam bounds} for this
+table imply that either residual varies by at most $10^{-8}$ over
+$\lfloor N/10^{24}\rfloor$ steps. The diagonal comparison includes the
+unmatched ends of the fibers. If an absolute residual exceeded $10^{-5}$,
+an interval of $\lfloor N/10^{24}\rfloor+1$ indices would have absolute
+residuals exceeding $10^{-6}$. Either square sum would then exceed
+$N/10^{36}$, a contradiction.
+
+For the axial repair add $(-R_i-R_j+\bar R)/N$ to cell $(i,j)$.
+Change each vacancy by the negative of its old residual and the negative
+of the projected cell correction. This restores both diagonal constraints.
+The maximum bounds ensure positivity. The
+\repo{finite/Comparison.lean}{finite repair}
+adds at most $28\cdot10^{-130}$ to the objective. The logarithm error is at
+most $6\cdot10^{-135}$ and the finite approximation costs at most
+$10^{-131}$. Substituting these errors gives the stated window.
+See \repo{finite/Three.lean}{the reduction to three tests} and
+\repo{finite/Check129.lean}{the checked implication}.
+\end{proof}
+
+\start{How much of the witness has been checked?}\label{sec:log}
+The \repo{finite/pieces.txt}{local record} contains 704 means at scale
+$10^{144}$. Let $a_q$ denote the mean of the stored values in group $q$
+after division by this scale. The two logarithmic groups contain 64 and
+128 entries. Each occurs in two orientations.
+
+\begin{prop}[Logarithmic means of the fixed table]\label{prop:log}
+With the finite conventions of Section~\ref{sec:finite},
+\[
+ |L_a-a_{\rm la}|\le2\cdot10^{-135},\qquad
+ |L_h-a_{\rm lh}|\le2\cdot10^{-135}.
+\]
+In particular $B_q+\bar R$ differs from
+$5-2/N+2a_{\rm la}+4a_{\rm lh}$ by at most $12\cdot10^{-135}$.
+\end{prop}
+\begin{proof}
+On a piece write $P=p/2^{320}$ for the factor and $G=g/2^{528}$ for a
+candidate approximation to $\log P$. Both numerators are integer
+polynomials. The \repo{finite/LocalTest.lean}{local tests} imply, on $[0,1]$,
+\[
+ 1/6\le P\le6,\quad
+ |\log P(0)-G(0)|\le10^{-143},\quad
+ |PG'-P'|\le10^{-144}.
+\]
+For the middle bound, scale by a power of two into $[2/3,4/3]$ and bound
+the remainder and integer divisions in a 320-term expansion. For the last
+bound, compute $p g'-2^{528}p'$ and bound its coefficient mass. Polynomial
+equality can be checked at one integer $b=2^{1024}$ when the absolute
+coefficient sum of the difference is below $b$. Indeed the constant term
+must be divisible by $b$ and hence zero. Remove it and repeat. This also
+checks \repo{finite/ReflectCert.lean}{reflection}.
+
+The derivative of $\log P-G$ is bounded in absolute value by $6\cdot10^{-144}$.
+Thus $|\log P-G|\le10^{-142}$. For $C=G$ on an axial piece and $C=G-P$
+on a diagonal piece, the rational sum $\sum_{j=0}^{426}C_j/(j+1)$ is
+within $10^{-137}$ of the recorded entry. The
+\repo{finite/TRANSFER.md}{grid estimates} transfer this to the sampled
+means, allowing one exceptional endpoint per piece. The kernel checks all
+384 cases. Averaging proves the two bounds and the weights 2 and 4 give
+the last assertion. See \repo{finite/LogMeans.lean}{the Lean declarations}.
+\end{proof}
+
+\textbf{Remaining numerical premise.} The other groups contain 128
+row means, 128 row mean squares and 256 sum-diagonal mean squares.
+\repo{finite/LogDone.lean}{The implication to the digits} still requires
+matching the polynomial segments to the actual cells and bounding those
+moments. The \repo{finite/LOG-VERIFICATION.md}{proof record} separates
+the three open tests from the checked arithmetic on stored values.
+
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Stored mean & Entries & Connection to the finite board\\
+\midrule
+Axial $\ell(a)$ & 64 & Proved in Lean\\
+Diagonal $\ell(h)-h$ & 128 & Proved in Lean\\
+Row residual & 128 & Numerical check\\
+Squared row residual & 128 & Numerical check\\
+Squared diagonal residual & 256 & Numerical check\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \repo{finite/log-checks.txt}{replay} also tested two compensating errors
+of $10^{-130}$ in the axial means. They leave the total unchanged.
+Each failed its own local check.
+
+\start{Reproduction and review}\label{sec:replay}
+The \repo{README.md}{repository} contains all code and records in \code{results/simkin-alpha}. Links in this paper point to the following revision. The original C++ benchmarks are preserved with the same solver and inputs.
+\begin{center}
+\code{0352d72aa449e4e71f24ccff1dcc079f979cb23e}.
+\end{center}
+For C++17 with OpenMP and GMP, run the following in that directory. The first interval command reads a saved witness. The second starts from a profile with 32 axial panels and degree 45.
+\begin{small}
+\begin{verbatim}
+make test facts
+python3 -B controls.py
+python3 -B verify.py
+./alpha 1e-128 --check data/alpha129.txt --threads 4 --exact
+./alpha 1e-128 --threads 4 --exact --save local.txt
+\end{verbatim}
+\end{small}
+\vspace{-5pt}
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Tolerance & Path & Threads & Wall (s) & CPU (s) & Peak (KiB)\\
+\midrule
+$10^{-55}$ & Forced handoff & 2 & 12.42 & 24.51 & 8832\\
+$10^{-55}$ & Directed & 2 & 456.51 & 745.09 & 8704\\
+$10^{-75}$ & Auto (4 panels) & 2 & 24.86 & 48.97 & 8832\\
+$10^{-106}$ & Automatic & 2 & 117.07 & 221.98 & 8832\\
+$10^{-106}$ & Richardson & 2 & 174.05 & 299.48 & 8704\\
+$10^{-128}$ & Automatic & 4 & 166.03 & 628.52 & 9756\\
+$10^{-128}$ & Clean repeat & 4 & 149.77 & 580.68 & 10512\\
+$10^{-128}$ & Richardson & 4 & 480.08 & 1667.64 & 10144\\
+\bottomrule
+\end{tabular}
+\end{center}
+Single runs on shared Linux hardware, Xeon Platinum 8573C, GCC 14.2 and GMP 6.3. Peak memory is resident set size. The last mesh has 10,368 unknowns. One dense double matrix would occupy about 820 MiB. The production code applies the derivative by products. The clean repeat gave the same bytes. Forced Richardson produced the same outward endpoints with a different rational witness.
+
+At $10^{-55}$, with one GMRES step allowed, the first defect bound was $9.01\cdot10^{-27}$ against $5\cdot10^{-32}$. Richardson recovered after 217 steps. Limiting the reserve to a single step produced exit status 2 and no interval. Further controls compare 48 synthetic profiles against exact integration, perturb quadrature rules and compare derivative products with dense references. The \repo{evidence/tests.txt}{logs} report the checks.
+
+\textbf{Review boundary.} The \repo{finite/LOG-VERIFICATION.md}{finite replay} and \repo{spectral/README.md}{spectral replay} used Lean 4.37.1 and a shared Mathlib cache. The final axiom reports contain at most propositional extensionality, classical choice and quotient soundness. A separate reading identified the finite-dimensional assumption needed for surjectivity. The statement now includes it. No independent human mathematical verification is claimed.
+
+\start{Numerical error budgets}\label{sec:error}
+The following details explain how to audit a run. For full degrees, the positive rules have mass below two and use dyadic nodes. For a shifted Chebyshev polynomial of index $i$ the exact integral on the unit interval is zero for odd $i$ and $1/(1-i^2)$ otherwise. Errors in the recurrence propagate through second-kind polynomials $U_j$ with $|U_j|\le j+1$. The checker adds $2i^2/L$ for this effect before comparing with the moment budget. Through degree $d$ the rule error on a polynomial $P$ is at most $(2d+1)\norm{P}_\infty 2^{24}/L$ by cosine orthogonality.
+
+For a reduced degree take an integer $2\le R\le64$ and $\rho=2R-1$. On $|2z-1|\le R$ bound each centered piece by the ceiling $G$ of the sum of maximum absolute coefficients times $R^i$. Every real affine map preserving the unit interval preserves this disk. It contains $z=(2+w+w^{-1})/4$ for $|w|=\rho$. Thus the inner integrand is bounded by $G^4$ and the squared outer residual by $(1+G+3RG^4)^2$, using at most three bands per inner panel. For either bound $M'$ Laurent expansion gives a uniform tail at most $2M'/((\rho-1)\rho^d)$. The combined error of the integral and rule on the tail is at most three times this quantity. The reduced degree is accepted only if $6M'L\le2^{32}(\rho-1)\rho^d$.
+
+The affine arguments are formed on exact integer scales. Each Horner evaluation costs at most $(k+1)/L$ in absolute error. All rounded factors are bounded by 9. Telescoping the product, adding the isolated factor, the inner Chebyshev budget and the tail costs at most
+\[
+ 8\cdot9^3(k+1)+(k+1)+(6k+1)8^4 2^{24}+2^{32}<2^{50}
+\]
+units of $1/L$. Both residuals are smaller than $2^{13}$ in absolute value. For each mean and mean square the corresponding budget is
+\[
+ 2^{65}+(16k+5)2^{26}2^{24}+2^{32}<2^{70}\qquad (k\le64).
+\]
+These bounds are uniform over the allowed mesh sizes because each inner length and each outer weight is normalized before aggregation.
+
+To integrate a logarithm, bisect a centered piece $P$ until $\sum_{i>0}|P_i|4^i\le P_0/2$. On the disk of radius 4, $\log(P/P_0)$ is bounded by $\log 2$. At $q=\lfloor528/2\rfloor+1$ the tail is below $1/L$. Compute successive coefficients by $P(\log P)'=P'$ with downward rounding. Previous errors carry total multiplier below $1/2$, so an allowance of $3/L$ per integrated even term covers recurrence and division. Normalize the constant by powers of two and use the odd series for $2\operatorname{atanh}((x-1)/(x+1))$ on $[1,2]$. Here the argument is at most $1/3$. The code allows $(4q+1)/L$ for this last evaluation. See \repo{src/logs.hpp}{the logarithm routine} and \repo{src/degree.hpp}{degree selection}.
+
+\clearpage
+\section{Open questions and limits of the result}
+
+\textbf{Can the practical solver be guaranteed to succeed at every precision?}
+Section~6 proves computability by finite enumeration. For the spectral method,
+a proof for the actual sequence of meshes and starting profiles would have
+to establish uniform stability and approximation estimates and control
+the cost of integration. The bounded implementation can exhaust its
+budget. The observed performance of one refinement strategy gives no
+bit-complexity bound for higher precision.
+
+\textbf{Can the residual moments be checked economically in Lean?}
+The missing estimates concern the row mean, the row mean square and the
+sum-diagonal mean square. The main obstacle is to identify the polynomial
+segments with the cells on the large grid and to control the error of their
+aggregation. A direct full-degree evaluation of both moment families uses
+\repo{finite/cell_cost.py}{1,262,223,360 summands}. This counts work in
+one implementation. Can a shorter certificate exploit repeated polynomial
+factors? Discharging these tests would establish both digit claims by the
+finite route. The narrower interval in~\eqref{eq:result} would still require
+the continuous argument and its numerical checks.
+
+\textbf{What determines the observed rate of convergence?}
+The computations leave open how the regularity of the limiting factors
+controls the gains from increasing the degree relative to refining the mesh.
+They also leave the arithmetic nature of $\alpha$ undetermined. A finite
+prefix cannot decide irrationality or identify a closed form.
+
+\subsection*{What can be verified independently}
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.29\linewidth}p{0.64\linewidth}@{}}
+\toprule
+Claim & Evidence and scope\\
+\midrule
+Arbitrary precision & \repo{finite/Audit.lean}{\code{IndependentTarget.audited}} and
+\repo{finite/AnyTolerance.lean}{\code{QueenGrid.arbitrary}} apply to the ordinary
+count by exhaustive search.\\[4pt]
+Stability and reserve & \repo{spectral/SpectralA.lean}{\code{stability\_and\_reserve}} assumes the bounds in Proposition~\ref{prop:reserve} on a finite-dimensional sample space.\\[4pt]
+Finite implication & \repo{finite/Three.lean}{\code{three\_suffice}} and
+\repo{finite/LogDone.lean}{\code{remaining}} establish implications. The latter still requires the three local residual tests.\\[4pt]
+Logarithmic means & \repo{finite/LogMeans.lean}{\code{log\_means}} proves both bounds for the saved table without numerical hypotheses.\\[4pt]
+Numerical interval & The \repo{src/verify.hpp}{checker} supplies numerical evidence.
+\repo{finite/Transport.lean}{\code{Decimal129.transport}} is conditional on analytic and numerical inputs for an abstract infimum.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\repo{finite/LOG-VERIFICATION.md}{Instructions and axiom reports} identify the
+local checks. No independent external certification is claimed.
+
+\start{Contributions and AI disclosure}
+
+\textbf{Research questions and decisions.} Gabriel Arellano identified the
+precision of the limiting constant as a separate research objective when a
+47-digit prefix arose in work on the asymptotic count. He asked whether the
+precision could be extended, set an initial target of 100 significant digits
+and raised the more general questions of computability and a possible closed
+form. After the 104-digit calculation he questioned whether the apparent
+limit came from the method, the mesh or computational cost. This led to
+experiments varying the panel count and polynomial degree separately.
+The 129-digit calculation uses 64 axial panels at degree 53, compared
+with 32 panels at degree 45 for the 104-digit calculation.
+
+Arellano specified that the practical deliverable should accept a tolerance
+in C++, asked for a reduction in Jacobian memory, and requested tests of the
+stopping rule and fallback at previously achieved precisions. He chose to
+retain the exhaustive computability result separately and to stop extending
+the numerical record once a reusable procedure was available. He requested
+adversarial review, formal checks and a comparison with earlier work,
+including the independent statistical approach of Liu, Liao and Wang.
+
+\textbf{Mathematical development and computation.} OpenAI systems
+(ChatGPT and Codex) developed the coupled residual calculation, the marginal
+repair and error analysis, the rational search and the local stability
+arguments. They designed the refinement experiments, implemented the
+C++ solver, its matrix-free products and fallback, generated the polynomial
+witnesses and wrote the numerical checks. Arellano
+called attention to counting the units digit. The AI systems checked
+truncation and rounding on both outward endpoints and computed the
+two error bounds for the rounded value and the midpoint.
+
+\textbf{Review, formalization and writing.} AI systems conducted the literature
+search and source comparisons, drafted the manuscript and developed the Lean
+proofs. Separate AI readings examined target statements and assumptions.
+One exposed a missing finite-dimensional hypothesis in the surjectivity
+argument. Another test showed why an absolute threshold alone can accept
+a zero correction. The resulting analysis uses the mixed test in~\eqref{eq:target}.
+The systems also ran the checks on deliberately perturbed inputs and repeated
+builds. Shared libraries and analytic assumptions limit the independence of
+these checks.
+
+\textbf{Earlier work and responsibility.} The variational characterization
+is Simkin's. Section~2 distinguishes prior numerical estimates and related
+repair methods. The \repo{finite/SOURCES.md}{module-by-module source record}
+credits earlier formalizations, including the ordinary counting reductions
+and the passage from roots to the exponential rate. In particular, the
+rate proof adapts work from the Green problem 97 and A000170 projects. The new proofs use
+Lean~4.37.1 and Mathlib. The computations use C++, GMP, OpenMP and Python.
+A complete run-by-run model inventory is unavailable.
+
+Gabriel Arellano is the sole human contributor and responsible contact.
+The mathematical derivations, implementation and text were primarily
+AI-generated. No part of the mathematical contribution is reported as
+having been checked and understood by a human.
+
+\clearpage
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{ZhangMa}
+C.~Zhang and J.~Ma.
+\href{https://arxiv.org/pdf/0808.4003}{Counting Solutions for the
+$N$-queens and Latin Square Problems by Efficient Monte Carlo Simulations}.
+arXiv:0808.4003v1 (28 August 2008).
+
+\bibitem{Simkin}
+M.~Simkin.
+\href{https://doi.org/10.1016/j.aim.2023.109127}{The number of
+$n$-queens configurations}.
+\emph{Advances in Mathematics} \textbf{427} (2023), 109127.
+Numbering follows
+\href{https://arxiv.org/pdf/2107.13460v3}{arXiv:2107.13460v3}
+(23 November 2022).
+
+\bibitem{Knuth}
+D.~E.~Knuth.
+\href{https://cs.stanford.edu/~knuth/papers/Xqueens-and-Xqueenons.pdf}{Xqueens and Xqueenons}.
+Stanford Computer Science Department, revised 19 November 2021.
+
+\bibitem{NAB}
+P.~Nobel, A.~Agrawal and S.~Boyd.
+\href{https://stanford.edu/~boyd/papers/pdf/n_queens.pdf}{Computing
+tighter bounds on the $n$-queens constant via Newton's method}.
+\emph{Optimization Letters} \textbf{17} (2023), 1229--1240.
+\href{https://doi.org/10.1007/s11590-022-01933-2}{doi:10.1007/s11590-022-01933-2}.
+\href{https://github.com/cvxgrp/n-queens/tree/666965da4dfb4da098ce2212ff2a5d9ef56c0c9d}{Code and witnesses}.
+
+\bibitem{LLW}
+Z.-Y.~Liu, H.-J.~Liao and L.~Wang.
+\href{https://doi.org/10.1103/cx7m-n3d5}{Statistical mechanics of the
+$N$-queens problem}.
+\emph{Physical Review E} \textbf{114} (2026), 034125.
+\href{https://arxiv.org/pdf/2605.10326v2}{arXiv:2605.10326v2}
+(12 May 2026).
+
+\bibitem{Epi}
+Y.~Huang et al.
+\href{https://arxiv.org/html/2610.24944v1}{\'Epi: Towards a Persistent,
+Self-Improving Agent for Autonomous Research}.
+Technical report, arXiv:2610.24944v1 (18 October 2026).
+\href{https://github.com/BakeLab/Epi-results/tree/97fa6a420f417458e11723c8bceb70f1529e447a/mathematics/nqueens}{Endpoint records and witness formats}.
+
+\bibitem{OakScore}
+J.~Oakwood.
+\href{https://certxiv.org/pdf/certxiv:2612.00062v1.pdf}{The exponential
+growth rate of OEIS A322859}.
+certXiv:2612.00062v1 (12 December 2026).
+
+\bibitem{OakSemi}
+J.~Oakwood.
+\href{https://certxiv.org/pdf/certxiv:2612.00063v1.pdf}{The exponential
+growth rate of semi-queens on an ordinary board}.
+certXiv:2612.00063v1 (12 December 2026).
+\bibitem{GMRES}
+Y.~Saad and M.~H.~Schultz.
+\href{https://doi.org/10.1137/0907058}{GMRES: A generalized minimal residual algorithm for solving nonsymmetric linear systems}.
+\emph{SIAM Journal on Scientific and Statistical Computing} \textbf{7} (1986), 856--869, Section~3.
+\end{thebibliography}
+\endgroup
+\end{document}
