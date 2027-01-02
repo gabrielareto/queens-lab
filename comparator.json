@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DP622.Scaled.countZ",
+    "DP622.Scaled.oddZ",
+    "DP622.Scaled.sharedZ",
+    "DP622.Scaled.query_stepZ",
+    "DP622.Scaled.runZ_eq",
+    "DP622.Grouped.run_eq",
+    "DP622.Grouped.pair_entry",
+    "DP622.Grouped.candidates_cover",
+    "DP622.Grouped.read_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

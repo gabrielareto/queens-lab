@@ -1,84 +1,54 @@
-# Queens Lab
+# A signed two-sweep algorithm for counting nonattacking queens
 
-[![Lean verification](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/gabrielareto/queens-lab/actions/workflows/verify.yml) · [Verification scope](audit/README.md) · [Archived evidence](evidence/README.md)
+This standalone branch holds the substantive Lean development, the independent statement module and the experiments for the paper of the same name. The package is licensed under [Apache-2.0](LICENSE). The companion paper has a separate distribution. DP622 is a historical project label. It carries no complexity claim.
 
-Reproducible results on ordinary square chessboards. The focus is counting independent queens, maximizing coverage and understanding which further placements are possible.
+## What changes at the middle row
 
-[Guía en español](LEEME.md) · [Sequence index](SEQUENCES.md) · [Contributions and limits](CONTRIBUTIONS.md) · [Adding a result](docs/workflow.md)
+On an ordinary square board, a forbidden cell excludes occupancy and never screens an attack. For any positive side $n$, any allowed cells $U$ and any $k\ge0$, count unordered sets of exactly $k$ allowed cells with distinct rows, columns, differences and sums of coordinates. There is one empty placement and no placement of size greater than $n$. Symmetric images remain distinct. All coefficients can be returned together. No toroidal identifications or symmetry quotient are used.
 
-## Peaceable queens on odd boards
+Sweep from both edges. A key after $p$ rows contains the occupied columns $C$ and a selected set $I$ of physical diagonal labels. Start with one copy of the empty key. A row is skipped or receives a queen in a free permitted column. Let $X$ be its two labels, empty on a skip. For each $O\subseteq X$ emit the new columns and $M=(I\setminus X)\cup O$, multiplying by $(-1)^{|I\cap X|}$. Keep visible destinations passing the tests and add equal keys over the integers. Visibility means meeting the next row in sweep order at a board column. At the end this reference row may be outside the board.
 
-When can the two opposing armies reach the numerical threshold of Davies's exact reduction? A fixed integer basis works for **every odd side $n\ge5\cdot10^{28}$**. The Lean proof supplies both armies on one board. The exact integer program and the aggressor bound of two use [Davies, Proposition 5.1](https://hexagonmath.org/pdf/2612.03110v1#page=14). The all-sizes conjecture remains open.
+Between consecutive touches of a diagonal one can either leave it unselected or mark it and pay a minus sign on closing. Hence a repeated touch cancels in the unfiltered sum. For each internally legal placement the surviving masks are visible subsets of touched labels. Across a balanced cut match equal masks, require disjoint occupied columns, group by total degree and multiply by $(-1)^{|M|}$. Summing over the subsets of the common diagonals kills every pair with a common attack.
 
-[Note and proof coverage](results/odd-queens/README.md) · [Lean package](https://github.com/gabrielareto/queens-lab/tree/408a893d8cb2b8b7f25e4e8f56a60e99d596acd4) · [Conditional interfaces for future proofs](https://github.com/gabrielareto/queens-lab/blob/408a893d8cb2b8b7f25e4e8f56a60e99d596acd4/Example.lean)
+Filtering a signed recurrence requires care. The exact tests are in [Challenge.lean](Challenge.lean), especially `Scaled.condition`. One cost inequality holds on every internally legal prefix. The remaining inequalities, indexed by every shift from zero to $p$, and two scheduling tests propagate backwards on relevant predecessor terms. Within each slope a schedule assigns each mark a distinct delay and a distinct free arrival column using the same assignment. The slopes are checked separately. For a common mask each opposite placement witnesses the required future tests. These facts preserve cancellations even for prefixes with internal attacks.
 
-## The typical width of n-queens solutions
+For $n=2a+1$, stop both sweeps after $a$ rows, retaining planned heights $a$ on top and $a+1$ below. Invert one step for each requested target $M$ by reading $I=(M\setminus X)\cup J$ for $J\subseteq X$, with sign $(-1)^{|J|}$. In the last bottom query one can drop the costs and scheduling tests, keeping row eligibility and visibility. This works because a nonzero top factor supplies the requisite witness. At side three with only the center allowed, selecting both diagonals through it gives bottom value one under the relaxed query and zero under the full tests. The top factor vanishes. See [the failure tests](experiment/tiny.cpp) also for the necessity of the disjointness hypothesis.
 
-For a uniform ordinary solution, how many consecutive intervals are needed to describe its values by separate modular affine rules on odd and even indices? The number divided by n tends in probability to **1/4 on even boards and 4/11 on odd boards**, in all eight orientations. The least counterexample to Mikhailovskii’s Conjecture 3.4 has order 11.
+## Paper to Lean
 
-[Paper](results/width/width.pdf) · [Proof and reproducible checks](results/width/README.md) · [Lean certificate at 11](results/width/lean/README.md) · [Contributions and limits](results/width/CONTRIBUTIONS.md)
+All names start with `DP622.`. [comparator.json](comparator.json) lists the nine exact targets. The two modules live in separate environments. They are never imported together. The definitions in the statement module were transcribed from this development. Separate readings checked the formal language against the mathematical interpretation.
 
-The [finite extension](results/width/lean/WidthMinimum.lean) proves minimality at order 11. See [the precise challenge](audit/MinimumChallenge.lean). The previously archived verification covered three results at order 11 only. The limit laws remain paper arguments.
-
-## Two follow-up papers
-
-[Published versions, sources and checks](docs/papers.md) · [Lean scope](lean/pair-review.md) · [Production record](CONTRIBUTIONS.md#two-follow-up-papers)
-
-* **[Optimal and near-optimal covers by five and six queens](https://hexagonmath.org/2612.11675v1)** (Hexagon 2612.11675v1). Five queens on side 17 have 20 optimal placements. Six queens on side 21 attain 347 in 16 ways. The [evidence](results/bands/README.md) covers the top three score levels, exact transitions and parity tails.
-* **[Row and column information in random queen placements](https://hexagonmath.org/2612.11677v1)** (Hexagon 2612.11677v1). How many pairs of row and column reports capture a fixed fraction of legal placements? The [argument](results/signals/README.md) includes biased labels, a counterexample to simple balance and applications to other matching problems. It constrains explicit lists. The concentration proof is not formalized.
-
-## Linear thresholds for maximum queen coverage
-
-[Hexagon 2612.08609v1](https://hexagonmath.org/2612.08609v1) · [Manuscript](results/thresholds/thresholds.pdf) · [Lean 4 proofs](lean/README.md) · [Evidence and source package](docs/hexagon.md) · [Small cases](results/thresholds/README.md)
-
-Four queens illustrate the distinction. One fixed pattern can win at every size from **11**. The entire family only stabilizes by parity from **15**. The [finite test](results/thresholds/README.md#a-finite-test-for-an-infinite-tail) explains how a calculation on finitely many boards can settle an infinite tail.
-
-How large must the board be for all optimal k-queen covers to be nonattacking, and for the family of optimizers to stop changing when a frame is added? For the **least** such cutoffs we obtain
-
-$$
-k+1\le N_1(k)\le14k-11,\qquad N_1(k)\le N_2(k)\le33k-26\quad(k\ge2).
-$$
-
-Both grow linearly in k. Allowing a deficit of $t$ squares gives the joint order $\Theta(k+t)$. [Theorem 1 in Lean](lean/Specification.lean) includes the strengthened lower bound $k+\lfloor t/3\rfloor+1$ and the equality of every exact deficit family. The [analytic argument](results/frames/README.md) addresses the order-of-growth question in [Agrawal et al., Section 8](https://arxiv.org/pdf/2508.02545v2#page=21) and covers any fixed shortfall from the maximum. These bounds are sufficient, often loose, and open for review.
-
-A separate [parity argument](results/thresholds/README.md#persistence-across-odd-and-even-boards) guarantees a permanent winner for every even number of queens. The [first appearance of an isolated queen](results/thresholds/README.md#first-isolated-queen) has an explicit formula.
-
-## A boundary case with six queens
-
-**A small check with a surprising outcome.** Six mutually nonattacking queens cover **347 squares** on a 21 × 21 board. The 346-square configurations discussed on [p. 16 of Agrawal et al.](https://arxiv.org/pdf/2508.02545v2#page=16) therefore miss the maximum on this board. The value 347 is also in [A376732, item 216](https://oeis.org/A376732/b376732.txt). Here is an explicit witness, a test of all 441 squares and a separate argument for optimality.
-
-![Six queens on side 21. Their score increases by 42 on side 23, where a different pattern wins.](results/six-queens/transition.svg)
-
-```sh
-python3 results/six-queens/check_witness.py
-```
-
-## What is established, and how
-
-$Q(k,n)$ counts unordered placements of k pairwise nonattacking queens on an n by n board. Distinct symmetric images count separately. $M_k(n)$ is the largest number of occupied or attacked cells among such placements. The number of free cells is the number of possible single insertions. In the threshold results $U_k(n)$ allows attacking queens. Always distinguish these two domains when comparing small boards.
-
-| Result | Main finding | Evidence and limits |
+| Paper | Target | Quantifiers and guarantee |
 |---|---|---|
-| [Placement counts](results/placements/README.md) | One complete extra row for A348129 passes a second comparison. | Audit of archived results. Eighteen entries on later sides lack a separate cell-level check. |
-| [Four and five queens](results/coverage/README.md) | $M_4=16n-72$ from 11, $M_5=20n-108+(n\bmod 2)$ from 13. | Frame induction and 18 finite bounds checked in Python and C++. |
-| [General frame bound](results/frames/README.md) | Each deficit from 0 to t has a stable family within each parity for $n\ge33(k-1)+7+3t$, $k\ge2$. | [Lean proof](lean/Targets.lean). Sufficient threshold, no enumeration of the families. |
-| [Isolation and persistence](results/thresholds/README.md) | An exact formula for $N_3$, an odd/even criterion for a permanent optimum and all four least cutoffs for 2–4 queens. | Analytic proofs plus 61 board records. Two programs agree on 45 complete families. |
-| [Six queens](results/six-queens/README.md) | $M_6(21)=347$. From 22, $M_6=24n-158$ with 32 optimizers at each size. | Computer-assisted proof, including unrestricted coverage from 21. |
-| [Vacancy distribution](results/vacancies/README.md) | From side 24, six queens can leave the minimum number of free squares or two more, never exactly one more. | Exact first three frequencies. A two-insertion identity explains where geometry enters the counting problem. |
+| Theorem 1 | `Scaled.countZ` | For $n>0$, $a+b=n$, $a,b\le\lceil n/2\rceil$, any $U,k$, the fully guarded integer join equals the number of cell sets. Either balanced cut works. |
+| Theorem 2 | `Scaled.oddZ` | For $n=a+(a+1)$ query only supported central masks of the top table. Ordinary row eligibility and bottom visibility remain mandatory. Includes $n=1$. |
+| Theorem 2 | `Scaled.sharedZ` | The same count uses one prefix when allowed cells are invariant under row reflection. Reflect the prefix mask and reapply the short tests to get the top factor. |
+| Section 4 | `Scaled.query_stepZ` | For $n>0$, $p<A$ and any mask a query with all tests gives the next integer slice, for either direction. |
+| Section 3 | `Scaled.runZ_eq` | For $n>0$ the integer and real-test sparse tables agree for every planned height and step. This only scales tests. |
+| Section 3 | `Grouped.run_eq` | For $p\le A$ each aggregated entry equals the sum over permitted rook prefixes with those columns, including potentially conflicting prefixes. |
+| Theorem 2 | `Grouped.pair_entry` | At the odd cut every product with disjoint columns agrees for any mask, even outside the center. The real-test statement transfers by `runZ_eq`. The bottom entries alone can differ. |
+| Section 4 | `Grouped.candidates_cover` | For $p<A$, a forward pass that ignores occupied columns and the cost and scheduling tests covers the next support by mask. Extra candidates are possible. |
+| Theorem 3 | `Grouped.read_bound` | For fixed source mask, direction, row index and side, a finite **set** of targets makes at most $4n+1$ requests counted as triples of target mask, row choice and old incident subset. |
 
-Gabriel Arellano's earlier frame and shadow calculations motivated the coverage work. Arellano selected the general theorem for verification. ChatGPT developed the proofs, programs, Lean formalization and verification runs. The auxiliary parity proof and finite results remain outside Lean. See the [technical record](CONTRIBUTIONS.md#coverage-thresholds) for sources, scope and dates. Independent human review is outstanding. The fixed-queen calculations do not give a scalable exact count for $k=n$. No OEIS submission is implied by these files.
+The multiplier for reading one indexed source follows since $J=I\cap X$ is forced and $M\cap X$ has at most four choices per column or one for a skip. The statement says nothing about the time to find or process a group. The specification defines query values per output column set. The C++ implementation batches columns. Neither that optimization nor packed arithmetic, memory, full running time or an exponential base is verified by these targets. No ETH assumption enters the proofs.
 
-## Reproduce
+## Reproduction and limits
 
-Run these commands from the repository root with Python 3.10 or later. No third-party Python packages are needed.
+Use the repository root, the specified Lean release through elan and the checked-in Lake manifest. Fetch the Mathlib cache before building. Keep the pinned dependency revisions.
 
 ```sh
-python3 tools/check.py
-python3 tools/check.py --full
+lake exe cache get
+lake build Solution Challenge
+lake env python3 verify.py
+(cd experiment && bash check.sh)
 ```
 
-The first command verifies the saved outputs, witnesses and consistency checks. The second also builds the C++17 programs using GCC or Clang, replays the finite searches and cross-checks the 21-board without symmetry reduction. Use `CXX=clang++` to select Clang. Tested on Linux with Python 3.12 and GCC 14. Checks run offline in temporary build directories. Neither command reruns the historical exponential placement count.
+The standalone comparison script builds the files separately in temporary directories, compares printed types and supporting definitions, and lists proof dependencies. Python 3.10 or later is recommended. The optional `--fresh` replays dependencies with `leanchecker` when available. Expected proof placeholders occur only in Challenge. Solution has none. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. Printed equality is a diagnostic. The [preflight workflow](.github/workflows/palomar.yml) calls a pinned independent pipeline with Comparator, checks report provenance and runs the finite tests separately. Consult the run for the exact commit. A preflight is distinct from official verification, registry inclusion and editorial review.
 
-## Related projects
+## Origins and reuse
 
-[Counting nonattacking queens with trees and cycles](https://github.com/gabrielareto/q-queens-c9) maintains the connected coefficients and the original placement records. [Green 97](https://github.com/gabrielareto/green97) maintains the separate asymptotic argument and its review status. Reuse an existing proof by linking to a specific revision. Keep a single source for each result.
+The row frontier, board splitting and disjoint-sum identity have antecedents. [PRIOR.md](PRIOR.md) gives pinpoint references and comparisons, including the previous Why3 work on backtracking. The mathematical increment here concerns the tested signed recurrence, the odd-cut product and the inverse query bound. This project developed its own statement and proof from Mathlib. It imports no earlier queens formalization and certifies no external implementation. The full-board specialization counts OEIS A348129. No priority claim is made.
+
+Gabriel Arellano directed the investigation. He reports no mathematical proof personally checked and understood. ChatGPT and collaborating agents developed the proofs, implementation, tests, reviews and prose. [CONTRIBUTIONS.md](CONTRIBUTIONS.md) traces the transfers, uncertainties and role of each contribution. [experiment/README.md](experiment/README.md) explains the finite evidence and negative comparisons.
+
+For a new pruning rule the first obligations are backward propagation and an opposite-side witness. For a new join implementation the fixed mathematical test is equality of each disjoint-column product. A practical follow-up should compare all coefficients with direct search at the same memory limit.

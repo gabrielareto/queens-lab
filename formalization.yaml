@@ -1,0 +1,138 @@
+version: v0.4
+project:
+  name: A signed two-sweep algorithm for counting nonattacking queens
+  description: >-
+    Count unordered sets of k nonattacking queens on an ordinary square
+    board of positive side n with arbitrary forbidden cells. Forbidden cells
+    do not block attacks. Two signed row sweeps use explicit occupied columns
+    and selected diagonal labels. Cost inequalities and independent closure
+    schedules for each slope preserve the count across a balanced cut.
+    On an odd board, the longer sweep may stop one row early. Reconstruct
+    each requested mask with visibility as the sole final state test.
+    For disjoint column sets the product with the opposite entry is
+    unchanged, even though the reconstructed entry may differ. Row
+    reflection symmetry permits a single shared prefix. Over distinct
+    targets in a layer a fixed source mask has at most 4n+1 inverse requests.
+  authors: ["Gabriel Arellano"]
+  responsible_maintainers: ["Gabriel Arellano"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05A15", "05A19"]
+sources:
+  - title: Guarded signed sweeps and the odd-cut product identity for nonattacking queens
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Gabriel Arellano
+        role: Project lead and maintainer. Selected the counting problem, directed the investigation and required independent tests.
+    note: The formal development presents this combination of pruning, reconstruction and product-level guarantees. No bibliographic priority is asserted.
+  - title: A dynamic programming solution to the n-queens problem
+    authors: [Igor Rivin, Ramin Zabih]
+    type: paper
+    id: https://www.cs.cornell.edu/~rdz/Papers/RZ-IPL92.pdf
+    relationship: background
+    location: Section 3.2 and acknowledgment
+    note: Occupied-line frontier, including attribution to John Lamping.
+  - title: Counting Paths and Packings in Halves
+    authors: [Andreas Björklund, Thore Husfeldt, Petteri Kaski, Mikko Koivisto]
+    type: paper
+    id: https://arxiv.org/abs/0904.3093
+    relationship: background
+    location: Section 2, equation (1)
+    note: Signed superset identity for the unfiltered join. The formalization proves the guarded algorithm directly.
+  - title: NQueens 問題への新しいアプローチ（部分解合成法）について
+    authors: ["萩野谷 一二"]
+    type: paper
+    id: https://deepgreen.game.coocan.jp/NQueens/sig-GI26-11.pdf
+    relationship: background
+    location: Sections 2.2, 2.3 and 4
+    note: Splitting and joining partial placements for the full-degree problem.
+  - title: "ETH Lower Bounds for n-Queens: Time Waits for Nobody"
+    authors: [MIT Hardness Group, Josh Brunner, Erik D. Demaine, Timothy Gomez, Markus Hecher, Meryl Zhang]
+    type: paper
+    id: https://erikdemaine.org/papers/Queens_IWOCA2025/paper.pdf
+    relationship: background
+    location: Definition 2.3 and Theorem 5.1
+    note: Holes and row transfer in the full-degree problem.
+  - title: Number of ways to place k nonattacking queens on an n by n board
+    authors: [Alois P. Heinz]
+    type: other
+    id: https://oeis.org/A348129
+    relationship: background
+    note: Full-board triangle.
+status:
+  scope: >-
+    The two finite-table recurrences, query rules and read bound are mathematical.
+    Solution has no proof gaps. Challenge contains the nine statement placeholders.
+    No certified C++ translation, global time bound or numerical exponential base is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI ChatGPT, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: Lean 4, Mathlib, Lake, Python 3, GNU C++17 and separate AI reviews.
+      prompting_notes: Study all degrees, preserve signed cancellations under pruning, lower join costs and audit statement fidelity.
+  spend_usd: not tracked
+  notes: >-
+    Gabriel Arellano selected and directed the project. OpenAI assistants and agents
+    produced the mathematical derivations, formalization, tests and written materials.
+    See CONTRIBUTIONS.md for transfers between discussions, the limits of attribution
+    and the stages of verification. Exact historical model versions are incomplete.
+fidelity:
+  divergences: >-
+    The comparison targets concern exact mathematical data. The product identity
+    assumes disjoint columns. Shared reuse assumes symmetry of permitted cells under
+    row reflection. The read bound counts triples over distinct targets, with no bound
+    on the cost of the remainder of the join. Empirical results are outside Lean.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI agents (AI)"]
+  notes: >-
+    Separate agents reconstructed statements from types, reviewed the mathematical
+    correspondence and checked negative examples. The maintainer directed the process
+    and reports no mathematical proof personally checked and understood.
+    No independent human proof review is claimed.
+alignment:
+  namespace: DP622
+  statements:
+    - source: Theorem 1, all degrees for a balanced cut
+      lean: DP622.Scaled.countZ
+      module: Solution
+      status: proved
+    - source: Theorem 2, count from queried groups
+      lean: DP622.Scaled.oddZ
+      module: Solution
+      status: proved
+    - source: Theorem 2, reuse under row reflection
+      lean: DP622.Scaled.sharedZ
+      module: Solution
+      status: proved
+    - source: Section 4, reconstruction of a guarded step
+      lean: DP622.Scaled.query_stepZ
+      module: Solution
+      status: proved
+    - source: Section 3, integer tests
+      lean: DP622.Scaled.runZ_eq
+      module: Solution
+      status: proved
+    - source: Section 3, prefix aggregation
+      lean: DP622.Grouped.run_eq
+      module: Solution
+      status: proved
+    - source: Theorem 2, product identity
+      lean: DP622.Grouped.pair_entry
+      module: Solution
+      status: proved
+    - source: Section 4, coverage of candidate masks
+      lean: DP622.Grouped.candidates_cover
+      module: Solution
+      status: proved
+    - source: Theorem 3, requests per source mask
+      lean: DP622.Grouped.read_bound
+      module: Solution
+      status: proved
+acknowledgements: See PRIOR.md for the literature and CONTRIBUTIONS.md for the technical attribution.
