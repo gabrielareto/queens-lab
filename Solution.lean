@@ -205,6 +205,19 @@ theorem step_iff {X I O M J : Mask} (hJ : J ⊆ X) :
       · have hj : d ∉ J := fun h => hx (hJ h)
         simp [hx,hj]
 
+/- Declare the guarded recurrence first to keep its generated matcher
+   identical to the one exported by the standalone Challenge. -/
+abbrev Guard (n : ℕ) := ∀ {A : ℕ}, Bool → Rows n A → ℕ → Mask → Prop
+
+noncomputable def guardedSweep {n A : ℕ} (D B : Guard n) (top : Bool) (P : Rows n A) :
+    ℕ → Mask → ℤ
+  | 0, M => if D top P 0 M ∧ B top P 0 M ∧ M = ∅ then 1 else 0
+  | p+1, M =>
+      if D top P (p+1) M ∧ B top P (p+1) M ∧ M ⊆ live n top (p+1) then
+        ∑ J ∈ (hits top P p).powerset, sign J *
+          guardedSweep D B top P p (prior (hits top P p) M J)
+      else 0
+
 def sweep (L R : Trace) : ℕ → Mask → ℤ
   | 0, M => if M = ∅ then 1 else 0
   | p+1, M =>
@@ -1474,8 +1487,6 @@ namespace DP622.Support
 open Finset
 open scoped Classical
 
-abbrev Guard (n : ℕ) := ∀ {A : ℕ}, Bool → Rows n A → ℕ → Mask → Prop
-
 def Back {n A : ℕ} (D : Guard n) (top : Bool) (P : Rows n A) : Prop :=
   ∀ p < A, ∀ M J, M ⊆ live n top (p+1) → M ⊆ touched (hits top P) (p+1) →
     D top P (p+1) M → J ⊆ hits top P p →
@@ -1490,15 +1501,6 @@ def CenterOK {n a b : ℕ} (D : Guard n) (P : Rows n a) (Q : Rows n b) : Prop :=
   ∀ M, Supported (live n true) (hits true P) a M →
     Supported (live n false) (hits false Q) b M →
     D true P a M ∧ D false Q b M
-
-noncomputable def guardedSweep {n A : ℕ} (D B : Guard n) (top : Bool) (P : Rows n A) :
-    ℕ → Mask → ℤ
-  | 0, M => if D top P 0 M ∧ B top P 0 M ∧ M = ∅ then 1 else 0
-  | p+1, M =>
-      if D top P (p+1) M ∧ B top P (p+1) M ∧ M ⊆ live n top (p+1) then
-        ∑ J ∈ (hits top P p).powerset, sign J *
-          guardedSweep D B top P p (prior (hits top P p) M J)
-      else 0
 
 theorem guarded_possible {n A : ℕ} {D B : Guard n} {top : Bool} {P : Rows n A}
     {p : ℕ} {M : Mask} (h : guardedSweep D B top P p M ≠ 0) :
