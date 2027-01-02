@@ -4038,7 +4038,7 @@ theorem run_eq (U : ℤ → Fin n → Prop) (top : Bool) (hp : p ≤ A) (C : Col
       · subst M
         simp [guardedSweep,hh.1,hh.2]
       · simp [guardedSweep,hm,Ne.symm hm]
-    · simp [Ne.symm hx]
+    · simp [hx, Ne.symm hx]
   | succ p ih =>
     rw [run]
     exact distribute_eq U top hp _ (ih (Nat.le_of_succ_le hp)) C M
