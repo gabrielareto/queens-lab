@@ -1,5 +1,7 @@
 # A finite certificate for the 129-digit prefix
 
+**Follow-up.** [The local transfer](TRANSFER.md) eliminates both maximum tests, formalizes the remaining grid-averaging step and isolates the local polynomial obligations. This page records the original five-test reduction.
+
 **Scope.** The [target](Target.lean) fixes the count by ordinary permutations, with integer diagonal exclusions, and defines the rate by the normalized root limit. Let $D$ be its 129-digit integer. The two claims are $\lfloor10^{128}\alpha\rfloor=D$ and $\lfloor10^{128}\alpha+1/2\rfloor=D+1$. The last four digits are 6094 and 6095 respectively.
 
 [Check129](Check129.lean) proves **Check → Goal**. Its hypothesis is a concrete, decidable statement over rationals. [Totals129](Totals129.lean) checks the final numerical margins against [four exact rational inputs](full.txt) and proves **Transfer → Check**. The transfer from the actual board to those inputs is a computer-assisted argument below. **Lean has not checked Transfer or proved Goal unconditionally.** The route bypasses the identification of a continuous infimum with the limiting rate. It suffices for the two digit claims. The narrower [earlier interval](../evidence/128.bounds) uses a separate argument.

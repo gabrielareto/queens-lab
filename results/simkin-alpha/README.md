@@ -10,7 +10,7 @@ For the ordinary board let $Q_n$ count all permutations of $n$ columns with dist
 
 Both endpoints round to the same 129-digit number, ending in **6095**. Neither convention fixes 130 digits. The claim that the interval contains $\alpha$ uses Simkin's variational principle, the [continuous estimate and error analysis](METHOD.md), and the numerical checker. **There is no end-to-end Lean proof of these digits.** The result does not estimate the finite-board error in the counting asymptotic.
 
-**Finite route to the prefix.** [The finite proof and its remaining hypothesis](finite/NUMERICAL.md) relate this specific polynomial table to the ordinary counting limit. Lean checks the correction argument, both rounding conventions conditional on five rational tests, and the final margins of a [full-degree replay](finite/full.txt). The comparison of panel integrals with the fixed grid remains outside Lean. See the [declarations and axiom reports](finite/board-checks.txt).
+**Finite route to the prefix.** [Three](finite/Three.lean) reduces the numerical test to two mean squares and one price band. The [local transfer proof](finite/TRANSFER.md) checks how the 704 piece values and their error allowances imply the digits. [Two families of local estimates](finite/Handoff129.lean) still have to be proved in Lean. The local calculation and [the axiom reports](finite/transfer-checks.txt) distinguish the computational and formal claims.
 
 [Prior work and numerical comparisons](PRIOR-ART.md) · [Verification of the rate](finite/Audit.lean) · [Formalized spectral estimates](spectral/README.md) · [Arithmetic audit](verify.py)
 
@@ -43,6 +43,7 @@ At most six corrections are tried at a stage. Requests below $10^{-160}$ return 
 
 ~~~sh
 python3 -B verify.py
+python3 -B finite/audit_pieces.py
 make test facts
 python3 -B controls.py
 ./facts data/alpha129.txt > local_facts.txt

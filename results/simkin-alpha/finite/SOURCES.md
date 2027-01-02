@@ -17,6 +17,10 @@ Paths in this directory are modules in the current snapshot. The upstream proof 
 | RationalBoard, LogSeries, Factor, Table129, Sampling, Value, Profile129, Fold, Check129 | Concrete dyadic witness. Rational tests and the conditional prefix theorem. |
 | Totals129, DgTight, RgControl | Arithmetic on the full-degree totals, diagonal multiplicity, and a small execution control. |
 | RuleData, Rule, RuleNodes, GridBatch, Rules129, MomentError, Quadrature | Integer tests on 294 rational nodes and bounds on the polynomial quadratures. |
+| Local, Window, Continuity, Fiber, Three | Remove two pointwise tests by propagating residuals on a finite window, including seam and support effects. |
+| SumPower, InnerSum, Panel, Paired, PriceFold, LocalTransfer | Transfer shifted polynomial sums, handle padding, and aggregate the local error allowances on the actual board. |
+| Pieces129, Lines, Compression, Compact129 | Checked per-piece arithmetic and reduction of the line sums to local polynomial tests. |
+| LogIndex, LogContact, LogModel, Handoff129, Guards129 | Physical coordinates, error via a derivative residual, conditional prefix implication and negative controls. |
 
 The earlier [A000170 snapshot](https://github.com/gabrielareto/green97/tree/f184acb85421e8db7a46a22ee437de60dd50412b/LTS) informed the compatibility fixes for matrix entries, transpose and ordered products. This snapshot adds an explicit import for continuity of x log x, updates the finite sum continuity lemma and exposes the diagonal mass identity used in the fitted data. The build may issue deprecation and style warnings. No upstream review is implied for these adaptations.
 

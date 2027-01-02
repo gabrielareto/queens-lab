@@ -1,0 +1,77 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Local
+Checking Window
+'AlphaBoard.max_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Continuity
+'AlphaBoard.trial_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fiber
+@row_change : ∀ {n : ℕ},
+  0 < n →
+    ∀ {q : Label n → ℚ},
+      GoodFactors q → SmallChanges q → ∀ (i j : Fin n), Close n ↑i ↑j → |qrowErr q i - qrowErr q j| ≤ 1 / 10 ^ 8
+@plus_change : ∀ {n : ℕ},
+  0 < n →
+    ∀ {q : Label n → ℚ},
+      GoodFactors q →
+        SmallChanges q →
+          ∀ (i j : Fin (2 * n - 1)), Close n ↑i ↑j → |qdiagErr q (Sum.inr i) - qdiagErr q (Sum.inr j)| ≤ 1 / 10 ^ 8
+'AlphaBoard.row_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.plus_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Three
+'AlphaBoard.row_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.plus_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.check_iff_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.three_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SumPower
+'GridRule.grid_power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridRule.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InnerSum
+'GridRule.inner_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridRule.inner_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Paired
+@paired_avg : ∀ {b : ℕ} (xs : List ℤ), xs.length = b → (∑ i, paired b xs i) / ↑(2 * b) = center xs
+'AlphaBoard.Pieces.paired_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.paired_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PriceFold
+'AlphaBoard.padded_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.price_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Panel
+'AlphaBoard.Pieces.local_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.panel_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalTransfer
+'AlphaBoard.Pieces.local_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pieces129
+'AlphaBoard.Pieces.saved_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.of_local_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.conditional_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.Pieces.conditional_goal : AlphaBoard.Pieces.Fits AlphaBoard.Pieces.saved → Rate129.Goal
+Checking Lines
+@row_formula : ∀ {n : ℕ} (q : Label n → ℚ) (i : Fin n), qrowErr q i = mean (body q i) + -1
+@diag_formula : ∀ {n : ℕ} (q : Label n → ℚ) (k : Fin (2 * n)),
+  padded (fun u => qdiagErr q (Sum.inr u) ^ 2) k = (mean (diagBody q k) + offset q k) ^ 2
+'AlphaBoard.Pieces.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.diag_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compression
+'AlphaBoard.Pieces.line_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.compressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compact129
+'AlphaBoard.Pieces.materialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.Pieces.of_compact : AlphaBoard.Pieces.Compact AlphaBoard.Pieces.saved → Rate129.Goal
+Checking LogIndex
+'AlphaBoard.Pieces.axis_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.slant_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogContact
+'AlphaBoard.Pieces.log_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogModel
+'AlphaBoard.Pieces.log_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Handoff129
+'AlphaBoard.Pieces.compact_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.to_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.conditional_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.Pieces.conditional_129 : AlphaBoard.Pieces.CellTests AlphaBoard.Pieces.saved →
+  AlphaBoard.Pieces.LogTests AlphaBoard.Pieces.saved → Rate129.Goal
+Checking Guards129
+'AlphaBoard.Pieces.weight_tests' depends on axioms: [propext]
+'AlphaBoard.Pieces.price_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Pieces.energy_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
