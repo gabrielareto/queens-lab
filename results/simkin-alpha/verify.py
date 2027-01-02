@@ -80,3 +80,7 @@ else: raise AssertionError('bad endpoint accepted')
 print('Recorded arithmetic and overlap passed. Conditional digits including units: 129.')
 print('Truncated:',str(D)[0]+'.'+str(D)[1:])
 print('Rounded:  ',str(D+1)[0]+'.'+str(D+1)[1:])
+
+# The small exact-margin audit, without repeating the full integration.
+from runpy import run_path
+run_path(str(Path('finite/audit_grid.py').resolve()), run_name='__main__')

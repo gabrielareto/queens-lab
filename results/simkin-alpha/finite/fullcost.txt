@@ -1,0 +1,5 @@
+  verify_bits=528 nx=214 ny=80 dx=426 dy=159 rho_x=0 rho_y=0
+
+real	4m22.131s
+user	17m17.250s
+sys	0m2.058s

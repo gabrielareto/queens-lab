@@ -13,6 +13,10 @@ Paths in this directory are modules in the current snapshot. The upstream proof 
 | Price, Approx | Reflection follows PartFitSymmetry. Prove the exact cost and minimality of the fitted board. Amplify the rescaled excess to improve the quadratic error estimate. |
 | RationalGrid, AnyTolerance, Audit | Explicit rational enumeration and tolerances for the uniquely characterized limit. The audit uses an ordinary permutation with the absolute-distance exclusion. |
 | Cert, Transport | Analytic inequalities, a conditional transport of real-valued bounds to an infimum, and a decimal calculation. These files supply no concrete integral evaluations. |
+| Board, Target, MatrixFix, DiagFix, Comparison, Reduction | Trial correction on the finite board. Relate a fixed price band to the unique ordinary rate using Audit and Approx. |
+| RationalBoard, LogSeries, Factor, Table129, Sampling, Value, Profile129, Fold, Check129 | Concrete dyadic witness. Rational tests and the conditional prefix theorem. |
+| Totals129, DgTight, RgControl | Arithmetic on the full-degree totals, diagonal multiplicity, and a small execution control. |
+| RuleData, Rule, RuleNodes, GridBatch, Rules129, MomentError, Quadrature | Integer tests on 294 rational nodes and bounds on the polynomial quadratures. |
 
 The earlier [A000170 snapshot](https://github.com/gabrielareto/green97/tree/f184acb85421e8db7a46a22ee437de60dd50412b/LTS) informed the compatibility fixes for matrix entries, transpose and ordered products. This snapshot adds an explicit import for continuity of x log x, updates the finite sum continuity lemma and exposes the diagonal mass identity used in the fitted data. The build may issue deprecation and style warnings. No upstream review is implied for these adaptations.
 

@@ -13,4 +13,4 @@ automation:
       framework: "Codex"
 review:
   status: "agent-reviewed"
-  notes: "The rate and uniform approximation hold unconditionally. Numeric transport is conditional. Prior proofs and adaptations are credited in SOURCES.md."
+  notes: "The rate and uniform approximation hold unconditionally. The 129-digit theorem is conditional on explicit rational grid inequalities. The four input comparisons are kernel-checked. See NUMERICAL.md for the transfer outside Lean. Prior proofs and adaptations are credited in SOURCES.md."

@@ -1,0 +1,103 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Board
+Checking Target
+Checking MatrixFix
+'AlphaBoard.fix_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.matrix_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DiagFix
+'AlphaBoard.diag_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Comparison
+Comparison.lean:110:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Comparison.lean:110:55: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'AlphaBoard.bracketing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'AlphaBoard.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.unique_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RationalBoard
+'AlphaBoard.cast_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.cast_vac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.cast_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogSeries
+'AlphaBoard.log_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factor
+Checking Table129
+'AlphaBoard.axialData_bounds' depends on axioms: [propext]
+'AlphaBoard.slantData_bounds' depends on axioms: [propext]
+Checking Sampling
+'AlphaBoard.lower_sample_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.good_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value
+'AlphaBoard.value_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Profile129
+'AlphaBoard.factors_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.cells_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.slants_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.price_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fold
+'AlphaBoard.folded_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.folded_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.folded_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.folded_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.fold_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Check129
+'AlphaBoard.residuals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.discrete_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.conditional_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlphaBoard.conditional_digits : AlphaBoard.Check → Rate129.Goal
+Checking DgTight
+'AlphaBoard.two_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RgControl
+n=17 exact rational checks passed. Perturbation by 10^(-60) rejected.
+Checking Totals129
+'AlphaBoard.Replay.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlphaBoard.Replay.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RuleData
+Checking Rule
+Checking MomentError
+'GridRule.moment_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RuleNodes
+Checking GridBatch/innerRule_m000
+Checking GridBatch/innerRule_m048
+Checking GridBatch/innerRule_m096
+Checking GridBatch/innerRule_m144
+Checking GridBatch/outerRule_m000
+Checking GridBatch/outerRule_m016
+Checking GridBatch/outerRule_m032
+Checking GridBatch/outerRule_m048
+Checking GridBatch/outerRule_m064
+Checking GridBatch/outerRule_m080
+Checking GridBatch/outerRule_m096
+Checking GridBatch/outerRule_m112
+Checking GridBatch/outerRule_m128
+Checking GridBatch/outerRule_m144
+Checking GridBatch/outerRule_m160
+Checking GridBatch/outerRule_m176
+Checking GridBatch/outerRule_m192
+Checking GridBatch/outerRule_m208
+Checking GridBatch/outerRule_m224
+Checking GridBatch/outerRule_m240
+Checking GridBatch/outerRule_m256
+Checking GridBatch/outerRule_m272
+Checking GridBatch/outerRule_m288
+Checking GridBatch/outerRule_m304
+Checking GridBatch/outerRule_m320
+Checking GridBatch/outerRule_m336
+Checking GridBatch/outerRule_m352
+Checking GridBatch/outerRule_m368
+Checking GridBatch/outerRule_m384
+Checking GridBatch/outerRule_m400
+Checking GridBatch/outerRule_m416
+Checking Rules129
+'GridRule.innerRule_checks' depends on axioms: [propext]
+'GridRule.outerRule_checks' depends on axioms: [propext]
+Checking Quadrature
+'GridRule.inner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridRule.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

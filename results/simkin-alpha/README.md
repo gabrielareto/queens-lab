@@ -10,6 +10,8 @@ For the ordinary board let $Q_n$ count all permutations of $n$ columns with dist
 
 Both endpoints round to the same 129-digit number, ending in **6095**. Neither convention fixes 130 digits. The claim that the interval contains $\alpha$ uses Simkin's variational principle, the [continuous estimate and error analysis](METHOD.md), and the numerical checker. **There is no end-to-end Lean proof of these digits.** The result does not estimate the finite-board error in the counting asymptotic.
 
+**Finite route to the prefix.** [The finite proof and its remaining hypothesis](finite/NUMERICAL.md) relate this specific polynomial table to the ordinary counting limit. Lean checks the correction argument, both rounding conventions conditional on five rational tests, and the final margins of a [full-degree replay](finite/full.txt). The comparison of panel integrals with the fixed grid remains outside Lean. See the [declarations and axiom reports](finite/board-checks.txt).
+
 [Prior work and numerical comparisons](PRIOR-ART.md) · [Verification of the rate](finite/Audit.lean) · [Formalized spectral estimates](spectral/README.md) · [Arithmetic audit](verify.py)
 
 ## Obtain or check an interval
@@ -75,7 +77,9 @@ Single runs on shared x86-64 Linux, Intel Xeon Platinum 8573C, GCC 14.2, GMP 6.3
 
 **Arbitrary precision by exhaustive search.** [IndependentTarget.audited](finite/Audit.lean) identifies a unique exponential rate for ordinary permutations and encloses it under any positive rational tolerance using [QueenGrid.compute](finite/AnyTolerance.lean). With $d=\lfloor13/\varepsilon\rfloor+1$ the width is $13/d$. Its board size is $1224+2^{760}d$ before rational enumeration. This proves computability. It is impractical and is never called by the C++ code.
 
-**Conditional numerical implication.** [Cert](finite/Cert.lean) and [Transport](finite/Transport.lean) prove entropy and repair estimates, a conditional bound on a variational infimum and the decimal implication. The missing links are the specialization to the actual functions and measures, feasibility and balance, the integral estimates from the witness, and the formal identification of that infimum with the rate in Audit. A true comparison in Python cannot instantiate these hypotheses in Lean.
+**Finite numerical implication.** [AlphaBoard.conditional_digits](finite/Check129.lean) reduces the digit claims to a statement about one finite board and one table of 10,368 integers. [Totals129](finite/Totals129.lean) separates the arithmetic checks from the remaining estimates. This route uses the formalized finite approximation directly and does not require Transport's variational identification.
+
+**Earlier continuous implication.** [Cert](finite/Cert.lean) and [Transport](finite/Transport.lean) prove entropy and repair estimates, a conditional bound on a variational infimum and the decimal implication. The missing links are the specialization to the actual functions and measures, feasibility and balance, the integral estimates from the witness, and the formal identification of that infimum with the rate in Audit. A true comparison in Python cannot instantiate these hypotheses in Lean.
 
 **Conditional local convergence.** [The spectral package](spectral/README.md) proves stability, a finite reserve bound and local convergence given explicit assumptions. The early [blind reading](spectral/evidence/initial-reading.md) exposed a missing finite-dimensional assumption. The current statement includes it. Instantiation of the analytic bounds for the coupled queen equations, inter-level approximation and validation of the implementation remain outside this check.
 
